@@ -530,6 +530,11 @@ export const tokens = {
       bg: "#EBEBEB",
       depthColor: "#EBEBEB",
       text: "#AFAFAF"
+    },
+    active: {
+      bg: "#FF6D00",
+      depth: "#B24C00",
+      text: "#FFFFFF"
     }
   },
   optionCard: {
@@ -585,6 +590,15 @@ export const tokens = {
       fontFamily: "Peyda-Regular",
       fontSize: 16,
       lineHeight: 26
+    },
+    prefixText: "#737373",
+    prefixDivider: "#EBEBEB",
+    otpCellSize: 52,
+    otpGap: 8,
+    otpTypography: {
+      fontFamily: "Peyda-Bold",
+      fontSize: 22,
+      lineHeight: 32
     }
   },
   feedbackSheet: {
@@ -593,7 +607,9 @@ export const tokens = {
     correctBg: "#E2FFCD",
     correctText: "#4BAE02",
     incorrectBg: "#FFD2D2",
-    incorrectText: "#D80000"
+    incorrectText: "#D80000",
+    warningBg: "#FFEED5",
+    warningText: "#B36900"
   },
   statChip: {
     gap: 4,

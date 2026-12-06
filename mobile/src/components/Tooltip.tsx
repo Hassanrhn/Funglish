@@ -16,20 +16,24 @@ export type LessonTooltipProps = {
   theme?: UnitTheme;
   /** Grey "locked" version: explains what to do first. */
   locked?: boolean;
+  /** Arrow up (tooltip under the node, default), down (above the node) or none. */
+  arrow?: 'up' | 'down' | 'none';
   /** Horizontal position of the arrow, 0 (start) … 1 (end). */
   arrowAt?: number;
 };
 
 /** Popover above/below a path node with the lesson name and the start button. */
-export const LessonTooltip = memo(function LessonTooltip({ title, subtitle, actionLabel, onAction, theme = 'orange', locked, arrowAt = 0.5 }: LessonTooltipProps) {
+export const LessonTooltip = memo(function LessonTooltip({ title, subtitle, actionLabel, onAction, theme = 'orange', locked, arrow = 'up', arrowAt = 0.5 }: LessonTooltipProps) {
   const t = color.unit[theme];
   const bg = locked ? color.bg.subtle : t.base;
   const fg = locked ? color.text.tertiary : color.text.onBrand;
   return (
-    <View style={styles.wrap}>
-      <View style={[styles.arrow, { start: `${arrowAt * 100}%` }]}>
-        <Arrow direction="up" size={tt.arrow} fill={bg} stroke={locked ? color.border.default : undefined} />
-      </View>
+    <View style={arrow === 'up' ? styles.wrapUp : arrow === 'down' ? styles.wrapDown : undefined}>
+      {arrow !== 'none' && (
+        <View style={[styles.arrow, arrow === 'up' ? styles.arrowUp : styles.arrowDown, { start: `${arrowAt * 100}%` }]}>
+          <Arrow direction={arrow} size={tt.arrow} fill={bg} stroke={locked ? color.border.default : undefined} />
+        </View>
+      )}
       <View style={[styles.box, { backgroundColor: bg }, locked && styles.lockedBorder]}>
         <Text variant="subheading" weight="bold" color={fg}>{title}</Text>
         {subtitle ? <Text variant="bodySub" color={fg}>{subtitle}</Text> : null}
@@ -67,9 +71,12 @@ export const StartBubble = memo(function StartBubble({ label = 'شروع', theme
 });
 
 const styles = StyleSheet.create({
-  wrap: { paddingTop: tt.arrow - 1 },
+  wrapUp: { paddingTop: tt.arrow - 1 },
+  wrapDown: { paddingBottom: tt.arrow - 1 },
   box: { borderRadius: tt.radius, padding: tt.padding, gap: space[4] },
-  arrow: { position: 'absolute', top: 0, marginStart: -tt.arrow, zIndex: 1 },
+  arrow: { position: 'absolute', marginStart: -tt.arrow, zIndex: 1 },
+  arrowUp: { top: 0 },
+  arrowDown: { bottom: 0 },
   lockedBorder: { borderWidth: 2, borderColor: color.border.default },
   action: { marginTop: space[8] },
   bubbleWrap: { alignItems: 'center' },

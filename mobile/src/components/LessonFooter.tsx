@@ -8,13 +8,13 @@ import { Text } from './Text';
 
 const fs = component.feedbackSheet;
 
-export type LessonFooterState = 'idle' | 'ready' | 'correct' | 'incorrect';
+export type LessonFooterState = 'idle' | 'ready' | 'correct' | 'warning' | 'incorrect';
 
 export type LessonFooterProps = {
   state: LessonFooterState;
   onCheck?: () => void;
   onContinue?: () => void;
-  /** Result heading. Defaults: "آفرین!" / "پاسخ درست:" */
+  /** Result heading. Defaults: "آفرین!" / "دقت کن!" / "پاسخ درست:" */
   title?: string;
   /** The correct answer or a small correction, shown under the heading. */
   detail?: string;
@@ -29,13 +29,14 @@ export type LessonFooterProps = {
 
 /**
  * Bottom of a question screen. idle = check disabled, ready = check enabled,
- * correct / incorrect = the result sheet slides up with the matching colour and button.
+ * correct / warning / incorrect = the result sheet slides up with the matching colour and button.
+ * warning = accepted but needs attention (a typo, a missing word): amber.
  */
 export const LessonFooter = memo(function LessonFooter({
   state, onCheck, onContinue, title, detail, detailLatin, onShare, onReport,
   checkLabel = 'بررسی', continueLabel = 'ادامه', bottomInset = 0,
 }: LessonFooterProps) {
-  const result = state === 'correct' || state === 'incorrect';
+  const result = state === 'correct' || state === 'warning' || state === 'incorrect';
   const slide = useRef(new Animated.Value(result ? 0 : 1)).current;
 
   useEffect(() => {
@@ -51,22 +52,26 @@ export const LessonFooter = memo(function LessonFooter({
     );
   }
 
-  const ok = state === 'correct';
-  const tint = ok ? fs.correctText : fs.incorrectText;
+  const look = {
+    correct: { bg: fs.correctBg, text: fs.correctText, icon: 'check', tone: 'success', title: 'آفرین!' },
+    warning: { bg: fs.warningBg, text: fs.warningText, icon: 'alert', tone: 'warning', title: 'دقت کن!' },
+    incorrect: { bg: fs.incorrectBg, text: fs.incorrectText, icon: 'cross', tone: 'error', title: 'پاسخ درست:' },
+  }[state] as { bg: string; text: string; icon: 'check' | 'alert' | 'cross'; tone: 'success' | 'warning' | 'error'; title: string };
+  const tint = look.text;
   return (
     <Animated.View
       accessibilityLiveRegion="polite"
-      style={[styles.wrap, styles.sheet, { backgroundColor: ok ? fs.correctBg : fs.incorrectBg, paddingBottom: space[16] + bottomInset,
+      style={[styles.wrap, styles.sheet, { backgroundColor: look.bg, paddingBottom: space[16] + bottomInset,
         transform: [{ translateY: slide.interpolate({ inputRange: [0, 1], outputRange: [0, 120] }) }] }]}
     >
       <View style={styles.head}>
-        <Icon name={ok ? 'check' : 'cross'} size={28} />
-        <Text variant="h3" color={tint} style={styles.flex}>{title ?? (ok ? 'آفرین!' : 'پاسخ درست:')}</Text>
+        <Icon name={look.icon} size={28} />
+        <Text variant="h3" color={tint} style={styles.flex}>{title ?? look.title}</Text>
         {onShare && <IconButton icon="share" label="اشتراک‌گذاری" color={tint} onPress={onShare} />}
         {onReport && <IconButton icon="report" label="گزارش مشکل" color={tint} onPress={onReport} />}
       </View>
       {detail ? <Text variant="body" color={tint} latin={detailLatin} style={styles.detail}>{detail}</Text> : null}
-      <Button label={continueLabel} tone={ok ? 'success' : 'error'} onPress={onContinue} />
+      <Button label={continueLabel} tone={look.tone} onPress={onContinue} />
     </Animated.View>
   );
 });

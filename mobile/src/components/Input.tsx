@@ -17,6 +17,8 @@ export type InputProps = Omit<TextInputProps, 'editable'> & {
   focused?: boolean;
   /** English answer fields: left-to-right. */
   latin?: boolean;
+  /** Country / area code before the number, split by a vertical line, e.g. "+98". Makes the field left-to-right. */
+  prefix?: string;
   ref?: Ref<ComponentRef<typeof TextInput>>;
 };
 
@@ -26,16 +28,22 @@ export type InputProps = Omit<TextInputProps, 'editable'> & {
  * Numbers typed are read back with toLatinDigits() before parsing.
  */
 export const Input = memo(function Input({
-  label, error, disabled, actionLabel, onAction, focused: forceFocus, latin, style, onFocus, onBlur, ref, ...rest
+  label, error, disabled, actionLabel, onAction, focused: forceFocus, latin: latinProp, prefix, style, onFocus, onBlur, ref, ...rest
 }: InputProps) {
   const [hasFocus, setFocus] = useState(false);
+  const latin = latinProp || !!prefix;
   const focused = (forceFocus || hasFocus) && !disabled;
   const border = error ? ip.errorBorder : focused ? ip.borderFocus : ip.border;
   const bg = disabled ? ip.disabledBg : error ? ip.errorBg : ip.bg;
   return (
     <View style={styles.wrap}>
       {label ? <Text variant="label" color={ip.text}>{label}</Text> : null}
-      <View style={[styles.box, { borderColor: border, backgroundColor: bg }]}>
+      <View style={[styles.box, prefix ? styles.ltr : null, { borderColor: border, backgroundColor: bg }]}>
+        {prefix ? (
+          <View style={[styles.prefix, { borderEndColor: ip.prefixDivider }]}>
+            <Text variant="body" weight="bold" color={disabled ? ip.disabledText : ip.prefixText} latin>{prefix}</Text>
+          </View>
+        ) : null}
         <TextInput
           ref={ref}
           {...rest}
@@ -62,5 +70,7 @@ export const Input = memo(function Input({
 const styles = StyleSheet.create({
   wrap: { gap: ip.gap },
   box: { flexDirection: 'row', alignItems: 'center', gap: ip.gap, height: ip.height, paddingHorizontal: ip.paddingX, borderRadius: ip.radius, borderWidth: ip.borderWidth },
+  ltr: { direction: 'ltr' },
+  prefix: { height: '60%', justifyContent: 'center', paddingEnd: ip.gap + 4, borderEndWidth: ip.borderWidth },
   field: { ...ip.typography, flex: 1, height: '100%', paddingVertical: 0 },
 });

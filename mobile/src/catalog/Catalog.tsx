@@ -4,7 +4,7 @@ import { useState, type ReactNode } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import {
   Avatar, Badge, Button, ChallengeCard, ChoiceGrid, ChoiceTile, Chest, ContextBar, CourseRow, CourseTile, DayTracker, Divider, FriendStreaks,
-  IconButton, Input, LessonFooter, LessonTooltip, LevelNode, OptionCard, ProficiencyBars, ProgressBar, ProgressRing,
+  IconButton, Input, OtpInput, LessonFooter, LessonTooltip, LevelNode, OptionCard, ProficiencyBars, ProgressBar, ProgressRing,
   QuestCard, QuestionPrompt, RecordButton, SectionHeader, SentenceBuilder, SoundToggle, StartBubble, StatCard, StatChip,
   ScreenHeader, StatGrid, TabBar, TabButton, Text, type LessonFooterState, type OptionState,
 } from '../components';
@@ -47,6 +47,7 @@ const WEEK = [
 export function Catalog() {
   const { answer, play } = useSound();
   const [footer, setFooter] = useState<LessonFooterState>('idle');
+  const [otp, setOtp] = useState('');
   const [picked, setPicked] = useState<number | null>(null);
   const [checked, setChecked] = useState(false);
   const [built, setBuilt] = useState<string[]>(['a', 'b']);
@@ -58,7 +59,7 @@ export function Catalog() {
   const options = ['من هر صبح چای می‌نوشم.', 'من هر شب قهوه می‌نوشم.', 'او هر صبح چای می‌خورد.'];
   const optionState = (i: number): OptionState => (!checked ? (picked === i ? 'selected' : 'default') : i === 0 ? 'correct' : picked === i ? 'incorrect' : 'default');
   const nextFooter = () => {
-    const order: LessonFooterState[] = ['idle', 'ready', 'correct', 'incorrect'];
+    const order: LessonFooterState[] = ['idle', 'ready', 'correct', 'warning', 'incorrect'];
     const next = order[(order.indexOf(footer) + 1) % order.length];
     if (next === 'correct' || next === 'incorrect') answer(next === 'correct');
     setFooter(next);
@@ -131,7 +132,7 @@ export function Catalog() {
         </Section>
 
         <Section title="کارت گزینه">
-          {options.map((o, i) => <OptionCard key={o} label={o} index={i + 1} state={optionState(i)} onPress={() => { if (!checked) setPicked(i); }} media={<Text variant="h2">{['☕', '🌙', '🍵'][i]}</Text>} />)}
+          {options.map((o, i) => <OptionCard key={o} label={o} index={i + 1} state={optionState(i)} onPress={() => { if (!checked) setPicked(i); }} media={<Icon name={(['tea', 'coffee', 'tea'] as const)[i]} size={32} />} />)}
           <Row>
             <Button label="بررسی" block={false} disabled={picked == null || checked} onPress={() => { setChecked(true); answer(picked === 0); }} />
             <Button label="از اول" variant="secondary" block={false} onPress={() => { setChecked(false); setPicked(null); }} />
@@ -149,7 +150,7 @@ export function Catalog() {
         <Section title="پایین صفحه‌ی سؤال" note="روی دکمه بزنید تا حالت‌ها عوض شوند.">
           <View style={styles.frame}>
             <LessonFooter state={footer} onCheck={nextFooter} onContinue={nextFooter} onShare={() => {}} onReport={() => {}}
-              detail={footer === 'incorrect' ? 'I drink tea every morning.' : footer === 'correct' ? 'ترجمه با یک اصلاح کوچک: every' : undefined}
+              detail={footer === 'incorrect' ? 'I drink tea every morning.' : footer === 'warning' ? 'یک غلط املایی داشتی: morning' : footer === 'correct' ? 'ترجمه با یک اصلاح کوچک: every' : undefined}
               detailLatin={footer === 'incorrect'} />
           </View>
           {footer === 'idle' && <Button label="فعال کردن «بررسی»" variant="secondary" onPress={() => setFooter('ready')} />}
@@ -172,6 +173,8 @@ export function Catalog() {
           </Row>
           <LessonTooltip title="بگو اهل کجایی" subtitle="درس ۲ از ۵" actionLabel="شروع درس +۱۰ امتیاز" />
           <LessonTooltip title="در رستوران" subtitle="اول واحد قبلی را تمام کن" actionLabel="قفل" locked arrowAt={0.25} />
+          <LessonTooltip title="بگو اهل کجایی" subtitle="درس ۲ از ۵" actionLabel="شروع درس +۱۰ امتیاز" arrow="down" />
+          <LessonTooltip title="بگو اهل کجایی" subtitle="درس ۲ از ۵" actionLabel="شروع درس +۱۰ امتیاز" arrow="none" />
         </Section>
 
         <Section title="مأموریت‌ها و جایزه">
@@ -209,9 +212,16 @@ export function Catalog() {
         <Section title="فرم و برچسب">
           <Input placeholder="شماره موبایل یا ایمیل" keyboardType="email-address" />
           <Input placeholder="رمز عبور" secureTextEntry focused actionLabel="فراموش کردی؟" />
-          <Input defaultValue="sara@example.com" latin />
-          <Input defaultValue="۰۹۱۲" error="شماره‌ی موبایل کامل نیست" />
-          <Input placeholder="غیرفعال" disabled />
+          <Input placeholder="ایمیل" defaultValue="sara@example.com" latin />
+          <Input placeholder="شماره موبایل" defaultValue="۰۹۱۲" error="شماره‌ی موبایل کامل نیست" />
+          <Input placeholder="کد معرف" disabled />
+          <Input prefix="+98" placeholder="912 345 6789" keyboardType="phone-pad" />
+          <OtpInput value={otp} onChange={setOtp} />
+          <OtpInput value="1234" onChange={() => {}} length={5} error="کد اشتباه است" />
+          <Divider label="ورود آسان" />
+          <Button label="ورود با گوگل" variant="secondary" iconLeft="google" />
+          <Button label="ورود با اپل" variant="secondary" iconLeft="apple" />
+          <Button label="ورود با شماره موبایل" variant="secondary" iconLeft="phone" />
           <Row><Badge label="جدید" /><Badge label="پرو" bg={color.gamification.proSubtle} color={color.gamification.proDepth} /></Row>
           <Divider label="یا" />
         </Section>

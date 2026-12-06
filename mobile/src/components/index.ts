@@ -7,6 +7,7 @@ export * from './Badge';
 export * from './Divider';
 export * from './ScreenHeader';
 export * from './Input';
+export * from './OtpInput';
 export * from './Arrow';
 export * from './StatChip';
 export * from './ProgressBar';

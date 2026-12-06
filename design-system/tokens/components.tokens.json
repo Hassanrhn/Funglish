@@ -167,6 +167,21 @@
         "$type": "color",
         "$value": "{color.text.disabled}"
       }
+    },
+    "active": {
+      "$description": "Held-down / toggled-on look for every variant and tone: the brand colour, pressed onto its edge.",
+      "bg": {
+        "$type": "color",
+        "$value": "{color.brand.primary}"
+      },
+      "depth": {
+        "$type": "color",
+        "$value": "{color.brand.primary-depth}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.text.on-brand}"
+      }
     }
   },
   "option-card": {
@@ -338,6 +353,27 @@
     "typography": {
       "$type": "typography",
       "$value": "{typography.body}"
+    },
+    "prefix-text": {
+      "$type": "color",
+      "$value": "{color.text.secondary}",
+      "$description": "Country / area code before the number."
+    },
+    "prefix-divider": {
+      "$type": "color",
+      "$value": "{color.border.default}"
+    },
+    "otp-cell-size": {
+      "$type": "dimension",
+      "$value": "52px"
+    },
+    "otp-gap": {
+      "$type": "dimension",
+      "$value": "{space.8}"
+    },
+    "otp-typography": {
+      "$type": "typography",
+      "$value": "{typography.h2}"
     }
   },
   "feedback-sheet": {
@@ -364,6 +400,15 @@
     "incorrect-text": {
       "$type": "color",
       "$value": "{color.text.incorrect}"
+    },
+    "warning-bg": {
+      "$type": "color",
+      "$value": "{color.feedback.warning-subtle}",
+      "$description": "Almost right (typo, missing accent): pay attention."
+    },
+    "warning-text": {
+      "$type": "color",
+      "$value": "{color.text.warning}"
     }
   },
   "stat-chip": {

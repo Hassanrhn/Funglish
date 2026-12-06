@@ -21,7 +21,7 @@ export type ButtonProps = {
   size?: ButtonSize;
   /** Shows a spinner in place of the content (width is kept) and ignores presses. */
   loading?: boolean;
-  /** Holds the pressed look (for a toggled button, or to show the state in docs). */
+  /** Toggled-on / held-down look: brand colour, pressed onto its edge (every variant and tone). */
   active?: boolean;
   disabled?: boolean;
   /** Icons on the visual left / right, whatever the text direction. */
@@ -45,11 +45,12 @@ export const Button = memo(function Button({
 
   // Colours per variant; disabled wins, tint overrides everything.
   const look = tint ? { bg: tint.bg, edge: tint.edge, text: tint.text, border: undefined }
+    : active && !disabled ? { bg: b.active.bg, edge: b.active.depth, text: b.active.text, border: undefined }
     : off ? { bg: variant === 'ghost' ? 'transparent' : b.disabled.bg, edge: variant === 'ghost' ? 'transparent' : b.disabled.depthColor, text: b.disabled.text, border: undefined }
     : variant === 'primary' ? { bg: t.solid, edge: t.depth, text: b.onSolid, border: undefined }
     : variant === 'secondary' ? { bg: b.secondary.bg, edge: b.secondary.depthColor, text: t.text, border: b.secondary.border }
     : { bg: 'transparent', edge: 'transparent', text: t.text, border: undefined };
-  const depth = variant === 'ghost' ? 0 : b.depth;
+  const depth = variant === 'ghost' && !(active && !off) ? 0 : b.depth;
   const pressed = active && !off;
 
   return (

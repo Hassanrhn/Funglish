@@ -43,7 +43,7 @@ export const LevelNode = memo(function LevelNode({ kind = 'lesson', state, theme
       faceStyle={[styles.face, { height: size - ln.depth * 2 }]}
     >
       <Icon name={state === 'gold' ? 'star' : state === 'complete' ? 'tick' : kindIcon[kind]} size={30}
-        color={state === 'gold' ? color.reward.goldDepth : state === 'complete' ? ln.icon : undefined}
+        color={state === 'gold' ? color.reward.goldDepth : ln.icon /* white glyph on the node: no blue-on-orange */}
         muted={state === 'locked'} />
     </DepthPressable>
   );

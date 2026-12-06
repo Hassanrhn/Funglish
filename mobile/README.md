@@ -43,20 +43,20 @@ npm run tokens       # after editing design-system/tokens/*.json
 | Figma component | Code | Notes |
 |---|---|---|
 | Button | `Button` | `variant` primary · secondary · ghost; `tone` default · error · warning · success; `size` sm · md · lg; `loading`, `active`, `disabled`; `iconLeft` / `iconRight` (physical sides); `tint` |
-| Icons, Volume | `Icon`, `IconButton`, `SoundToggle` | original artwork, 38 icons in the shapes of the Figma kit (incl. talk, mission, chest, face, challenge) |
+| Icons, Volume | `Icon`, `IconButton`, `SoundToggle` | original artwork, 65 icons: the Figma-kit shapes, illustrations that replace emoji (faces, family, food, transport, books, celebrate …), `alert`, and the Google / Apple marks for social sign-in |
 | Header Counter | `StatChip` | streak, xp, heart, gem, inactive |
 | Context Bar (Map/Lesson/Prize/Popup/Headline) | `ContextBar` | one component, five arrangements |
 | Progress Bar (0–100%, with text) | `ProgressBar` | animated, highlight stripe, RTL fill |
 | Progress Ring | `ProgressRing` | also wraps the active path node |
 | Bottom Nav, Bottom Nav Button, Menu | `TabBar`, `TabButton` | icon tabs with an active square |
-| Bottom Nav (Action, Unavailable, Success …) | `LessonFooter` | idle, ready, correct, incorrect, detail text |
+| Bottom Nav (Action, Unavailable, Success …) | `LessonFooter` | idle, ready, correct, warning (amber: accepted but pay attention), incorrect, detail text |
 | Word, Word Selection, Answer | `WordChip`, `SentenceBuilder` | placeholders keep the bank stable |
 | Question Word, Question, Tooltip line | `QuestionWord`, `QuestionPrompt`, `SpeechBubble` | dotted underline, new word highlighted |
 | (web) Option card | `OptionCard` | pop / shake feedback |
 | Record Audio | `RecordButton` | animated waveform |
 | Section Header | `SectionHeader` | unit themes: orange, green, blue, purple |
 | Level, Level Icon | `LevelNode` | locked, active (+ring), complete, gold; 6 kinds |
-| Start Tooltip, Tooltip | `LessonTooltip`, `StartBubble`, `Arrow` | |
+| Start Tooltip, Tooltip | `LessonTooltip`, `StartBubble`, `Arrow` | `arrow` up (default) · down · none; `locked` |
 | Chests | `Chest` | bronze, silver, gold × open |
 | Tasks, Special Task | `QuestCard`, `ChallengeCard` | grouped placement (top, middle, bottom) |
 | Day Tracker, Check | `DayTracker`, `DayDot` | done, frozen, empty |
@@ -66,7 +66,9 @@ npm run tokens       # after editing design-system/tokens/*.json
 | Flag, Flag Selection, Selected Language | `CourseFlag`, `CourseTile`, `CourseRow` | English US / UK + "add course" |
 | "Why are you learning?" picture tiles | `ChoiceTile`, `ChoiceGrid` | single / multiple select, 2 columns, short last row keeps widths |
 | Header (Padding true/false), HR | `ScreenHeader` (`inset`), `Divider` (`label`) | |
-| Input (Duolingo-style login field) | `Input` | default · focus · filled · `actionLabel` (e.g. «فراموش کردی؟») · `error` + message · `disabled`; `latin` for English |
+| Input (Duolingo-style login field) | `Input` | default · focus · filled · `actionLabel` (e.g. «فراموش کردی؟») · `error` + message · `disabled`; `latin` for English; `prefix` (country / area code, e.g. "+98", split by a vertical line) |
+| OTP code | `OtpInput` | row of square cells, LTR; empty · focus · filled · `error` · `disabled`; SMS autofill and paste; `onComplete` |
+| Social sign-in | `Button variant="secondary" iconLeft="google" \| "apple" \| "phone"` | brand marks keep their own colours |
 | (web) Badge | `Badge` | |
 
 Left out on purpose: **Phone** (it's a device frame, not UI). Duolingo's owl, "Duo Pro" and its characters are replaced by Funglish's own icons (`pro`) and characters.
