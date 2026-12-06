@@ -339,6 +339,135 @@
         }
       },
       "$description": "Rotating unit themes for the learning path (section header, level nodes, tooltip)."
+    },
+    "lesson": {
+      "$description": "Lesson-subject palette for path nodes. Every base passes 3:1 against the white glyph (WCAG non-text contrast). Pick one per lesson kind or per subject.",
+      "orange": {
+        "base": {
+          "$type": "color",
+          "$value": "{color.orange.700}"
+        },
+        "depth": {
+          "$type": "color",
+          "$value": "{color.orange.900}"
+        },
+        "subtle": {
+          "$type": "color",
+          "$value": "{color.orange.100}"
+        }
+      },
+      "blue": {
+        "base": {
+          "$type": "color",
+          "$value": "{color.blue.700}"
+        },
+        "depth": {
+          "$type": "color",
+          "$value": "{color.blue.900}"
+        },
+        "subtle": {
+          "$type": "color",
+          "$value": "{color.blue.100}"
+        }
+      },
+      "purple": {
+        "base": {
+          "$type": "color",
+          "$value": "{color.purple.500}"
+        },
+        "depth": {
+          "$type": "color",
+          "$value": "{color.purple.700}"
+        },
+        "subtle": {
+          "$type": "color",
+          "$value": "{color.purple.100}"
+        }
+      },
+      "pink": {
+        "base": {
+          "$type": "color",
+          "$value": "{color.pink.500}"
+        },
+        "depth": {
+          "$type": "color",
+          "$value": "{color.pink.700}"
+        },
+        "subtle": {
+          "$type": "color",
+          "$value": "{color.pink.100}"
+        }
+      },
+      "green": {
+        "base": {
+          "$type": "color",
+          "$value": "{color.green.800}"
+        },
+        "depth": {
+          "$type": "color",
+          "$value": "{color.green.1000}"
+        },
+        "subtle": {
+          "$type": "color",
+          "$value": "{color.green.100}"
+        }
+      },
+      "navy": {
+        "base": {
+          "$type": "color",
+          "$value": "{color.navy.500}"
+        },
+        "depth": {
+          "$type": "color",
+          "$value": "{color.navy.700}"
+        },
+        "subtle": {
+          "$type": "color",
+          "$value": "{color.navy.100}"
+        }
+      },
+      "red": {
+        "base": {
+          "$type": "color",
+          "$value": "{color.red.500}"
+        },
+        "depth": {
+          "$type": "color",
+          "$value": "{color.red.700}"
+        },
+        "subtle": {
+          "$type": "color",
+          "$value": "{color.red.100}"
+        }
+      },
+      "amber": {
+        "base": {
+          "$type": "color",
+          "$value": "{color.amber.800}"
+        },
+        "depth": {
+          "$type": "color",
+          "$value": "{color.amber.1000}"
+        },
+        "subtle": {
+          "$type": "color",
+          "$value": "{color.amber.100}"
+        }
+      },
+      "lime": {
+        "base": {
+          "$type": "color",
+          "$value": "{color.lime.800}"
+        },
+        "depth": {
+          "$type": "color",
+          "$value": "{color.lime.1000}"
+        },
+        "subtle": {
+          "$type": "color",
+          "$value": "{color.lime.100}"
+        }
+      }
     }
   },
   "typography": {

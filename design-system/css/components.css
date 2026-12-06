@@ -278,9 +278,9 @@
 .section-header__title { font-size: var(--typography-subheading-font-size); font-weight: var(--font-weight-bold); }
 .section-header__guide { width: 64px; display: grid; place-items: center; border: 0; border-inline-start: 2px solid var(--_depth); background: transparent; cursor: pointer; }
 .section-header__guide img { width: 26px; height: 26px; }
-:is(.section-header, .level-node, .level-ring).theme-green { --_base: var(--color-unit-green-base);  --_depth: var(--color-unit-green-depth); }
-:is(.section-header, .level-node, .level-ring).theme-blue { --_base: var(--color-unit-blue-base);   --_depth: var(--color-unit-blue-depth); }
-:is(.section-header, .level-node, .level-ring).theme-purple { --_base: var(--color-unit-purple-base); --_depth: var(--color-unit-purple-depth); }
+:is(.section-header, .level-node, .level-ring).theme-green.theme-green { --_base: var(--color-unit-green-base);  --_depth: var(--color-unit-green-depth); }
+:is(.section-header, .level-node, .level-ring).theme-blue.theme-blue { --_base: var(--color-unit-blue-base);   --_depth: var(--color-unit-blue-depth); }
+:is(.section-header, .level-node, .level-ring).theme-purple.theme-purple { --_base: var(--color-unit-purple-base); --_depth: var(--color-unit-purple-depth); }
 
 /* ── Level node ── a stop on the path: locked / active (+ ring) / complete / gold */
 .level-node { --_base: var(--color-unit-orange-base); --_depth: var(--color-unit-orange-depth); --_bg: var(--_base); --_edge: var(--_depth);
@@ -442,3 +442,21 @@
 
 .social-login { display: grid; gap: var(--space-12); }
 .btn__icon--brand img { filter: none; }
+
+/* ── Path node colours: each lesson kind has its own colour (level-node.kind.*); .lesson-<colour> picks any colour of the lesson palette for a subject.
+   Precedence: .lesson-<colour> > .theme-<unit> > .kind-<kind> > default. Put the class on .level-node (and on .level-ring when there is one). */
+:is(.level-node, .level-ring).kind-lesson { --_base: var(--level-node-kind-lesson-bg); --_depth: var(--level-node-kind-lesson-depth); }
+:is(.level-node, .level-ring).kind-listening { --_base: var(--level-node-kind-listening-bg); --_depth: var(--level-node-kind-listening-depth); }
+:is(.level-node, .level-ring).kind-speaking { --_base: var(--level-node-kind-speaking-bg); --_depth: var(--level-node-kind-speaking-depth); }
+:is(.level-node, .level-ring).kind-video { --_base: var(--level-node-kind-video-bg); --_depth: var(--level-node-kind-video-depth); }
+:is(.level-node, .level-ring).kind-practice { --_base: var(--level-node-kind-practice-bg); --_depth: var(--level-node-kind-practice-depth); }
+:is(.level-node, .level-ring).kind-review { --_base: var(--level-node-kind-review-bg); --_depth: var(--level-node-kind-review-depth); }
+:is(.level-node, .level-ring).lesson-orange.lesson-orange { --_base: var(--color-lesson-orange-base); --_depth: var(--color-lesson-orange-depth); }
+:is(.level-node, .level-ring).lesson-blue.lesson-blue { --_base: var(--color-lesson-blue-base); --_depth: var(--color-lesson-blue-depth); }
+:is(.level-node, .level-ring).lesson-purple.lesson-purple { --_base: var(--color-lesson-purple-base); --_depth: var(--color-lesson-purple-depth); }
+:is(.level-node, .level-ring).lesson-pink.lesson-pink { --_base: var(--color-lesson-pink-base); --_depth: var(--color-lesson-pink-depth); }
+:is(.level-node, .level-ring).lesson-green.lesson-green { --_base: var(--color-lesson-green-base); --_depth: var(--color-lesson-green-depth); }
+:is(.level-node, .level-ring).lesson-navy.lesson-navy { --_base: var(--color-lesson-navy-base); --_depth: var(--color-lesson-navy-depth); }
+:is(.level-node, .level-ring).lesson-red.lesson-red { --_base: var(--color-lesson-red-base); --_depth: var(--color-lesson-red-depth); }
+:is(.level-node, .level-ring).lesson-amber.lesson-amber { --_base: var(--color-lesson-amber-base); --_depth: var(--color-lesson-amber-depth); }
+:is(.level-node, .level-ring).lesson-lime.lesson-lime { --_base: var(--color-lesson-lime-base); --_depth: var(--color-lesson-lime-depth); }

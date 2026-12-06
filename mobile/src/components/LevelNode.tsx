@@ -7,6 +7,7 @@ import { ProgressRing } from './ProgressRing';
 
 const ln = component.levelNode;
 
+export type LessonColor = keyof typeof color.lesson;
 export type LevelKind = 'lesson' | 'listening' | 'speaking' | 'video' | 'practice' | 'review';
 const kindIcon: Record<LevelKind, IconName> = { lesson: 'book', listening: 'headphones', speaking: 'mic', video: 'video', practice: 'practice', review: 'star' };
 
@@ -15,16 +16,20 @@ export type LevelState = 'locked' | 'active' | 'complete' | 'gold';
 export type LevelNodeProps = {
   kind?: LevelKind;
   state: LevelState;
+  /** Unit theme: colours every node of a unit the same (overrides the kind colour). */
   theme?: UnitTheme;
+  /** Subject colour from the lesson palette (color.lesson.*), e.g. 'green' for a food lesson. Overrides kind and theme. */
+  color?: LessonColor;
   /** Active node only: lessons done in this level → ring around the node. */
   progress?: { value: number; max: number };
   onPress?: () => void;
   label?: string;
 };
 
-/** A stop on the learning path. Active = unit colour (+ progress ring), gold = mastered, locked = grey. */
-export const LevelNode = memo(function LevelNode({ kind = 'lesson', state, theme = 'orange', progress, onPress, label }: LevelNodeProps) {
-  const t = color.unit[theme];
+/** A stop on the learning path. Each lesson kind has its own colour (component.levelNode.kind), re-themable per unit (`theme`) or per subject (`color`). Active (+ progress ring), complete, gold = mastered, locked = grey. */
+export const LevelNode = memo(function LevelNode({ kind = 'lesson', state, theme, color: subject, progress, onPress, label }: LevelNodeProps) {
+  // Colour: subject (lesson palette) > unit theme > the kind's default (component.levelNode.kind).
+  const t = subject ? color.lesson[subject] : theme ? color.unit[theme] : { base: ln.kind[kind].bg, depth: ln.kind[kind].depth };
   const look = state === 'locked' ? { bg: ln.lockedBg, edge: ln.lockedDepth }
     : state === 'gold' ? { bg: ln.goldBg, edge: ln.goldDepth }
     : { bg: t.base, edge: t.depth };

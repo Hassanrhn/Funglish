@@ -64,7 +64,7 @@ python3 design-system/scripts/build-preview.py   # rebuild the single-file page
 | Social sign-in | Google, Apple, phone; brand marks keep their colours | `.btn--secondary` + `.btn__icon--brand` | `<Button variant="secondary" iconLeft="google" />` |
 | Feedback / lesson footer | correct·warning·incorrect | `.feedback-sheet--correct/--warning/--incorrect`, `.lesson-footer.is-*` | `<LessonFooter state="correct·warning·incorrect" />` |
 | Lesson tooltip | arrow up·down·none; locked | `.tooltip .tooltip--down .tooltip--no-arrow .is-locked` | `<LessonTooltip arrow="up·down·none" locked />` |
-| Path node | locked·active (+ring)·complete·gold; 6 kinds; 4 themes | `.level-node .is-locked .is-gold .level-ring .theme-*` | `<LevelNode state kind theme progress />` |
+| Path node | locked·active (+ring)·complete·gold; 6 kinds, each with its own colour (`level-node.kind.*`); subject colour from `color.lesson.*` (all ≥3:1 with the white glyph); 4 unit themes. Precedence: subject > unit theme > kind | `.level-node .kind-* .lesson-* .theme-* .is-locked .is-gold .level-ring` | `<LevelNode state kind color theme progress />` |
 
 Every other component (option card, progress, stats, tab bar, word chips, quests, chests …) has its own sidebar page with a live demo, token table, HTML and RN code.
 

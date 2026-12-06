@@ -598,6 +598,69 @@
     "icon": {
       "$type": "color",
       "$value": "{color.text.on-brand}"
+    },
+    "kind": {
+      "$description": "Default colour per lesson kind. Change the reference to any color.lesson.* entry to re-theme a kind.",
+      "lesson": {
+        "bg": {
+          "$type": "color",
+          "$value": "{color.lesson.orange.base}"
+        },
+        "depth": {
+          "$type": "color",
+          "$value": "{color.lesson.orange.depth}"
+        }
+      },
+      "listening": {
+        "bg": {
+          "$type": "color",
+          "$value": "{color.lesson.blue.base}"
+        },
+        "depth": {
+          "$type": "color",
+          "$value": "{color.lesson.blue.depth}"
+        }
+      },
+      "speaking": {
+        "bg": {
+          "$type": "color",
+          "$value": "{color.lesson.purple.base}"
+        },
+        "depth": {
+          "$type": "color",
+          "$value": "{color.lesson.purple.depth}"
+        }
+      },
+      "video": {
+        "bg": {
+          "$type": "color",
+          "$value": "{color.lesson.pink.base}"
+        },
+        "depth": {
+          "$type": "color",
+          "$value": "{color.lesson.pink.depth}"
+        }
+      },
+      "practice": {
+        "bg": {
+          "$type": "color",
+          "$value": "{color.lesson.green.base}"
+        },
+        "depth": {
+          "$type": "color",
+          "$value": "{color.lesson.green.depth}"
+        }
+      },
+      "review": {
+        "bg": {
+          "$type": "color",
+          "$value": "{color.lesson.navy.base}"
+        },
+        "depth": {
+          "$type": "color",
+          "$value": "{color.lesson.navy.depth}"
+        }
+      }
     }
   },
   "section-header": {

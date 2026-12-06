@@ -55,7 +55,7 @@ npm run tokens       # after editing design-system/tokens/*.json
 | (web) Option card | `OptionCard` | pop / shake feedback |
 | Record Audio | `RecordButton` | animated waveform |
 | Section Header | `SectionHeader` | unit themes: orange, green, blue, purple |
-| Level, Level Icon | `LevelNode` | locked, active (+ring), complete, gold; 6 kinds |
+| Level, Level Icon | `LevelNode` | locked, active (+ring), complete, gold; 6 kinds, each with its own colour (`component.levelNode.kind.*`); `theme` (unit) or `color` (subject, any `color.lesson.*`: orange, blue, purple, pink, green, navy, red, amber, lime) |
 | Start Tooltip, Tooltip | `LessonTooltip`, `StartBubble`, `Arrow` | `arrow` up (default) · down · none; `locked` |
 | Chests | `Chest` | bronze, silver, gold × open |
 | Tasks, Special Task | `QuestCard`, `ChallengeCard` | grouped placement (top, middle, bottom) |

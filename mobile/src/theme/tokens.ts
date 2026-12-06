@@ -309,6 +309,53 @@ export const tokens = {
         depth: "#AF32FF",
         subtle: "#EFD5FF"
       }
+    },
+    lesson: {
+      orange: {
+        base: "#D95D00",
+        depth: "#8C3C00",
+        subtle: "#FFE7D4"
+      },
+      blue: {
+        base: "#0887C3",
+        depth: "#05587F",
+        subtle: "#D2EFFD"
+      },
+      purple: {
+        base: "#AF32FF",
+        depth: "#8900E1",
+        subtle: "#EFD5FF"
+      },
+      pink: {
+        base: "#E0409A",
+        depth: "#A3166B",
+        subtle: "#FFE0F0"
+      },
+      green: {
+        base: "#3E9001",
+        depth: "#255501",
+        subtle: "#E2FFCD"
+      },
+      navy: {
+        base: "#4887D8",
+        depth: "#255FAB",
+        subtle: "#DAE7F7"
+      },
+      red: {
+        base: "#FF2525",
+        depth: "#D80000",
+        subtle: "#FFD2D2"
+      },
+      amber: {
+        base: "#B36900",
+        depth: "#663C00",
+        subtle: "#FFEED5"
+      },
+      lime: {
+        base: "#609E12",
+        depth: "#375B0A",
+        subtle: "#EBFBD8"
+      }
     }
   },
   font: {
@@ -672,7 +719,33 @@ export const tokens = {
     lockedDepth: "#C3C3C3",
     goldBg: "#FFC800",
     goldDepth: "#D98000",
-    icon: "#FFFFFF"
+    icon: "#FFFFFF",
+    kind: {
+      lesson: {
+        bg: "#D95D00",
+        depth: "#8C3C00"
+      },
+      listening: {
+        bg: "#0887C3",
+        depth: "#05587F"
+      },
+      speaking: {
+        bg: "#AF32FF",
+        depth: "#8900E1"
+      },
+      video: {
+        bg: "#E0409A",
+        depth: "#A3166B"
+      },
+      practice: {
+        bg: "#3E9001",
+        depth: "#255501"
+      },
+      review: {
+        bg: "#4887D8",
+        depth: "#255FAB"
+      }
+    }
   },
   sectionHeader: {
     radius: 16,

@@ -171,6 +171,14 @@ export function Catalog() {
             <LevelNode state="locked" kind="video" />
             <LevelNode state="locked" kind="practice" />
           </Row>
+          <Text variant="label">نوع درس (رنگ پیش‌فرض هر نوع)</Text>
+          <Row wrap>
+            {(['lesson', 'listening', 'speaking', 'video', 'practice', 'review'] as const).map((k) => <LevelNode key={k} state="active" kind={k} />)}
+          </Row>
+          <Text variant="label">رنگ موضوع درس (color)</Text>
+          <Row wrap>
+            {(Object.keys(color.lesson) as (keyof typeof color.lesson)[]).map((c) => <LevelNode key={c} state="active" color={c} />)}
+          </Row>
           <LessonTooltip title="بگو اهل کجایی" subtitle="درس ۲ از ۵" actionLabel="شروع درس +۱۰ امتیاز" />
           <LessonTooltip title="در رستوران" subtitle="اول واحد قبلی را تمام کن" actionLabel="قفل" locked arrowAt={0.25} />
           <LessonTooltip title="بگو اهل کجایی" subtitle="درس ۲ از ۵" actionLabel="شروع درس +۱۰ امتیاز" arrow="down" />
