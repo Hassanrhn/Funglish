@@ -21,7 +21,8 @@ design-system/
 │   └── components.css           components, built only from component tokens
 ├── js/
 │   ├── persian.js               Persian digits, numbers, Toman prices, timers
-│   └── sounds.js                answer-feedback sounds
+│   ├── sounds.js                answer-feedback sounds
+│   └── component-demos.js       component-catalog interactions
 ├── scripts/
 │   ├── build-tokens.mjs         tokens/*.json → build/  (node, no dependencies)
 │   ├── build-preview.py         index.html → design-system-preview.html (one file, everything inlined)
@@ -135,6 +136,12 @@ Add `grid--show` to any `.grid` to overlay the columns while designing.
 `progress` (fills right-to-left) · `input` (default, focus, invalid) · `feedback-sheet` (correct, incorrect) · `stat-chip`
 (streak, XP, hearts, gems) · `badge`.
 
+### Figma-driven component update
+
+The [mood board review and change log](../docs/mood-board.md#december-board-review) maps the Figma pages and the numbered references to updated web components. Start with `#answer-choice`, `#match-pairs`, `#coach-note`, `#learning-milestone` and `#mobile-section-2` in the preview. The current component interactions also extend the word bank, audio, record, and field examples.
+
+The catalog checks sample answers in the browser. App scoring, account data, streak persistence, and microphone capture are separate integrations.
+
 ## Sound
 
 Original Funglish sounds, synthesised from scratch by `scripts/make-sounds.py`, so there are no licensing issues.
@@ -146,7 +153,15 @@ Original Funglish sounds, synthesised from scratch by `scripts/make-sounds.py`, 
 | `streak-5` | every 5th correct answer in a row |
 | `lesson-complete` | lesson finished |
 
-Each is in `.wav` (master) and `.mp3`. On the web, `createAnswerFeedback()` in `js/sounds.js` picks the right one automatically.
+Each effect is in `.wav` (master) and `.mp3`. The English sample at
+`assets/audio/morning-tea.mp3` (relative to this folder) is an original synthetic voice clip.
+Regenerate it from this folder with FFmpeg built with libflite and libmp3lame:
+
+```bash
+ffmpeg -f lavfi -i "flite=text='I drink tea every morning.':voice=slt" -codec:a libmp3lame -b:a 32k -ar 22050 assets/audio/morning-tea.mp3
+```
+
+On the web, `createAnswerFeedback()` in `js/sounds.js` picks the right one automatically.
 Native apps use the same files with the same mapping. Respect the user's mute setting (`sounds.setMuted`).
 
 ## Using the tokens in Figma

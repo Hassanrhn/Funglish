@@ -1607,6 +1607,140 @@ button.list-row:active, a.list-row:active { transform: translateY(var(--list-row
 .audio-pairs { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-12); }
 @media (prefers-reduced-motion: reduce) { .audio-option.is-playing .audio-option__wave i { animation: none; } }
 
+/* ── Answer exercises ── reuse option card surfaces with native choice controls. */
+.answer-choice-group {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.answer-choice-group legend { margin-block-end: var(--space-12); }
+.answer-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-12);
+}
+.answer-choice { position: relative; display: grid; }
+.answer-choice input {
+  position: absolute;
+  inline-size: var(--border-width-thin);
+  block-size: var(--border-width-thin);
+  opacity: 0;
+}
+.answer-choice .option-card {
+  min-block-size: var(--button-md-height);
+  justify-content: center;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.answer-choice:has(.option-card__icon) .option-card {
+  flex-direction: column;
+  justify-content: start;
+}
+.answer-choice .option-card__icon { inline-size: var(--space-48); block-size: var(--space-48); }
+.answer-choice input:focus-visible + .option-card {
+  outline: var(--border-width-default) solid var(--color-border-focus);
+  outline-offset: var(--space-2);
+}
+.answer-choice input:checked + .option-card:not(.is-correct, .is-incorrect) {
+  --_bg: var(--option-card-selected-bg);
+  --_border: var(--option-card-selected-border);
+  --_text: var(--color-text-brand-strong);
+}
+.match-pairs__column, .answer-exercise { display: grid; gap: var(--space-12); }
+.match-pairs__column { min-inline-size: 0; }
+.match-pairs__column .option-card {
+  min-block-size: var(--button-md-height);
+  justify-content: center;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.answer-exercise .field.is-correct {
+  background: var(--option-card-correct-bg);
+  border-color: var(--option-card-correct-border);
+}
+.answer-exercise__actions { display: flex; flex-wrap: wrap; gap: var(--space-8); }
+.answer-exercise__status {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-bold);
+  min-block-size: 1.6em;
+  margin: 0;
+}
+.answer-exercise__status.is-correct {
+  border-inline-start: var(--border-width-default) solid var(--option-card-correct-border);
+  padding-inline-start: var(--space-8);
+}
+.answer-exercise__status.is-incorrect { color: var(--color-text-incorrect); }
+.answer-exercise__note { margin: 0; }
+.answer-exercise [hidden] { display: none; }
+.answer-exercise:not(.stage) { padding: var(--space-16); }
+.audio-option__label { color: var(--color-text-primary); direction: rtl; }
+.answer-choice .option-card.is-correct, .match-pairs__column .option-card.is-correct {
+  --_text: var(--color-text-primary);
+}
+.answer-exercise .audio-option { padding-inline: var(--space-8); gap: var(--space-8); }
+.audio-option[aria-pressed="true"] { --_border: var(--option-card-selected-border); }
+.record-btn .record-btn__idle { display: flex; align-items: center; gap: var(--space-8); }
+.record-btn.is-recording .record-btn__idle { display: none; }
+
+/* ── Coach, conversation and milestone cards. */
+.coach-note {
+  display: grid;
+  grid-template-columns: var(--space-64) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-12);
+  background: var(--speech-bubble-bg);
+  border: var(--border-width-default) solid var(--speech-bubble-border);
+  border-radius: var(--speech-bubble-radius);
+  padding: var(--speech-bubble-padding);
+}
+.coach-note img { display: block; inline-size: 100%; }
+.coach-note__title, .coach-note__body { margin: 0; }
+.coach-note__body { color: var(--color-text-secondary); }
+.coach-note--hint, .coach-note--retry { background: var(--color-bg-subtle); }
+.coach-note--celebrate { background: var(--color-feedback-correct-subtle); }
+.conversation-line { display: grid; gap: var(--space-8); min-inline-size: 0; }
+.conversation-line .speech-bubble::before { content: none; }
+.conversation-line .speech-bubble { align-items: flex-start; }
+.conversation-line .speech-bubble img { flex: none; }
+
+.milestone {
+  display: grid;
+  gap: var(--space-16);
+  padding: var(--space-16);
+  border: var(--list-row-border-width) solid var(--list-row-border);
+  border-radius: var(--list-row-radius);
+  background: var(--list-row-bg);
+}
+.milestone__title, .milestone__description { margin: 0; }
+.milestone__description { color: var(--color-text-secondary); }
+.milestone__metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--space-64)), 1fr));
+  gap: var(--space-8);
+  margin: 0;
+}
+.milestone__metrics > div {
+  padding: var(--space-8);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-subtle);
+  text-align: center;
+}
+.milestone__metrics dt { font-size: var(--typography-body-sub-font-size); }
+.milestone__metrics dd {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  margin: 0;
+  font-weight: var(--font-weight-bold);
+}
+.milestone__metrics .milestone__xp { background: var(--color-gamification-xp-subtle); }
+.milestone__metrics .milestone__accuracy { background: var(--color-feedback-correct-subtle); }
+.milestone__metrics .milestone__time { background: var(--color-feedback-info-subtle); }
+.milestone__progress { display: grid; gap: var(--space-8); }
+.milestone__progress p { margin: 0; }
+
 </style>
 <script>
 // GENERATED by scripts/build-tokens.mjs
@@ -1848,6 +1982,20 @@ input[type="range"] { width: 100%; accent-color: var(--color-brand-primary); }
 .login__legal { margin: 0; text-align: center; color: var(--color-text-tertiary); font-size: 13px; }
 .login__legal a { color: var(--color-text-secondary); font-weight: var(--font-weight-bold); }
 @media (max-width: 760px) { .pose-grid--6 { grid-template-columns:repeat(3, minmax(0,1fr)); } .pose-grid--4 { grid-template-columns:repeat(2, minmax(0,1fr)); } }
+
+/* Mobile-width composition of the Section 2 component demos. */
+.mobile-preview { max-inline-size: 420px; }
+.mobile-preview h2 { margin-block: var(--space-32) var(--space-16); }
+.mobile-preview .preview-faq,
+.mobile-preview .preview-calendar { margin-block-start: var(--space-12); }
+.preview-actions { display: flex; flex-wrap: wrap; gap: var(--space-12); }
+.preview-select select { appearance: none; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; min-block-size: 100%; }
+.preview-select .field__chevron { pointer-events: none; }
+.preview-overlay { max-inline-size: min(420px, 100%); max-block-size: 90dvh; border: 0; padding: 0; background: transparent; }
+.preview-overlay::backdrop { background: var(--modal-scrim); }
+.preview-overlay--sheet { inline-size: min(420px, 100%); margin-block-end: 0; }
+.mobile-preview .calendar__grid { grid-template-columns: repeat(7, minmax(0, var(--calendar-cell-size))); }
+.mobile-preview .calendar__day { inline-size: 100%; }
 </style>
 </head>
 <body>
@@ -2246,7 +2394,7 @@ feedback.complete();          // lesson-complete</div>
     <div><div class="state-label">با دکمه‌ی داخلی <code>field__action</code></div><label class="field is-focus"><input type="password" placeholder="رمز عبور" aria-label="رمز عبور"><button class="field__action" type="button">فراموش کردی؟</button></label></div>
     <div><div class="state-label">خطا <code>is-error + field-msg</code></div><label class="field is-error"><input value="۰۹۱۲" placeholder="شماره موبایل" aria-invalid="true" aria-describedby="in-err" aria-label="شماره موبایل"></label><div class="field-msg" id="in-err" role="alert">شماره‌ی موبایل کامل نیست</div></div>
     <div><div class="state-label">غیرفعال <code>is-disabled</code></div><label class="field is-disabled"><input placeholder="کد معرف" disabled aria-label="کد معرف"></label></div>
-    
+
     <div><div class="state-label">گروه فیلدها <code>field-group</code></div><div class="field-group"><label class="field"><input placeholder="شماره موبایل یا ایمیل" aria-label="شماره موبایل یا ایمیل"></label><label class="field"><input type="password" placeholder="رمز عبور" aria-label="رمز عبور"><button class="field__action" type="button">فراموش کردی؟</button></label></div></div>
   </div>
 
@@ -2275,6 +2423,19 @@ feedback.complete();          // lesson-complete</div>
     <li>همه‌ی فیلدها placeholder دارند، حتی وقتی پر شده‌اند (برای وقتی که کاربر متن را پاک می‌کند).</li>
     <li>شماره و کد را پیش از ارسال با <code>toLatinDigits</code> تبدیل کنید.</li>
   </ol>
+  <h2>خطای ایمیل با پیشنهاد قابل انتخاب</h2>
+  <form class="stage answer-exercise" data-email-demo novalidate>
+    <label class="field-label" for="email-demo-input">ایمیل</label>
+    <div class="field">
+      <img class="field__icon" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48cGF0aCBkPSJNMy41IDYuNWgxN3YxMWgtMTdaTTQgN2w4IDYuMkwyMCA3IiBzdHJva2U9IiNBRkFGQUYiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGZpbGw9Im5vbmUiPjwvcGF0aD48L3N2Zz4K" alt="" width="22" height="22">
+      <input id="email-demo-input" type="email" placeholder="ایمیل" value="learner@example.c" aria-describedby="email-demo-status" dir="ltr" autocomplete="off" required>
+    </div>
+    <p class="answer-exercise__status" id="email-demo-status" role="status" data-email-status></p>
+    <div class="answer-exercise__actions">
+      <button class="btn" type="submit"><span class="btn__label">بررسی قالب</span></button>
+      <button class="btn btn--secondary btn--neutral" type="button" lang="en" aria-label="استفاده از پیشنهاد learner@example.com" data-email-suggestion hidden>learner@example.com</button>
+    </div>
+  </form>
   <h2>توکن‌ها</h2>
   <div class="table-wrap"><table class="ttable" data-tokens="input."></table></div>
   <div data-code="HTML">&lt;label class=&quot;field&quot;&gt;
@@ -2619,11 +2780,139 @@ feedback.complete();          // lesson-complete</div>
   <div class="doc-eyebrow">کامپوننت‌ها</div>
   <h1 class="text-h1">حلقه‌ی پیشرفت</h1>
   <p class="doc-lead">پیشرفت دایره‌ای با عدد وسط؛ دور گره‌ی فعال مسیر هم همین حلقه است.</p>
-  <div class="stage row"><div class="progress-ring" style="--value:0" role="progressbar" aria-valuenow="0" aria-valuemax="5"><span data-num="0/5"></span></div><div class="progress-ring" style="--value:40" role="progressbar" aria-valuenow="2" aria-valuemax="5"><span data-num="2/5"></span></div><div class="progress-ring" style="--value:100" role="progressbar" aria-valuenow="5" aria-valuemax="5"><span data-num="5/5"></span></div></div>
+  <div class="stage row"><div class="progress-ring" style="--value:0" role="progressbar" aria-valuenow="0" aria-valuemax="5"><span data-num-text="0/5"></span></div><div class="progress-ring" style="--value:40" role="progressbar" aria-valuenow="2" aria-valuemax="5"><span data-num-text="2/5"></span></div><div class="progress-ring" style="--value:100" role="progressbar" aria-valuenow="5" aria-valuemax="5"><span data-num-text="5/5"></span></div></div>
   <h2>توکن‌ها</h2>
   <div class="table-wrap"><table class="ttable" data-tokens="progress-ring."></table></div>
   <div data-code="HTML">&lt;div class=&quot;progress-ring&quot; style=&quot;--value: 40&quot; role=&quot;progressbar&quot; aria-valuenow=&quot;2&quot; aria-valuemax=&quot;5&quot;&gt;۲/۵&lt;/div&gt;</div>
   <div data-code="React Native">&lt;ProgressRing value={2} max={5} /&gt;</div>
+</section>
+
+<section class="doc-page" data-page="answer-choice" data-group="کامپوننت‌ها" data-icon-img="puzzle" data-title="گزینه‌های تمرین">
+  <div class="doc-eyebrow">کامپوننت‌ها</div>
+  <h1 class="text-h1">گزینه‌های تمرین</h1>
+  <p class="doc-lead">انتخاب تصویر، درک جمله و جای خالی با کارت‌های دوجهته و بازخورد روشن.</p>
+  <h2>انتخاب تصویر</h2>
+  <form class="stage answer-exercise" data-answer-exercise>
+    <fieldset class="answer-choice-group">
+      <legend class="text-subheading">کدوم تصویر <b lang="en">tea</b> رو نشون می‌ده؟</legend>
+      <div class="answer-choice-grid">
+      <label class="answer-choice">
+        <input type="radio" name="tea-image" data-choice data-correct>
+        <span class="option-card"><img class="option-card__icon" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNMyA5aDE1djQuNWE3LjUgNy41IDAgMCAxLTE1IDBaIiBmaWxsPSIjNkVGRDA0Ij48L3BhdGg+PHBhdGggZD0iTTE4IDEwLjVoMS4yYTIuNSAyLjUgMCAwIDEgMCA1SDE3IiBzdHJva2U9IiM2RUZEMDQiIHN0cm9rZS13aWR0aD0iMi4yIiBmaWxsPSJub25lIj48L3BhdGg+PHBhdGggZD0iTTEyIDlWNS41IiBzdHJva2U9IiNBRkFGQUYiIHN0cm9rZS13aWR0aD0iMS4yIj48L3BhdGg+PHJlY3QgeD0iMTAuNiIgeT0iMi41IiB3aWR0aD0iMi44IiBoZWlnaHQ9IjMuNCIgcng9IjAuNiIgZmlsbD0iI0ZGRDEyQiI+PC9yZWN0PjxwYXRoIGQ9Ik04IDEzLjVjMi0yLjYgNC40LTIuNiA1LjQtMi4yLS40IDIuMi0zIDMuNi01LjQgMi4yWiIgZmlsbD0iIzRCQUUwMiI+PC9wYXRoPjwvZz48L3N2Zz4K" alt="" width="48" height="48"><span>چای</span></span>
+      </label>
+      <label class="answer-choice">
+        <input type="radio" name="tea-image" data-choice>
+        <span class="option-card"><img class="option-card__icon" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNOCAyLjVjLTEgMS4yIDEgMi4yIDAgMy41TTEyIDIuNWMtMSAxLjIgMSAyLjIgMCAzLjUiIHN0cm9rZT0iI0MzQzNDMyIgc3Ryb2tlLXdpZHRoPSIxLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZmlsbD0ibm9uZSI+PC9wYXRoPjxwYXRoIGQ9Ik0zIDhoMTV2NmE2IDYgMCAwIDEtNiA2SDlhNiA2IDAgMCAxLTYtNloiIGZpbGw9IiNBRjMyRkYiPjwvcGF0aD48cGF0aCBkPSJNMTggOS41aDFhMi41IDIuNSAwIDAgMSAwIDVoLTEuNCIgc3Ryb2tlPSIjQUYzMkZGIiBzdHJva2Utd2lkdGg9IjIuMiIgZmlsbD0ibm9uZSI+PC9wYXRoPjxlbGxpcHNlIGN4PSIxMC41IiBjeT0iOCIgcng9IjcuNSIgcnk9IjEuNCIgZmlsbD0iIzhDM0MwMCI+PC9lbGxpcHNlPjxyZWN0IHg9IjIiIHk9IjIwLjUiIHdpZHRoPSIxNyIgaGVpZ2h0PSIyIiByeD0iMSIgZmlsbD0iI0MzQzNDMyI+PC9yZWN0PjwvZz48L3N2Zz4K" alt="" width="48" height="48"><span>قهوه</span></span>
+      </label>
+      <label class="answer-choice">
+        <input type="radio" name="tea-image" data-choice>
+        <span class="option-card"><img class="option-card__icon" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cmVjdCB4PSI1LjUiIHk9IjEuNSIgd2lkdGg9IjEzIiBoZWlnaHQ9IjIxIiByeD0iMyIgZmlsbD0iIzM0MzQzMyI+PC9yZWN0PjxyZWN0IHg9IjcuMiIgeT0iNC40IiB3aWR0aD0iOS42IiBoZWlnaHQ9IjE0IiByeD0iMS4yIiBmaWxsPSIjRkY2RDAwIj48L3JlY3Q+PHJlY3QgeD0iMTAuMiIgeT0iMi42IiB3aWR0aD0iMy42IiBoZWlnaHQ9IjEiIHJ4PSIwLjUiIGZpbGw9IiNBRkFGQUYiPjwvcmVjdD48Y2lyY2xlIGN4PSIxMiIgY3k9IjIwLjQiIHI9IjAuOSIgZmlsbD0iI0FGQUZBRiI+PC9jaXJjbGU+PC9nPjwvc3ZnPgo=" alt="" width="48" height="48"><span>تلفن</span></span>
+      </label>
+      <label class="answer-choice">
+        <input type="radio" name="tea-image" data-choice>
+        <span class="option-card"><img class="option-card__icon" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cmVjdCB4PSIyLjUiIHk9IjQiIHdpZHRoPSI0LjYiIGhlaWdodD0iMTciIHJ4PSIxLjIiIGZpbGw9IiMxQ0IwRjYiPjwvcmVjdD48cmVjdCB4PSI4IiB5PSIyIiB3aWR0aD0iNC42IiBoZWlnaHQ9IjE5IiByeD0iMS4yIiBmaWxsPSIjRkYyNTI1Ij48L3JlY3Q+PHJlY3QgeD0iMTQuMSIgeT0iNC42IiB3aWR0aD0iNC42IiBoZWlnaHQ9IjE2LjYiIHJ4PSIxLjIiIGZpbGw9IiM2RUZEMDQiIHRyYW5zZm9ybT0icm90YXRlKC0xNCAxNi40IDEyLjkpIj48L3JlY3Q+PHBhdGggZD0iTTMuNSA4aDIuNk05IDZoMi42IiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMS40IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjwvcGF0aD48cmVjdCB4PSIxLjUiIHk9IjIwLjUiIHdpZHRoPSIyMSIgaGVpZ2h0PSIyIiByeD0iMSIgZmlsbD0iI0FGQUZBRiI+PC9yZWN0PjwvZz48L3N2Zz4K" alt="" width="48" height="48"><span>کتاب</span></span>
+      </label>
+      </div>
+    </fieldset>
+    <div class="answer-exercise__actions">
+      <button class="btn" type="submit" data-check-answer disabled><span class="btn__label">بررسی</span></button>
+      <button class="btn btn--secondary" type="reset" data-reset-answer><span class="btn__label">از اول</span></button>
+    </div>
+    <p class="answer-exercise__status" role="status" data-answer-result></p>
+    <p class="answer-exercise__note" data-answer-note hidden><b lang="en">Tea</b> یعنی «چای».</p>
+  </form>
+
+  <h2>درست یا نادرست</h2>
+  <form class="stage answer-exercise" data-answer-exercise>
+    <p class="answer-exercise__note" lang="en">I have two sisters.</p>
+    <fieldset class="answer-choice-group">
+      <legend><span lang="en">The speaker has three sisters.</span></legend>
+      <div class="answer-choice-grid">
+      <label class="answer-choice">
+        <input type="radio" name="story-check" data-choice>
+        <span class="option-card"><img class="option-card__icon" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxMCIgZmlsbD0iIzU4Q0MwMiI+PC9jaXJjbGU+PHBhdGggZD0ibTcuNSAxMi4zIDMgMyA2LTYuMyIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmaWxsPSJub25lIj48L3BhdGg+PC9nPjwvc3ZnPgo=" alt="" width="48" height="48"><span>درست</span></span>
+      </label>
+      <label class="answer-choice">
+        <input type="radio" name="story-check" data-choice data-correct>
+        <span class="option-card"><img class="option-card__icon" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxMCIgZmlsbD0iI0ZGNEI0QiI+PC9jaXJjbGU+PHBhdGggZD0ibTguNSA4LjUgNyA3bTAtNy03IDciIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PC9wYXRoPjwvZz48L3N2Zz4K" alt="" width="48" height="48"><span>نادرست</span></span>
+      </label>
+      </div>
+    </fieldset>
+    <div class="answer-exercise__actions">
+      <button class="btn" type="submit" data-check-answer disabled><span class="btn__label">بررسی</span></button>
+      <button class="btn btn--secondary" type="reset" data-reset-answer><span class="btn__label">از اول</span></button>
+    </div>
+    <p class="answer-exercise__status" role="status" data-answer-result></p>
+    <p class="answer-exercise__note" data-answer-note hidden>گوینده می‌گه دو خواهر داره. <span lang="en">Two</span> یعنی دو.</p>
+  </form>
+
+  <h2>جای خالی</h2>
+  <form class="stage answer-exercise" data-answer-exercise>
+    <fieldset class="answer-choice-group">
+      <legend><span lang="en" aria-label="I blank tea every morning.">I ___ tea every morning.</span></legend>
+      <div class="answer-choice-grid">
+      <label class="answer-choice">
+        <input type="radio" name="cloze-word" data-choice data-correct>
+        <span class="option-card"><span lang="en">drink</span></span>
+      </label>
+      <label class="answer-choice">
+        <input type="radio" name="cloze-word" data-choice>
+        <span class="option-card"><span lang="en">read</span></span>
+      </label>
+      </div>
+    </fieldset>
+    <div class="answer-exercise__actions">
+      <button class="btn" type="submit" data-check-answer disabled><span class="btn__label">بررسی</span></button>
+      <button class="btn btn--secondary" type="reset" data-reset-answer><span class="btn__label">از اول</span></button>
+    </div>
+    <p class="answer-exercise__status" role="status" data-answer-result></p>
+    <p class="answer-exercise__note" data-answer-note hidden>برای نوشیدن از <b lang="en">drink</b> استفاده کن.</p>
+  </form>
+  <ol class="rules"><li>دستور کوتاه و مستقل از رنگ یا تصویر باشد.</li><li>بعد از انتخاب، «بررسی» فعال می‌شود. در صورت خطا، یک سرنخ کوتاه برای تلاش بعدی بده.</li></ol>
+  <h2>توکن‌ها</h2>
+  <div class="table-wrap"><table class="ttable" data-tokens="option-card."></table></div>
+  <div data-code="HTML">&lt;fieldset class="answer-choice-group"&gt;
+  &lt;legend&gt;کدوم تصویر چای رو نشون می‌ده؟&lt;/legend&gt;
+  &lt;div class="answer-choice-grid"&gt;
+    &lt;label class="answer-choice"&gt;
+      &lt;input type="radio" name="image-answer"&gt;
+      &lt;span class="option-card"&gt;چای&lt;/span&gt;
+    &lt;/label&gt;
+  &lt;/div&gt;
+&lt;/fieldset&gt;</div>
+</section>
+
+<section class="doc-page" data-page="match-pairs" data-group="کامپوننت‌ها" data-icon-img="letters" data-title="جفت کردن واژه‌ها">
+  <div class="doc-eyebrow">کامپوننت‌ها</div>
+  <h1 class="text-h1">جفت کردن واژه‌ها</h1>
+  <p class="doc-lead">واژه‌ی انگلیسی و معنی فارسی‌اش را با دو انتخاب به هم وصل کن.</p>
+  <div class="stage answer-exercise" data-match-pairs>
+    <div class="answer-choice-grid">
+      <div class="match-pairs__column" lang="en">
+        <button class="option-card" type="button" data-side="en" data-pair="coffee" aria-pressed="false">Coffee</button>
+        <button class="option-card" type="button" data-side="en" data-pair="tea" aria-pressed="false">Tea</button>
+        <button class="option-card" type="button" data-side="en" data-pair="water" aria-pressed="false">Water</button>
+      </div>
+      <div class="match-pairs__column" lang="fa">
+        <button class="option-card" type="button" data-side="fa" data-pair="water" aria-pressed="false">آب</button>
+        <button class="option-card" type="button" data-side="fa" data-pair="tea" aria-pressed="false">چای</button>
+        <button class="option-card" type="button" data-side="fa" data-pair="coffee" aria-pressed="false">قهوه</button>
+      </div>
+    </div>
+    <p class="answer-exercise__status" role="status" data-pair-status></p>
+    <div class="answer-exercise__actions"><button class="btn btn--secondary" type="button" data-reset-pairs><span class="btn__label">از اول</span></button></div>
+  </div>
+  <ol class="rules"><li>از هر ستون یک واژه انتخاب کن. جفت درست قفل می‌شود و جفت نادرست قابل تلاش دوباره است.</li><li>بازخورد متنی وضعیت جفت را روشن می‌کند. ترتیب ستون انگلیسی چپ‌به‌راست است.</li></ol>
+  <h2>توکن‌ها</h2>
+  <div class="table-wrap"><table class="ttable" data-tokens="option-card."></table></div>
+  <div data-code="HTML">&lt;div class="answer-choice-grid"&gt;
+  &lt;div class="match-pairs__column" lang="en"&gt;
+    &lt;button class="option-card" type="button" aria-pressed="false"&gt;Tea&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="match-pairs__column" lang="fa"&gt;
+    &lt;button class="option-card" type="button" aria-pressed="false"&gt;چای&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</div>
 </section>
 
 <section class="doc-page" data-page="word-chip" data-group="کامپوننت‌ها" data-icon="▢" data-title="کلمه و جمله‌ساز">
@@ -2634,6 +2923,24 @@ feedback.complete();          // lesson-complete</div>
     <div class="state-label">خط جواب</div><div class="answer-lines" dir="ltr"><button class="word-chip">I</button><button class="word-chip">live</button></div>
     <div class="state-label">بانک کلمه‌ها <code>is-used = جای خالی</code></div><div class="word-bank"><button class="word-chip is-used" disabled>I</button><button class="word-chip is-used" disabled>live</button><button class="word-chip">with</button><button class="word-chip">my</button><button class="word-chip">parents</button><button class="word-chip">friends</button><button class="word-chip">travel</button></div>
   </div>
+  <h2>جمله‌ساز قابل تمرین</h2>
+  <form class="stage answer-exercise" data-answer-exercise data-expected="I drink tea">
+    <p class="answer-exercise__note">«من چای می‌نوشم» را به انگلیسی بساز.</p>
+    <div class="answer-lines" role="group" aria-label="واژه‌های پاسخ" lang="en"></div>
+    <div class="word-bank" role="group" aria-label="بانک واژه" lang="en">
+      <button class="word-chip" type="button" data-word="tea">tea</button>
+      <button class="word-chip" type="button" data-word="read">read</button>
+      <button class="word-chip" type="button" data-word="I">I</button>
+      <button class="word-chip" type="button" data-word="drink">drink</button>
+    </div>
+    <div class="answer-exercise__actions">
+      <button class="btn" type="submit" data-check-answer disabled><span class="btn__label">بررسی</span></button>
+      <button class="btn btn--secondary" type="reset" data-reset-answer><span class="btn__label">از اول</span></button>
+    </div>
+    <p class="answer-exercise__status" role="status" data-answer-result></p>
+    <p class="answer-exercise__note" data-answer-note hidden>فاعل اول می‌آد: <b lang="en">I</b>، بعد فعل و مفعول.</p>
+  </form>
+  <p>با انتخاب واژه در خط جواب، آن را به بانک برگردان. برای چیدن واژه‌ها می‌توانی از صفحه‌کلید هم استفاده کنی.</p>
   <h2>توکن‌ها</h2>
   <div class="table-wrap"><table class="ttable" data-tokens="word-chip.,answer-line."></table></div>
   <div data-code="HTML">&lt;div class=&quot;answer-lines&quot;&gt;&lt;button class=&quot;word-chip&quot;&gt;I&lt;/button&gt;&lt;/div&gt;
@@ -2672,6 +2979,49 @@ feedback.complete();          // lesson-complete</div>
 &lt;QuestionWord word=&quot;parents&quot; isNew /&gt;</div>
 </section>
 
+<section class="doc-page" data-page="coach-note" data-group="کامپوننت‌ها" data-icon-img="talk" data-title="پیام شخصیت و مرور گفتگو">
+  <div class="doc-eyebrow">کامپوننت‌ها</div>
+  <h1 class="text-h1">پیام شخصیت و مرور گفتگو</h1>
+  <p class="doc-lead">فان، واژه، آوا و گپ در راهنمایی، تمرین دوباره و جشن نقش مشخصی دارند.</p>
+  <div class="stage cols-2">
+    <article class="coach-note">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMjAgMjAwIiB3aWR0aD0iMjIwIiBoZWlnaHQ9IjIwMCI+PGVsbGlwc2UgY3g9IjExMCIgY3k9IjE4MCIgcng9IjM0IiByeT0iNSIgZmlsbD0iIzAwMCIgb3BhY2l0eT0iLjA4Ii8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTcgNDYpIHJvdGF0ZSgwIDUzIDEwMikiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUzIDApIHNjYWxlKDEgMSkgdHJhbnNsYXRlKC01MyAwKSI+PHBhdGggZD0iTTE2IDU2UTQgNjYgMCA4MiIgc3Ryb2tlPSIjMzQzNDMzIiBzdHJva2Utd2lkdGg9IjguMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmaWxsPSJub25lIiB2ZWN0b3ItZWZmZWN0PSJub24tc2NhbGluZy1zdHJva2UiLz48cGF0aCBkPSJNODYgNTZROTggNjYgMTAyIDgyIiBzdHJva2U9IiMzNDM0MzMiIHN0cm9rZS13aWR0aD0iOC4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGZpbGw9Im5vbmUiIHZlY3Rvci1lZmZlY3Q9Im5vbi1zY2FsaW5nLXN0cm9rZSIvPjxwYXRoIGQ9Ik0yNiA5OFEyNCAxMTIgMjMgMTI4IiBzdHJva2U9IiMzNDM0MzMiIHN0cm9rZS13aWR0aD0iOC4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGZpbGw9Im5vbmUiIHZlY3Rvci1lZmZlY3Q9Im5vbi1zY2FsaW5nLXN0cm9rZSIvPjxwYXRoIGQ9Ik0yMyAxMjhoLTExIiBzdHJva2U9IiM0NEM2N0YiIHN0cm9rZS13aWR0aD0iMTAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0ibm9uZSIgdmVjdG9yLWVmZmVjdD0ibm9uLXNjYWxpbmctc3Ryb2tlIi8+PHBhdGggZD0iTTQ2IDk4UTQ4IDExMiA0OSAxMjgiIHN0cm9rZT0iIzM0MzQzMyIgc3Ryb2tlLXdpZHRoPSI4LjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0ibm9uZSIgdmVjdG9yLWVmZmVjdD0ibm9uLXNjYWxpbmctc3Ryb2tlIi8+PHBhdGggZD0iTTQ5IDEyOGgxMSIgc3Ryb2tlPSIjNDRDNjdGIiBzdHJva2Utd2lkdGg9IjEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGZpbGw9Im5vbmUiIHZlY3Rvci1lZmZlY3Q9Im5vbi1zY2FsaW5nLXN0cm9rZSIvPjxyZWN0IHg9IjEyIiB5PSI0MCIgd2lkdGg9Ijc4IiBoZWlnaHQ9IjMwIiByeD0iMTQiIGZpbGw9IiNGRjZEMDAiLz48cmVjdCB4PSIxMiIgeT0iNTYiIHdpZHRoPSI0NiIgaGVpZ2h0PSI0NiIgcng9IjE1IiBmaWxsPSIjRkY2RDAwIi8+PGcgdHJhbnNmb3JtPSJyb3RhdGUoLTMgNTMgMjIpIj48cmVjdCB4PSI0IiB5PSIyIiB3aWR0aD0iOTgiIGhlaWdodD0iNDIiIHJ4PSIyMSIgZmlsbD0iI0ZGQ0Y3QiIvPjxyZWN0IHg9IjE0IiB5PSI4IiB3aWR0aD0iMjYiIGhlaWdodD0iNiIgcng9IjMiIGZpbGw9IiNGRkZGRkYiIG9wYWNpdHk9Ii40NSIvPjwvZz48Y2lyY2xlIGN4PSIyNiIgY3k9IjMxIiByPSI0LjYiIGZpbGw9IiNGRkZGRkYiIG9wYWNpdHk9Ii4yNSIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iMzEiIHI9IjQuNiIgZmlsbD0iI0ZGRkZGRiIgb3BhY2l0eT0iLjI1Ii8+PC9nPjxjaXJjbGUgY3g9IjQxIiBjeT0iMjIiIHI9IjguNSIgZmlsbD0iI0ZGRkZGRiIgLz48Y2lyY2xlIGN4PSI0MiIgY3k9IjIzIiByPSI0LjgiIGZpbGw9IiMzNDM0MzMiIC8+PGNpcmNsZSBjeD0iNDMuNSIgY3k9IjIxIiByPSIxLjQiIGZpbGw9IiNGRkZGRkYiIC8+PGNpcmNsZSBjeD0iNjUiIGN5PSIyMiIgcj0iOC41IiBmaWxsPSIjRkZGRkZGIiAvPjxjaXJjbGUgY3g9IjY2IiBjeT0iMjMiIHI9IjQuOCIgZmlsbD0iIzM0MzQzMyIgLz48Y2lyY2xlIGN4PSI2Ny41IiBjeT0iMjEiIHI9IjEuNCIgZmlsbD0iI0ZGRkZGRiIgLz48cGF0aCBkPSJNNDcgMzFxNiA2IDEyIDAiIHN0cm9rZT0iIzM0MzQzMyIgc3Ryb2tlLXdpZHRoPSI0LjA2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGZpbGw9Im5vbmUiIHZlY3Rvci1lZmZlY3Q9Im5vbi1zY2FsaW5nLXN0cm9rZSIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUzIDApIHNjYWxlKDEgMSkgdHJhbnNsYXRlKC01MyAwKSI+PC9nPjwvZz48L3N2Zz4K" alt="" width="64" height="64">
+      <div><h3 class="coach-note__title text-label">راهنمای تمرین با فان</h3><p class="coach-note__body">اول به جمله گوش کن. بعد گزینه‌ای رو که شنیدی بزن.</p></div>
+    </article>
+    <article class="coach-note coach-note--hint">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMjAgMjAwIiB3aWR0aD0iMjIwIiBoZWlnaHQ9IjIwMCI+PGVsbGlwc2UgY3g9IjExMCIgY3k9IjE4MCIgcng9IjM0IiByeT0iNSIgZmlsbD0iIzAwMCIgb3BhY2l0eT0iLjA4Ii8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTEgNDgpIHJvdGF0ZSgwIDU5IDEwMikiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU5IDApIHNjYWxlKDEgMSkgdHJhbnNsYXRlKC01OSAwKSI+PHBhdGggZD0iTTEwIDc0US0yIDg0IC02IDEwMCIgc3Ryb2tlPSIjMzQzNDMzIiBzdHJva2Utd2lkdGg9IjguMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmaWxsPSJub25lIiB2ZWN0b3ItZWZmZWN0PSJub24tc2NhbGluZy1zdHJva2UiLz48cGF0aCBkPSJNNDkgOTZRNDcgMTEwIDQ2IDEyNiIgc3Ryb2tlPSIjMzQzNDMzIiBzdHJva2Utd2lkdGg9IjguMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmaWxsPSJub25lIiB2ZWN0b3ItZWZmZWN0PSJub24tc2NhbGluZy1zdHJva2UiLz48cGF0aCBkPSJNNDYgMTI2aC0xMSIgc3Ryb2tlPSIjRkY1MzEwIiBzdHJva2Utd2lkdGg9IjEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGZpbGw9Im5vbmUiIHZlY3Rvci1lZmZlY3Q9Im5vbi1zY2FsaW5nLXN0cm9rZSIvPjxwYXRoIGQ9Ik02NiA5NlE2OCAxMTAgNjkgMTI2IiBzdHJva2U9IiMzNDM0MzMiIHN0cm9rZS13aWR0aD0iOC4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGZpbGw9Im5vbmUiIHZlY3Rvci1lZmZlY3Q9Im5vbi1zY2FsaW5nLXN0cm9rZSIvPjxwYXRoIGQ9Ik02OSAxMjZoMTEiIHN0cm9rZT0iI0ZGNTMxMCIgc3Ryb2tlLXdpZHRoPSIxMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmaWxsPSJub25lIiB2ZWN0b3ItZWZmZWN0PSJub24tc2NhbGluZy1zdHJva2UiLz48cGF0aCBkPSJNNzUuMDE5OCAxNS4zOTVDNzYuNjU5OCAxMS4xNTcgNzcuNjQ5OCA2LjY1ODk3IDczLjAwOTggMi41MTY5N0M3MS40ODk4IDEuMTU0OTcgNjkuNDg5OCAwLjQwMzk2MSA2Ny4zMjk4IDAuMTE4OTYxQzY1LjE1OTggLTAuMTY3MDM5IDYzLjAzOTkgMC4wNDI5NjIzIDYxLjIwOTkgMC45NjM5NjJDNTUuNjU5OSAzLjc2Mzk2IDU1LjQ0OTggOC4zNjQ5NiA1NS45Mzk4IDEyLjg4MkM1NC41Mzk4IDkuNDc2OTYgNDkuOTg5OCA2Ljg2Njk3IDQ1LjI5OTggOC4yMDg5N0M0MS40Mjk4IDkuMzIwOTcgMzkuNTI5OCAxMi41MzUgMzkuMDE5OCAxNi4xMjZDMzguNTA5OCAxOS43MTggMzkuODU5NyAyMy40MDkgNDIuMDg5NyAyNi4zOTlDNDQuMzE5NyAyOS4zODkgNDcuMzg5OCAzMS43NDEgNTAuNjA5OCAzMy43ODhDNTMuMDM5OCAzNS4zMzIgNTUuMDQ5OCAzNi4zMjEgNTguNTE5OCAzNy41NDlMNTguNTI5OCAzNy41NDNDNTkuNzQ5OCAzNy45NzEgNjAuOTg5OCAzOC4yMTEgNjIuMjg5OCAzOC4zODFDNjMuNTc5OCAzOC41NTEgNjQuODQ5OCAzOC42NDIgNjYuMTI5OCAzOC41NDNMNjYuMTM5OCAzOC41NTJDNjkuODA5OCAzOC4yNjQgNzIuMDA5OCAzNy44MyA3NC43NTk4IDM2Ljk2N0M3OC4zOTk4IDM1LjgyNCA4MS45Njk4IDM0LjM0NiA4NC44OTk4IDMyLjAzNkM4Ny44Mjk4IDI5LjcyNiA5MC4wODk4IDI2LjUwNyA5MC41Mjk4IDIyLjkwN0M5MC45Njk4IDE5LjMwNyA4OS45NTk4IDE1LjcxIDg2LjQ5OTggMTMuNjMzQzgyLjMxOTggMTEuMTIzIDc3LjI1OTggMTIuNDY4IDc1LjAxOTggMTUuMzk1WiIgZmlsbD0iI0ZGQ0Y3QiIvPjxwYXRoIGQ9Ik00NC4zMjk5IDIxLjE2M0MyMy4yMTk5IDE5Ljg4NSAzLjk5OTg5IDMzLjQzOSAxLjIwOTg5IDU0LjY1NkMtMC44MTAxMTQgOTMuMDAzIDM0LjIyOTggOTcuODk3IDU0LjEyOTggMTAwLjUxOEM3NC4wMjk4IDEwMy4xMzggMTA5LjEzIDEwNy40NzcgMTE3LjEgNjkuOTEzQzExOS44OSA0OC42OTcgMTA0LjgyIDMwLjcxMiA4NC4xMDk4IDI2LjQwMUM3Ny4xMTk4IDI0Ljk0NSA3Mi4wNzk5IDI0LjI4IDY0LjMxOTkgMjMuMjU5TDY0LjI5OTkgMjMuMjU3QzU2LjUyOTkgMjIuMjMzIDUxLjg2OTkgMjEuNjIgNDQuMzI5OSAyMS4xNjNaIiBmaWxsPSIjNDRDNjdGIi8+PGNpcmNsZSBjeD0iMzAiIGN5PSI2MyIgcj0iNC42IiBmaWxsPSIjRkZGRkZGIiBvcGFjaXR5PSIuMjUiLz48Y2lyY2xlIGN4PSI4MCIgY3k9IjcwIiByPSI0LjYiIGZpbGw9IiNGRkZGRkYiIG9wYWNpdHk9Ii4yNSIvPjwvZz48Y2lyY2xlIGN4PSI0NyIgY3k9IjU0IiByPSIzLjgiIGZpbGw9IiMzNDM0MzMiIC8+PGNpcmNsZSBjeD0iNjkiIGN5PSI1NiIgcj0iMy44IiBmaWxsPSIjMzQzNDMzIiAvPjxwYXRoIGQ9Ik02MSA0NnE2LTUgMTIgMCIgc3Ryb2tlPSIjMzQzNDMzIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0ibm9uZSIgdmVjdG9yLWVmZmVjdD0ibm9uLXNjYWxpbmctc3Ryb2tlIi8+PHBhdGggZD0iTTUxIDY5bDEwLTIiIHN0cm9rZT0iIzM0MzQzMyIgc3Ryb2tlLXdpZHRoPSI0LjA2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGZpbGw9Im5vbmUiIHZlY3Rvci1lZmZlY3Q9Im5vbi1zY2FsaW5nLXN0cm9rZSIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU5IDApIHNjYWxlKDEgMSkgdHJhbnNsYXRlKC01OSAwKSI+PHBhdGggZD0iTTEwOCA3OFExMTQgMTAyIDY2IDc4IiBzdHJva2U9IiMzNDM0MzMiIHN0cm9rZS13aWR0aD0iOC4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGZpbGw9Im5vbmUiIHZlY3Rvci1lZmZlY3Q9Im5vbi1zY2FsaW5nLXN0cm9rZSIvPjwvZz48Y2lyY2xlIGN4PSIxMDUiIGN5PSIyMiIgcj0iMi42IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiMzNDM0MzMiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjExMSIgY3k9IjE0IiByPSIzLjYiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iIzM0MzQzMyIgc3Ryb2tlLXdpZHRoPSIyIi8+PGNpcmNsZSBjeD0iMTI1IiBjeT0iLTIiIHI9IjEzIiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiMzNDM0MzMiIHN0cm9rZS13aWR0aD0iMi40Ii8+PHRleHQgeD0iMTI1IiB5PSIzLjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJQZXlkYSwgc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjkwMCIgZm9udC1zaXplPSIxNiIgZmlsbD0iIzM0MzQzMyI+PzwvdGV4dD48L2c+PC9zdmc+Cg==" alt="" width="64" height="64">
+      <div><h3 class="coach-note__title text-label">راهنمای واژه با واژه</h3><p class="coach-note__body">اگه گیر کردی، معنی واژه‌ی کلیدی رو ببین.</p></div>
+    </article>
+    <article class="coach-note coach-note--retry">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMjAgMjAwIiB3aWR0aD0iMjIwIiBoZWlnaHQ9IjIwMCI+PGVsbGlwc2UgY3g9IjExMCIgY3k9IjE4MCIgcng9IjM0IiByeT0iNSIgZmlsbD0iIzAwMCIgb3BhY2l0eT0iLjA4Ii8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTQgNDYpIHJvdGF0ZSgwIDU2IDEwNikiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU2IDApIHNjYWxlKDEgMSkgdHJhbnNsYXRlKC01NiAwKSI+PHBhdGggZD0iTTEwIDYyUS04IDU4IC02IDMyIiBzdHJva2U9IiMzNDM0MzMiIHN0cm9rZS13aWR0aD0iOC4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGZpbGw9Im5vbmUiIHZlY3Rvci1lZmZlY3Q9Im5vbi1zY2FsaW5nLXN0cm9rZSIvPjxwYXRoIGQ9Ik0xMDQgNjZRMTIyIDYyIDEyMCAzNiIgc3Ryb2tlPSIjMzQzNDMzIiBzdHJva2Utd2lkdGg9IjguMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmaWxsPSJub25lIiB2ZWN0b3ItZWZmZWN0PSJub24tc2NhbGluZy1zdHJva2UiLz48cGF0aCBkPSJNNDQgOThRNDggMTEyIDQ2IDEyOCIgc3Ryb2tlPSIjMzQzNDMzIiBzdHJva2Utd2lkdGg9IjguMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmaWxsPSJub25lIiB2ZWN0b3ItZWZmZWN0PSJub24tc2NhbGluZy1zdHJva2UiLz48cGF0aCBkPSJNNDYgMTI4aDExIiBzdHJva2U9IiNGRkNGN0IiIHN0cm9rZS13aWR0aD0iMTAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0ibm9uZSIgdmVjdG9yLWVmZmVjdD0ibm9uLXNjYWxpbmctc3Ryb2tlIi8+PHBhdGggZD0iTTY2IDk4UTYyIDExMiA2NCAxMjgiIHN0cm9rZT0iIzM0MzQzMyIgc3Ryb2tlLXdpZHRoPSI4LjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0ibm9uZSIgdmVjdG9yLWVmZmVjdD0ibm9uLXNjYWxpbmctc3Ryb2tlIi8+PHBhdGggZD0iTTY0IDEyOGgtMTEiIHN0cm9rZT0iI0ZGQ0Y3QiIgc3Ryb2tlLXdpZHRoPSIxMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmaWxsPSJub25lIiB2ZWN0b3ItZWZmZWN0PSJub24tc2NhbGluZy1zdHJva2UiLz48cGF0aCBkPSJNNDEuNjI4MiAwLjAxMjA1MTFDNDguMjc4MiAwLjI0NjA1MSA1NC43MjgxIDMuODY1MDQgNTguNDM4MSA5LjQ0NDA0QzYyLjYyODEgNC4yMjMwNCA2OS4zOTgyIDEuMjAwMDQgNzYuMDM4MiAxLjU2NzA0QzgyLjY3ODIgMS45MzQwNCA4OS4wNTgyIDUuNjg1MDUgOTIuNjQ4MiAxMS4zNDFDOTYuMjM4MiAxNi45OTggOTYuOTY4MiAyNC40MTUxIDk0LjEzODIgMzAuODI3MUMxMDEuMTA4IDMyLjA1MzEgMTA3LjM5OCAzNi43NDQgMTEwLjU4OCA0My4xMTlDMTEzLjc5OCA0OS40OTQgMTEzLjgzOCA1Ny4zOTggMTEwLjcwOCA2My44MTNDMTA3LjU3OCA3MC4yMjggMTAxLjMzOCA3NS4wMDUxIDk0LjM5ODIgNzYuMjcyQzk2LjQ4ODIgODEuODY5IDk2LjQwODIgODguMDYyIDk0LjE0ODIgOTMuNTk3QzkxLjg4ODIgOTkuMTMxIDg3LjQ2ODIgMTAzLjUyMiA4MS44OTgyIDEwNS41N0M3Ni4zOTgyIDEwNy41OTYgNzEuNjY4MiAxMDcuMTQ4IDY2Ljg3ODIgMTA1LjY2MUM2Mi4wOTgyIDEwNC4xNzQgNTguMjI4MiAxMDAuODQ0IDU0LjUxODIgOTYuMDk0MUM1MC4zOTgyIDEwMC40OSA0Ni4yNTgyIDEwMy40NTggNDEuMzU4MiAxMDQuNTA3QzM2LjQ1ODIgMTA1LjU1NyAzMS43MDgyIDEwNS41NzYgMjYuNDA4MiAxMDMuMDYyQzIxLjA0ODIgMTAwLjUyIDE3LjA0ODIgOTUuNzQ5MSAxNS4yODgyIDkwLjAzMzFDMTMuNTM4MiA4NC4zMTcgMTQuMDE4MiA3OC4xNDIxIDE2LjYwODIgNzIuNzU3QzkuODA4MTkgNzAuODY5IDQuMDE4MTkgNjUuNTQ4MSAxLjQ4ODE5IDU4Ljg3NzFDLTEuMDYxODEgNTIuMjA2MSAtMC4yOTE4MjcgNDQuMzM4IDMuNDY4MTcgMzguMjc4QzcuMjI4MTcgMzIuMjE3IDEzLjkwODIgMjguMTEyIDIwLjk1ODIgMjcuNTJDMTguNzE4MiAyMC44NzkgMjAuMTE4MiAxMy41NTggMjQuMjA4MiA4LjI0ODA0QzI4LjI5ODIgMi45MzkwNCAzNC45NzgyIC0wLjIyMDk0OSA0MS42MjgyIDAuMDEyMDUxMVoiIGZpbGw9IiNGRjUzMTAiLz48L2c+PGNpcmNsZSBjeD0iMzgiIGN5PSI1MyIgcj0iNC42IiBmaWxsPSIjMzQzNDMzIiAvPjxjaXJjbGUgY3g9IjYyIiBjeT0iNTUiIHI9IjQuNiIgZmlsbD0iIzM0MzQzMyIgLz48Y2lyY2xlIGN4PSIzOS40IiBjeT0iNTEuNiIgcj0iMS4zIiBmaWxsPSIjRkZGRkZGIiAvPjxjaXJjbGUgY3g9IjYzLjQiIGN5PSI1My42IiByPSIxLjMiIGZpbGw9IiNGRkZGRkYiIC8+PHBhdGggZD0iTTMyIDQycTYtNSAxMi0xIiBzdHJva2U9IiMzNDM0MzMiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmaWxsPSJub25lIiB2ZWN0b3ItZWZmZWN0PSJub24tc2NhbGluZy1zdHJva2UiLz48cGF0aCBkPSJNNTYgNDNxNi00IDEyIDEiIHN0cm9rZT0iIzM0MzQzMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGZpbGw9Im5vbmUiIHZlY3Rvci1lZmZlY3Q9Im5vbi1zY2FsaW5nLXN0cm9rZSIvPjxwYXRoIGQ9Ik00MiA2NXEyLTMgNCAwdDQgMCA0IDAgNCAwIiBzdHJva2U9IiMzNDM0MzMiIHN0cm9rZS13aWR0aD0iMy4yNDc5OTk5OTk5OTk5OTk4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGZpbGw9Im5vbmUiIHZlY3Rvci1lZmZlY3Q9Im5vbi1zY2FsaW5nLXN0cm9rZSIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU2IDApIHNjYWxlKDEgMSkgdHJhbnNsYXRlKC01NiAwKSI+PC9nPjxwYXRoIGQ9Ik05NiAxMWMzIDQgNSA2LjQgNSA5YTUgNSAwIDAgMS0xMCAwYzAtMi42IDItNSA1LTlaIiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiMzNDM0MzMiIHN0cm9rZS13aWR0aD0iMiIvPjwvZz48L3N2Zz4K" alt="" width="64" height="64">
+      <div><h3 class="coach-note__title text-label">تلاش دوباره با آوا</h3><p class="coach-note__body">یک بار آهسته‌تر گوش کن و به آخر جمله دقت کن.</p></div>
+    </article>
+    <article class="coach-note coach-note--celebrate">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMjAgMjAwIiB3aWR0aD0iMjIwIiBoZWlnaHQ9IjIwMCI+PGVsbGlwc2UgY3g9IjExMCIgY3k9IjE4MCIgcng9IjI0IiByeT0iNSIgZmlsbD0iIzAwMCIgb3BhY2l0eT0iLjA4Ii8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTggMzUpIHJvdGF0ZSgwIDUyIDEwMCkiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUyIDApIHNjYWxlKDEgMSkgdHJhbnNsYXRlKC01MiAwKSI+PHBhdGggZD0iTTE0IDc4UTQgNjIgLTggNDQiIHN0cm9rZT0iIzM0MzQzMyIgc3Ryb2tlLXdpZHRoPSI4LjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0ibm9uZSIgdmVjdG9yLWVmZmVjdD0ibm9uLXNjYWxpbmctc3Ryb2tlIi8+PHBhdGggZD0iTTkyIDgwUTEwMiA2NCAxMTQgNDYiIHN0cm9rZT0iIzM0MzQzMyIgc3Ryb2tlLXdpZHRoPSI4LjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0ibm9uZSIgdmVjdG9yLWVmZmVjdD0ibm9uLXNjYWxpbmctc3Ryb2tlIi8+PHBhdGggZD0iTTQyIDk1UTMyIDEwMyAzOCAxMTUiIHN0cm9rZT0iIzM0MzQzMyIgc3Ryb2tlLXdpZHRoPSI4LjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0ibm9uZSIgdmVjdG9yLWVmZmVjdD0ibm9uLXNjYWxpbmctc3Ryb2tlIi8+PHBhdGggZD0iTTM4IDExNWgtMTEiIHN0cm9rZT0iIzQ0QzY3RiIgc3Ryb2tlLXdpZHRoPSIxMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmaWxsPSJub25lIiB2ZWN0b3ItZWZmZWN0PSJub24tc2NhbGluZy1zdHJva2UiLz48cGF0aCBkPSJNNjIgOTVRNzIgMTAzIDY2IDExNSIgc3Ryb2tlPSIjMzQzNDMzIiBzdHJva2Utd2lkdGg9IjguMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmaWxsPSJub25lIiB2ZWN0b3ItZWZmZWN0PSJub24tc2NhbGluZy1zdHJva2UiLz48cGF0aCBkPSJNNjYgMTE1aDExIiBzdHJva2U9IiM0NEM2N0YiIHN0cm9rZS13aWR0aD0iMTAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0ibm9uZSIgdmVjdG9yLWVmZmVjdD0ibm9uLXNjYWxpbmctc3Ryb2tlIi8+PHBhdGggZD0iTTc2LjQwODUgMjguOTMxNUM3MS45Njg1IDkuMjc0NTQgMTAzLjU3OSAxMi43NzE1IDk1LjA0ODUgMzAuOTIxNUMxMDMuNjE5IDM0LjEyNjUgMTAzLjI4OSA0Ny41Nzg1IDk0LjMzODYgNTAuMjAxNUM4NS42MDg2IDUzLjQ2ODUgNzcuMjg4NCA0Mi44ODM1IDgyLjIyODQgMzUuMTc1NUM3OS41Nzg0IDM0LjA3NDUgNzcuMzg4NSAzMS44NjY1IDc2LjQwODUgMjguOTEyNVYyOC45MzE1WiIgZmlsbD0iI0ZGNTMxMCIvPjxwYXRoIGQ9Ik03OC43Mzg0IDE2LjQ0ODVDNzYuMDA4NCAxMS4xODE1IDcyLjg3ODUgNS43NjI1NCA2Ny43NTg1IDIuNjcxNTRDNjUuMTY4NSAxLjEwODU0IDYyLjIyODUgMC4zODk1NTIgNTkuMjY4NSAwLjExNzU1MkM1Ni4yNDg1IC0wLjE2MDQ0OCA1My4yODg1IDAuMDE0NTQzNSA1MC40NTg1IDEuMDc3NTRDNDQuODU4NSAzLjE4MTU0IDQwLjc5ODUgNy45Mzg1NSAzNy4xNDg1IDEyLjYxNzZDMjUuNDQ4NSAyNy42Mzc2IDE1LjMxODUgNDMuOTI5NiA4LjAyODQ4IDYxLjQ1MzZDNS40ODg0OCA2Ny41NTI2IDMuMjc4NDQgNzQuMzY5NiA1LjM2ODQ0IDgwLjY0NzZDOC4wNDg0NCA4OC42Nzc2IDE2Ljc2ODUgOTMuMDQ1NSAyNC45Njg1IDk1LjU0MTVDMzMuMTE4NSA5OC4wMjA1IDQxLjQzODUgOTkuNTQzNSA1MC4wMzg1IDEwMC4zMzZDNTguNTA4NSAxMDEuMTE3IDY3LjA5ODUgMTAxLjE1MiA3NS41Njg1IDEwMC4yMDRDODQuMDc4NSA5OS4yNDY2IDkzLjQ0ODUgOTYuNTQ1NiA5Ny41NDg1IDg5LjEzOTZDMTAwLjc1OCA4My4zNTA2IDk5LjgyODUgNzYuMjQ0NSA5OC40NDg1IDY5Ljc4MzVDOTQuNDc4NSA1MS4yMjI1IDg3LjQ5ODQgMzMuMzUzNSA3OC43Mzg0IDE2LjQ0ODVaIiBmaWxsPSIjRkZDRjdCIi8+PGNpcmNsZSBjeD0iMjYiIGN5PSI2NCIgcj0iNC42IiBmaWxsPSIjRkZGRkZGIiBvcGFjaXR5PSIuMjUiLz48Y2lyY2xlIGN4PSI3NSIgY3k9IjY5IiByPSI0LjYiIGZpbGw9IiNGRkZGRkYiIG9wYWNpdHk9Ii4yNSIvPjwvZz48cGF0aCBkPSJNMzUgNjFxNi04IDEyIDAiIHN0cm9rZT0iIzM0MzQzMyIgc3Ryb2tlLXdpZHRoPSI0LjA2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGZpbGw9Im5vbmUiIHZlY3Rvci1lZmZlY3Q9Im5vbi1zY2FsaW5nLXN0cm9rZSIvPjxwYXRoIGQ9Ik01NiA2M3E2LTggMTIgMCIgc3Ryb2tlPSIjMzQzNDMzIiBzdHJva2Utd2lkdGg9IjQuMDYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0ibm9uZSIgdmVjdG9yLWVmZmVjdD0ibm9uLXNjYWxpbmctc3Ryb2tlIi8+PHBhdGggZD0iTTQzIDY4aDE2YTggOCAwIDAgMS0xNiAwWiIgZmlsbD0iIzM0MzQzMyIvPjxwYXRoIGQ9Ik00NyA3My42YTQgMi42IDAgMCAxIDggMCA3IDcgMCAwIDEtOCAwWiIgZmlsbD0iI0ZGNTMxMCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUyIDApIHNjYWxlKDEgMSkgdHJhbnNsYXRlKC01MiAwKSI+PC9nPjxyZWN0IHg9Ii0xIiB5PSIxNC4yIiB3aWR0aD0iNyIgaGVpZ2h0PSIzLjYiIHJ4PSIxLjYiIGZpbGw9IiNGRjUzMTAiIHRyYW5zZm9ybT0icm90YXRlKDIwIDIgMTYpIi8+PHJlY3QgeD0iMTMiIHk9Ii05LjgiIHdpZHRoPSI3IiBoZWlnaHQ9IjMuNiIgcng9IjEuNiIgZmlsbD0iIzQ0QzY3RiIgdHJhbnNmb3JtPSJyb3RhdGUoLTMwIDE2IC04KSIvPjxyZWN0IHg9IjM3IiB5PSItMjEuOCIgd2lkdGg9IjciIGhlaWdodD0iMy42IiByeD0iMS42IiBmaWxsPSIjRkZDRjdCIiB0cmFuc2Zvcm09InJvdGF0ZSg0NSA0MCAtMjApIi8+PHJlY3QgeD0iNjciIHk9Ii0xOS44IiB3aWR0aD0iNyIgaGVpZ2h0PSIzLjYiIHJ4PSIxLjYiIGZpbGw9IiNGRjUzMTAiIHRyYW5zZm9ybT0icm90YXRlKC0xNSA3MCAtMTgpIi8+PHJlY3QgeD0iOTMiIHk9Ii01LjgiIHdpZHRoPSI3IiBoZWlnaHQ9IjMuNiIgcng9IjEuNiIgZmlsbD0iIzQ0QzY3RiIgdHJhbnNmb3JtPSJyb3RhdGUoMzAgOTYgLTQpIi8+PHJlY3QgeD0iMTA1IiB5PSIyMC4yIiB3aWR0aD0iNyIgaGVpZ2h0PSIzLjYiIHJ4PSIxLjYiIGZpbGw9IiNGRkNGN0IiIHRyYW5zZm9ybT0icm90YXRlKC00MCAxMDggMjIpIi8+PHJlY3QgeD0iLTkiIHk9IjQ0LjIiIHdpZHRoPSI3IiBoZWlnaHQ9IjMuNiIgcng9IjEuNiIgZmlsbD0iI0ZGQ0Y3QiIgdHJhbnNmb3JtPSJyb3RhdGUoMTAgLTYgNDYpIi8+PHJlY3QgeD0iMTExIiB5PSI0OC4yIiB3aWR0aD0iNyIgaGVpZ2h0PSIzLjYiIHJ4PSIxLjYiIGZpbGw9IiNGRjUzMTAiIHRyYW5zZm9ybT0icm90YXRlKDYwIDExNCA1MCkiLz48L2c+PC9zdmc+Cg==" alt="" width="64" height="64">
+      <div><h3 class="coach-note__title text-label">پایان تمرین با گپ</h3><p class="coach-note__body">عالی بود! امروز یک عبارت تازه برای گپ زدن یاد گرفتی.</p></div>
+    </article>
+  </div>
+  <h2>مرور یک نوبت گفتگو</h2>
+  <div class="stage conversation-line">
+    <div class="speech-bubble"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNMyA0LjVoMTFhMiAyIDAgMCAxIDIgMnY1YTIgMiAwIDAgMS0yIDJIOGwtMy41IDN2LTNIM2EyIDIgMCAwIDEtMi0ydi01YTIgMiAwIDAgMSAyLTJaIiBmaWxsPSIjMUNCMEY2Ij48L3BhdGg+PHBhdGggZD0iTTE4IDloM2EyIDIgMCAwIDEgMiAydjVhMiAyIDAgMCAxLTIgMmgtMXYzbC0zLjUtM0gxMmEyIDIgMCAwIDEtMi0ydi0uNWg0YTQgNCAwIDAgMCA0LTRaIiBmaWxsPSIjRkY4NTJBIj48L3BhdGg+PC9nPjwvc3ZnPgo=" alt="" width="22" height="22"><span lang="en">Would you like tea or coffee?</span></div>
+    <p class="answer-exercise__note" lang="en">I would like some tea, please.</p>
+    <details class="accordion">
+      <summary><span>معنی و نکته‌ی گفتگو</span><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48cGF0aCBkPSJNNS41IDkgMTIgMTUuNSAxOC41IDkiIHN0cm9rZT0iI0FGQUZBRiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0ibm9uZSI+PC9wYXRoPjwvc3ZnPgo=" alt="" width="22" height="22"></summary>
+      <p>«چای می‌خوای یا قهوه؟» — برای سفارش مؤدبانه از <b lang="en">I would like</b> استفاده کن.</p>
+    </details>
+  </div>
+  <ol class="rules"><li>حالت چهره با موقعیت یادگیری هماهنگ باشد. یک جمله‌ی روشن و قابل انجام در کنار آن قرار بگیرد.</li><li>در پیام تلاش دوباره یک راه پیشنهادی بده. در گفتگو، معنی یا نکته به‌درخواست زبان‌آموز باز می‌شود.</li></ol>
+  <h2>توکن‌ها</h2>
+  <div class="table-wrap"><table class="ttable" data-tokens="speech-bubble.,accordion."></table></div>
+  <div data-code="HTML">&lt;article class="coach-note coach-note--hint"&gt;
+  &lt;img src=&quot;assets/characters/poses/bean-thinking.svg&quot; alt=&quot;&quot;&gt;
+  &lt;div&gt;
+    &lt;h3 class="coach-note__title text-label"&gt;راهنمای واژه&lt;/h3&gt;
+    &lt;p class="coach-note__body"&gt;معنی واژه‌ی کلیدی رو ببین.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/article&gt;</div>
+</section>
+
 <section class="doc-page" data-page="record" data-group="کامپوننت‌ها" data-icon="" data-icon-img="mic" data-title="دکمه‌ی ضبط">
   <div class="doc-eyebrow">کامپوننت‌ها</div>
   <h1 class="text-h1">دکمه‌ی ضبط</h1>
@@ -2679,6 +3029,24 @@ feedback.complete();          // lesson-complete</div>
   <div class="stage cols-2">
     <div><div class="state-label">آماده</div><button class="record-btn" data-toggle-rec><span class="record-btn__idle"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cmVjdCB4PSI4LjUiIHk9IjIuNSIgd2lkdGg9IjciIGhlaWdodD0iMTIiIHJ4PSIzLjUiIGZpbGw9IiNGRjZEMDAiPjwvcmVjdD48cGF0aCBkPSJNNS41IDExYTYuNSA2LjUgMCAwIDAgMTMgME0xMiAxNy41djMuNSIgc3Ryb2tlPSIjRkY2RDAwIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSJub25lIj48L3BhdGg+PC9nPjwvc3ZnPgo=" alt="" width="24" height="24"> برای صحبت بزن</span><span class="record-btn__wave"><i style="--h:11px;--i:0"></i><i style="--h:19px;--i:1"></i><i style="--h:32px;--i:2"></i><i style="--h:22px;--i:3"></i><i style="--h:29px;--i:4"></i><i style="--h:16px;--i:5"></i><i style="--h:24px;--i:6"></i><i style="--h:13px;--i:7"></i><i style="--h:8px;--i:8"></i></span></button></div>
     <div><div class="state-label">در حال ضبط <code>is-recording</code></div><button class="record-btn is-recording" aria-busy="true" data-toggle-rec><span class="record-btn__idle"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cmVjdCB4PSI4LjUiIHk9IjIuNSIgd2lkdGg9IjciIGhlaWdodD0iMTIiIHJ4PSIzLjUiIGZpbGw9IiNGRjZEMDAiPjwvcmVjdD48cGF0aCBkPSJNNS41IDExYTYuNSA2LjUgMCAwIDAgMTMgME0xMiAxNy41djMuNSIgc3Ryb2tlPSIjRkY2RDAwIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSJub25lIj48L3BhdGg+PC9nPjwvc3ZnPgo=" alt="" width="24" height="24"> برای صحبت بزن</span><span class="record-btn__wave"><i style="--h:11px;--i:0"></i><i style="--h:19px;--i:1"></i><i style="--h:32px;--i:2"></i><i style="--h:22px;--i:3"></i><i style="--h:29px;--i:4"></i><i style="--h:16px;--i:5"></i><i style="--h:24px;--i:6"></i><i style="--h:13px;--i:7"></i><i style="--h:8px;--i:8"></i></span></button></div>
+  </div>
+  <h2>گزینه‌ی نوشتن به‌جای صحبت</h2>
+  <div class="stage">
+    <details class="accordion">
+      <summary><span>الان نمی‌تونم صحبت کنم</span><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48cGF0aCBkPSJNNS41IDkgMTIgMTUuNSAxOC41IDkiIHN0cm9rZT0iI0FGQUZBRiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0ibm9uZSI+PC9wYXRoPjwvc3ZnPgo=" alt="" width="22" height="22"></summary>
+      <form class="answer-exercise" data-answer-exercise data-expected="I would like some tea">
+        <label class="field-label" for="spoken-answer">«کمی چای می‌خوام» را به انگلیسی بنویس.</label>
+        <div class="field">
+          <input id="spoken-answer" type="text" lang="en" dir="ltr" placeholder="Write an answer" data-typed-answer autocomplete="off" aria-describedby="spoken-note">
+        </div>
+    <div class="answer-exercise__actions">
+      <button class="btn" type="submit" data-check-answer disabled><span class="btn__label">بررسی</span></button>
+      <button class="btn btn--secondary" type="reset" data-reset-answer><span class="btn__label">از اول</span></button>
+    </div>
+    <p class="answer-exercise__status" role="status" data-answer-result></p>
+    <p class="answer-exercise__note" id="spoken-note" data-answer-note hidden>برای درخواست مؤدبانه جمله را با <b lang="en">I would like</b> شروع کن.</p>
+      </form>
+    </details>
   </div>
   <h2>توکن‌ها</h2>
   <div class="table-wrap"><table class="ttable" data-tokens="record-button."></table></div>
@@ -2705,6 +3073,49 @@ feedback.complete();          // lesson-complete</div>
   <div class="stage"><div class="audio-pairs" style="max-width:420px"><button class="option-card audio-option is-correct" aria-label="پخش صدا"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNMyA5LjVoMy41TDExIDUuNXYxM2wtNC41LTRIM1oiIGZpbGw9IiMxQ0IwRjYiPjwvcGF0aD48cGF0aCBkPSJNMTQuNSA5YTQgNCAwIDAgMSAwIDZNMTcuNSA2LjVhNy41IDcuNSAwIDAgMSAwIDExIiBzdHJva2U9IiMxQ0IwRjYiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiPjwvcGF0aD48L2c+PC9zdmc+Cg==" alt="" width="22" height="22"><span class="audio-option__wave" aria-hidden="true"><i style="height:6px"></i><i style="height:10px"></i><i style="height:14px"></i><i style="height:9px"></i><i style="height:18px"></i><i style="height:22px"></i><i style="height:12px"></i><i style="height:20px"></i><i style="height:24px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:14px"></i><i style="height:18px"></i><i style="height:10px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:8px"></i><i style="height:6px"></i></span></button><button class="option-card is-correct" style="justify-content:center"><span class="option-card__label" style="flex:none">Menu</span></button><button class="option-card audio-option is-selected" aria-label="پخش صدا"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNMyA5LjVoMy41TDExIDUuNXYxM2wtNC41LTRIM1oiIGZpbGw9IiMxQ0IwRjYiPjwvcGF0aD48cGF0aCBkPSJNMTQuNSA5YTQgNCAwIDAgMSAwIDZNMTcuNSA2LjVhNy41IDcuNSAwIDAgMSAwIDExIiBzdHJva2U9IiMxQ0IwRjYiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiPjwvcGF0aD48L2c+PC9zdmc+Cg==" alt="" width="22" height="22"><span class="audio-option__wave" aria-hidden="true"><i style="height:6px"></i><i style="height:10px"></i><i style="height:14px"></i><i style="height:9px"></i><i style="height:18px"></i><i style="height:22px"></i><i style="height:12px"></i><i style="height:20px"></i><i style="height:24px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:14px"></i><i style="height:18px"></i><i style="height:10px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:8px"></i><i style="height:6px"></i></span></button><button class="option-card" style="justify-content:center"><span class="option-card__label" style="flex:none">Waiter</span></button><button class="option-card audio-option" aria-label="پخش صدا"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNMyA5LjVoMy41TDExIDUuNXYxM2wtNC41LTRIM1oiIGZpbGw9IiMxQ0IwRjYiPjwvcGF0aD48cGF0aCBkPSJNMTQuNSA5YTQgNCAwIDAgMSAwIDZNMTcuNSA2LjVhNy41IDcuNSAwIDAgMSAwIDExIiBzdHJva2U9IiMxQ0IwRjYiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiPjwvcGF0aD48L2c+PC9zdmc+Cg==" alt="" width="22" height="22"><span class="audio-option__wave" aria-hidden="true"><i style="height:6px"></i><i style="height:10px"></i><i style="height:14px"></i><i style="height:9px"></i><i style="height:18px"></i><i style="height:22px"></i><i style="height:12px"></i><i style="height:20px"></i><i style="height:24px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:14px"></i><i style="height:18px"></i><i style="height:10px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:8px"></i><i style="height:6px"></i></span></button><button class="option-card is-selected" style="justify-content:center"><span class="option-card__label" style="flex:none">Table</span></button><button class="option-card audio-option" aria-label="پخش صدا" disabled><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNMyA5LjVoMy41TDExIDUuNXYxM2wtNC41LTRIM1oiIGZpbGw9IiMxQ0IwRjYiPjwvcGF0aD48cGF0aCBkPSJNMTQuNSA5YTQgNCAwIDAgMSAwIDZNMTcuNSA2LjVhNy41IDcuNSAwIDAgMSAwIDExIiBzdHJva2U9IiMxQ0IwRjYiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiPjwvcGF0aD48L2c+PC9zdmc+Cg==" alt="" width="22" height="22"><span class="audio-option__wave" aria-hidden="true"><i style="height:6px"></i><i style="height:10px"></i><i style="height:14px"></i><i style="height:9px"></i><i style="height:18px"></i><i style="height:22px"></i><i style="height:12px"></i><i style="height:20px"></i><i style="height:24px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:14px"></i><i style="height:18px"></i><i style="height:10px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:8px"></i><i style="height:6px"></i></span></button><button class="option-card" style="justify-content:center"><span class="option-card__label" style="flex:none">Coffee</span></button></div></div>
   <h2>دکمه‌ی «بزن و بگو»</h2>
   <div class="stage" style="max-width:420px"><button class="btn btn--secondary btn--lg"><span class="btn__icon"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cmVjdCB4PSI4LjUiIHk9IjIuNSIgd2lkdGg9IjciIGhlaWdodD0iMTIiIHJ4PSIzLjUiIGZpbGw9IiNGRjZEMDAiPjwvcmVjdD48cGF0aCBkPSJNNS41IDExYTYuNSA2LjUgMCAwIDAgMTMgME0xMiAxNy41djMuNSIgc3Ryb2tlPSIjRkY2RDAwIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSJub25lIj48L3BhdGg+PC9nPjwvc3ZnPgo=" alt="" width="20" height="20"></span><span class="btn__label">بزن و بگو</span></button></div>
+  <h2>پخش عادی و آهسته</h2>
+  <form class="stage answer-exercise" data-answer-exercise data-selection-count="2">
+    <div class="answer-exercise" data-listening-player>
+      <audio preload="none" src="data:audio/mpeg;base64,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0IZEgbFxg4MFl2pabC7pWKUtQCyi2222gaI4Q3RPTUuG55L+RDmJIro7xV/9GNOepzDokPc4kpk0QLY8zBTyz2aG7f/zQsTmFdLOtl7KBHIEuMyGBvpTLSVzI8JILFmTEaPTM2M8717cmcjhpMG9Ia9cNsuNxgc1W7ns0aUfCW6a24r2NiMpqWcis9rueJVaxpsjm7VZvr9uMJShKNohg5B4RmO60M9qBgJTKf/zQMTqFuluZFTYhnS6V7oZBRwz0Yu+jmRcyrZjSuZbtVG/fmc2g5vYuiOuN53V5mNanK7J4OnVRBMEvMODUoAAbLDpPTU229Rn1RiSlw0TVf5/X//ecok5EUlRyVNOfXI1MSWZF/w9//NCxOkXok6qXmlGu4vcSgYVQFWZo09zOkdI7yMbPqzH5qhl/n5Ukt35P19oWX5KFsayjr6+z5Ui7GHVxR44B/QSIQ4bZX6mTVaqq6+X96dNdMoxssdT/+RLYe0HNtBC0WpAnVduFSPL//NAxOYWUjJcKsIEfSVVbhnlqKWgjRnyI/etkXDyBkt5SWVGXbzfWSK3ImZpl5Ic4QZRitV0FSOqFQCTF2vhUq3ZR1uyFhqp8+vyh3U1ItclhtjnUDujLnPG1tGFXuu6VYZFi2riiJT/80LE5xayjkwIwYZ9eKGFiCjwzpnc/KlS2qqb4g0P5KaW/l80htnSG7NAHAjS7+ImABQagDcT8sCHnQp4dNzf2qkiOEHsFlE6j+be9CT/UTAzNW22Z5ciUnwvYfr5Lx/UF5pjzZWeP27/80DE6BYS1jwIwkYhf5+qWgkyUyoN1vGjLCu4HpYBsPiaGSTD5b1B2vTVEBC9Gp3DasSioC5E9j2vW/ttFW5bMREHB2F83J+lptezT10nkTtkWxsDsyWw3wdq6ZIUjB6JUMzCjlE2qf/zQsTqFWq2OADARn13KTW03yboVuSYxIfEIZKQUv7EJSyBFMGwxsYw2LE9//+9qkxBTUVJqmLeCrgsHIkQkEhEBTp46SYVUMHnTzSRYqMnhLqDpUtncFf4mKnSowNCIq7iWdSs7qeGpf/zQMTwFYpGOEZ4Rpyw4IoiPCLW5uSWCv/ywdxLUecygQDUABfB+inF3L4daMaVlWp5Sry7YH7JHniwoLU3wH8QjVgoIGjuRqyyyOhq1lpGTLLI5GrWWoZMrWI5JEQYSBCwMwmgkRJC//NCxPQXyrIsJMBGlUUKAwI8gmqplnjZqSjiyrjZqZKuNmjTjjTizD4WVJVVV0xBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxOwR8B48VkmMAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LE/xo6OUzUeMz1VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU="></audio>
+      <div class="answer-choice-grid">
+        <button class="option-card audio-option" type="button" data-rate="1" aria-pressed="false"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNMyA5LjVoMy41TDExIDUuNXYxM2wtNC41LTRIM1oiIGZpbGw9IiMxQ0IwRjYiPjwvcGF0aD48cGF0aCBkPSJNMTQuNSA5YTQgNCAwIDAgMSAwIDZNMTcuNSA2LjVhNy41IDcuNSAwIDAgMSAwIDExIiBzdHJva2U9IiMxQ0IwRjYiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiPjwvcGF0aD48L2c+PC9zdmc+Cg==" alt="" width="22" height="22"><span class="audio-option__wave" aria-hidden="true"><i style="height:var(--space-4)"></i><i style="height:var(--space-8)"></i><i style="height:var(--space-12)"></i><i style="height:var(--space-16)"></i><i style="height:var(--space-8)"></i><i style="height:var(--space-12)"></i><i style="height:var(--space-4)"></i></span><span class="audio-option__label">عادی</span></button>
+        <button class="option-card audio-option" type="button" data-rate="0.7" aria-pressed="false"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNMyA5LjVoMy41TDExIDUuNXYxM2wtNC41LTRIM1oiIGZpbGw9IiMxQ0IwRjYiPjwvcGF0aD48cGF0aCBkPSJNMTQuNSA5YTQgNCAwIDAgMSAwIDZNMTcuNSA2LjVhNy41IDcuNSAwIDAgMSAwIDExIiBzdHJva2U9IiMxQ0IwRjYiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiPjwvcGF0aD48L2c+PC9zdmc+Cg==" alt="" width="22" height="22"><span class="audio-option__wave" aria-hidden="true"><i style="height:var(--space-4)"></i><i style="height:var(--space-8)"></i><i style="height:var(--space-12)"></i><i style="height:var(--space-16)"></i><i style="height:var(--space-8)"></i><i style="height:var(--space-12)"></i><i style="height:var(--space-4)"></i></span><span class="audio-option__label">آهسته</span></button>
+      </div>
+      <p class="answer-exercise__status" role="status" data-playback-status></p>
+      <details class="accordion">
+        <summary><span>متن جمله</span><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48cGF0aCBkPSJNNS41IDkgMTIgMTUuNSAxOC41IDkiIHN0cm9rZT0iI0FGQUZBRiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0ibm9uZSI+PC9wYXRoPjwvc3ZnPgo=" alt="" width="22" height="22"></summary>
+        <p lang="en">I drink tea every morning.</p>
+      </details>
+    </div>
+    <fieldset class="answer-choice-group">
+      <legend>دو واژه‌ای را که شنیدی، انتخاب کن.</legend>
+      <div class="answer-choice-grid">
+      <label class="answer-choice">
+        <input type="checkbox" name="heard-words" data-choice>
+        <span class="option-card"><span lang="en">coffee</span></span>
+      </label>
+      <label class="answer-choice">
+        <input type="checkbox" name="heard-words" data-choice data-correct>
+        <span class="option-card"><span lang="en">tea</span></span>
+      </label>
+      <label class="answer-choice">
+        <input type="checkbox" name="heard-words" data-choice data-correct>
+        <span class="option-card"><span lang="en">morning</span></span>
+      </label>
+      <label class="answer-choice">
+        <input type="checkbox" name="heard-words" data-choice>
+        <span class="option-card"><span lang="en">night</span></span>
+      </label>
+      </div>
+    </fieldset>
+    <p class="answer-exercise__note" role="status" data-selection-status hidden>برای بررسی فقط دو واژه انتخاب کن.</p>
+    <div class="answer-exercise__actions">
+      <button class="btn" type="submit" data-check-answer disabled><span class="btn__label">بررسی</span></button>
+      <button class="btn btn--secondary" type="reset" data-reset-answer><span class="btn__label">از اول</span></button>
+    </div>
+    <p class="answer-exercise__status" role="status" data-answer-result></p>
+    <p class="answer-exercise__note" data-answer-note hidden>دوباره به واژه‌های بعد از <b lang="en">drink</b> و بعد از <b lang="en">every</b> گوش کن.</p>
+  </form>
   <h2>توکن‌ها</h2>
   <div class="table-wrap"><table class="ttable" data-tokens="audio-option."></table></div>
   <div data-code="HTML">&lt;button class=&quot;option-card audio-option is-playing&quot; aria-label=&quot;پخش صدا&quot;&gt;
@@ -2822,6 +3233,53 @@ feedback.complete();          // lesson-complete</div>
   <div class="stage chest-row"><figure><svg width="56" height="56" viewBox="0 0 40 40" role="img" aria-label="صندوقچه"><rect x="3" y="5" width="34" height="31" rx="5" style="fill:#FFFFFF"/><rect x="5" y="7" width="30" height="27" rx="4" style="fill:var(--color-reward-bronze)"/><rect x="5" y="30" width="30" height="4" rx="2" style="fill:var(--color-reward-bronze-depth)"/><rect x="9" y="10.5" width="22" height="18" rx="2" style="fill:var(--color-reward-wood)"/><path d="M9 18h22" style="stroke:var(--color-reward-wood-depth)" stroke-width="1.4"/><rect x="16" y="14" width="8" height="9" rx="1.6" style="fill:var(--color-reward-bronze)"/><circle cx="20" cy="17.6" r="1.4" style="fill:var(--color-reward-bronze-depth)"/><rect x="19.3" y="18.4" width="1.4" height="2.2" rx="0.6" style="fill:var(--color-reward-bronze-depth)"/><path d="M7.5 9.5l2.5-1.2" stroke="#fff" stroke-opacity="0.7" stroke-width="1.4" stroke-linecap="round"/></svg><figcaption class="state-label">برنز · بسته</figcaption></figure><figure><svg width="56" height="56" viewBox="0 0 40 40" role="img" aria-label="صندوقچه"><rect x="3" y="5" width="34" height="31" rx="5" style="fill:#FFFFFF"/><rect x="5" y="7" width="30" height="27" rx="4" style="fill:var(--color-reward-silver)"/><rect x="5" y="30" width="30" height="4" rx="2" style="fill:var(--color-reward-silver-depth)"/><rect x="9" y="10.5" width="22" height="18" rx="2" style="fill:var(--color-reward-wood)"/><path d="M9 18h22" style="stroke:var(--color-reward-wood-depth)" stroke-width="1.4"/><rect x="16" y="14" width="8" height="9" rx="1.6" style="fill:var(--color-reward-silver)"/><circle cx="20" cy="17.6" r="1.4" style="fill:var(--color-reward-silver-depth)"/><rect x="19.3" y="18.4" width="1.4" height="2.2" rx="0.6" style="fill:var(--color-reward-silver-depth)"/><path d="M7.5 9.5l2.5-1.2" stroke="#fff" stroke-opacity="0.7" stroke-width="1.4" stroke-linecap="round"/></svg><figcaption class="state-label">نقره · بسته</figcaption></figure><figure><svg width="56" height="56" viewBox="0 0 40 40" role="img" aria-label="صندوقچه"><rect x="3" y="5" width="34" height="31" rx="5" style="fill:#FFFFFF"/><rect x="5" y="7" width="30" height="27" rx="4" style="fill:var(--color-reward-gold)"/><rect x="5" y="30" width="30" height="4" rx="2" style="fill:var(--color-reward-gold-depth)"/><rect x="9" y="10.5" width="22" height="18" rx="2" style="fill:var(--color-reward-wood)"/><path d="M9 18h22" style="stroke:var(--color-reward-wood-depth)" stroke-width="1.4"/><rect x="16" y="14" width="8" height="9" rx="1.6" style="fill:var(--color-reward-gold)"/><circle cx="20" cy="17.6" r="1.4" style="fill:var(--color-reward-gold-depth)"/><rect x="19.3" y="18.4" width="1.4" height="2.2" rx="0.6" style="fill:var(--color-reward-gold-depth)"/><path d="M7.5 9.5l2.5-1.2" stroke="#fff" stroke-opacity="0.7" stroke-width="1.4" stroke-linecap="round"/></svg><figcaption class="state-label">طلا · بسته</figcaption></figure><figure><svg width="56" height="56" viewBox="0 0 40 40" role="img" aria-label="صندوقچه"><rect x="4" y="1" width="32" height="17" rx="5" style="fill:#FFFFFF"/><rect x="6" y="3" width="28" height="13" rx="3.5" style="fill:var(--color-reward-bronze)"/><rect x="9.5" y="5.5" width="21" height="8.5" rx="1.5" style="fill:var(--color-reward-wood-depth)"/><rect x="3" y="15" width="34" height="23" rx="5" style="fill:#FFFFFF"/><rect x="5" y="17" width="30" height="19" rx="4" style="fill:var(--color-reward-bronze)"/><rect x="5" y="32" width="30" height="4" rx="2" style="fill:var(--color-reward-bronze-depth)"/><rect x="9" y="20.5" width="22" height="10" rx="2" style="fill:var(--color-reward-wood)"/><rect x="16" y="20" width="8" height="7.5" rx="1.6" style="fill:var(--color-reward-bronze)"/><circle cx="20" cy="22.8" r="1.4" style="fill:var(--color-reward-bronze-depth)"/><rect x="19.3" y="23.4" width="1.4" height="2.2" rx="0.6" style="fill:var(--color-reward-bronze-depth)"/><path d="M7.5 19.5l2.5-1.2" stroke="#fff" stroke-opacity="0.7" stroke-width="1.4" stroke-linecap="round"/></svg><figcaption class="state-label">برنز · باز</figcaption></figure><figure><svg width="56" height="56" viewBox="0 0 40 40" role="img" aria-label="صندوقچه"><rect x="4" y="1" width="32" height="17" rx="5" style="fill:#FFFFFF"/><rect x="6" y="3" width="28" height="13" rx="3.5" style="fill:var(--color-reward-silver)"/><rect x="9.5" y="5.5" width="21" height="8.5" rx="1.5" style="fill:var(--color-reward-wood-depth)"/><rect x="3" y="15" width="34" height="23" rx="5" style="fill:#FFFFFF"/><rect x="5" y="17" width="30" height="19" rx="4" style="fill:var(--color-reward-silver)"/><rect x="5" y="32" width="30" height="4" rx="2" style="fill:var(--color-reward-silver-depth)"/><rect x="9" y="20.5" width="22" height="10" rx="2" style="fill:var(--color-reward-wood)"/><rect x="16" y="20" width="8" height="7.5" rx="1.6" style="fill:var(--color-reward-silver)"/><circle cx="20" cy="22.8" r="1.4" style="fill:var(--color-reward-silver-depth)"/><rect x="19.3" y="23.4" width="1.4" height="2.2" rx="0.6" style="fill:var(--color-reward-silver-depth)"/><path d="M7.5 19.5l2.5-1.2" stroke="#fff" stroke-opacity="0.7" stroke-width="1.4" stroke-linecap="round"/></svg><figcaption class="state-label">نقره · باز</figcaption></figure><figure><svg width="56" height="56" viewBox="0 0 40 40" role="img" aria-label="صندوقچه"><rect x="4" y="1" width="32" height="17" rx="5" style="fill:#FFFFFF"/><rect x="6" y="3" width="28" height="13" rx="3.5" style="fill:var(--color-reward-gold)"/><rect x="9.5" y="5.5" width="21" height="8.5" rx="1.5" style="fill:var(--color-reward-wood-depth)"/><rect x="3" y="15" width="34" height="23" rx="5" style="fill:#FFFFFF"/><rect x="5" y="17" width="30" height="19" rx="4" style="fill:var(--color-reward-gold)"/><rect x="5" y="32" width="30" height="4" rx="2" style="fill:var(--color-reward-gold-depth)"/><rect x="9" y="20.5" width="22" height="10" rx="2" style="fill:var(--color-reward-wood)"/><rect x="16" y="20" width="8" height="7.5" rx="1.6" style="fill:var(--color-reward-gold)"/><circle cx="20" cy="22.8" r="1.4" style="fill:var(--color-reward-gold-depth)"/><rect x="19.3" y="23.4" width="1.4" height="2.2" rx="0.6" style="fill:var(--color-reward-gold-depth)"/><path d="M7.5 19.5l2.5-1.2" stroke="#fff" stroke-opacity="0.7" stroke-width="1.4" stroke-linecap="round"/></svg><figcaption class="state-label">طلا · باز</figcaption></figure></div>
   <div data-code="React Native">&lt;Chest tier=&quot;gold&quot; /&gt;
 &lt;Chest tier=&quot;bronze&quot; open size={56} /&gt;</div>
+</section>
+
+<section class="doc-page" data-page="learning-milestone" data-group="کامپوننت‌ها" data-icon-img="celebrate" data-title="دستاورد و مرور">
+  <div class="doc-eyebrow">کامپوننت‌ها</div>
+  <h1 class="text-h1">دستاورد و مرور</h1>
+  <p class="doc-lead">سه کارت برای نتیجه‌ی تمرین، پیشرفت هدف و مرور. هر عدد واحد و معنای خودش را دارد.</p>
+  <div class="stage stack">
+    <article class="milestone">
+      <div class="coach-note coach-note--celebrate">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMjAgMjAwIiB3aWR0aD0iMjIwIiBoZWlnaHQ9IjIwMCI+PGVsbGlwc2UgY3g9IjExMCIgY3k9IjE4MCIgcng9IjI0IiByeT0iNSIgZmlsbD0iIzAwMCIgb3BhY2l0eT0iLjA4Ii8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTcgMzIpIHJvdGF0ZSgwIDUzIDEwMikiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUzIDApIHNjYWxlKDEgMSkgdHJhbnNsYXRlKC01MyAwKSI+PHBhdGggZD0iTTE2IDU2UTYgNDAgLTYgMjIiIHN0cm9rZT0iIzM0MzQzMyIgc3Ryb2tlLXdpZHRoPSI4LjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0ibm9uZSIgdmVjdG9yLWVmZmVjdD0ibm9uLXNjYWxpbmctc3Ryb2tlIi8+PHBhdGggZD0iTTg2IDU2UTk2IDQwIDEwOCAyMiIgc3Ryb2tlPSIjMzQzNDMzIiBzdHJva2Utd2lkdGg9IjguMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmaWxsPSJub25lIiB2ZWN0b3ItZWZmZWN0PSJub24tc2NhbGluZy1zdHJva2UiLz48cGF0aCBkPSJNMjYgOThRMTYgMTA2IDIyIDExOCIgc3Ryb2tlPSIjMzQzNDMzIiBzdHJva2Utd2lkdGg9IjguMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmaWxsPSJub25lIiB2ZWN0b3ItZWZmZWN0PSJub24tc2NhbGluZy1zdHJva2UiLz48cGF0aCBkPSJNMjIgMTE4aC0xMSIgc3Ryb2tlPSIjNDRDNjdGIiBzdHJva2Utd2lkdGg9IjEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGZpbGw9Im5vbmUiIHZlY3Rvci1lZmZlY3Q9Im5vbi1zY2FsaW5nLXN0cm9rZSIvPjxwYXRoIGQ9Ik00NiA5OFE1NiAxMDYgNTAgMTE4IiBzdHJva2U9IiMzNDM0MzMiIHN0cm9rZS13aWR0aD0iOC4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGZpbGw9Im5vbmUiIHZlY3Rvci1lZmZlY3Q9Im5vbi1zY2FsaW5nLXN0cm9rZSIvPjxwYXRoIGQ9Ik01MCAxMThoMTEiIHN0cm9rZT0iIzQ0QzY3RiIgc3Ryb2tlLXdpZHRoPSIxMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmaWxsPSJub25lIiB2ZWN0b3ItZWZmZWN0PSJub24tc2NhbGluZy1zdHJva2UiLz48cmVjdCB4PSIxMiIgeT0iNDAiIHdpZHRoPSI3OCIgaGVpZ2h0PSIzMCIgcng9IjE0IiBmaWxsPSIjRkY2RDAwIi8+PHJlY3QgeD0iMTIiIHk9IjU2IiB3aWR0aD0iNDYiIGhlaWdodD0iNDYiIHJ4PSIxNSIgZmlsbD0iI0ZGNkQwMCIvPjxnIHRyYW5zZm9ybT0icm90YXRlKC0zIDUzIDIyKSI+PHJlY3QgeD0iNCIgeT0iMiIgd2lkdGg9Ijk4IiBoZWlnaHQ9IjQyIiByeD0iMjEiIGZpbGw9IiNGRkNGN0IiLz48cmVjdCB4PSIxNCIgeT0iOCIgd2lkdGg9IjI2IiBoZWlnaHQ9IjYiIHJ4PSIzIiBmaWxsPSIjRkZGRkZGIiBvcGFjaXR5PSIuNDUiLz48L2c+PGNpcmNsZSBjeD0iMjYiIGN5PSIzMSIgcj0iNC42IiBmaWxsPSIjRkZGRkZGIiBvcGFjaXR5PSIuMjUiLz48Y2lyY2xlIGN4PSI4MCIgY3k9IjMxIiByPSI0LjYiIGZpbGw9IiNGRkZGRkYiIG9wYWNpdHk9Ii4yNSIvPjwvZz48cGF0aCBkPSJNMzUgMjRxNi04IDEyIDAiIHN0cm9rZT0iIzM0MzQzMyIgc3Ryb2tlLXdpZHRoPSI0LjA2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGZpbGw9Im5vbmUiIHZlY3Rvci1lZmZlY3Q9Im5vbi1zY2FsaW5nLXN0cm9rZSIvPjxwYXRoIGQ9Ik01OSAyNHE2LTggMTIgMCIgc3Ryb2tlPSIjMzQzNDMzIiBzdHJva2Utd2lkdGg9IjQuMDYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0ibm9uZSIgdmVjdG9yLWVmZmVjdD0ibm9uLXNjYWxpbmctc3Ryb2tlIi8+PHBhdGggZD0iTTQ1IDMwaDE2YTggOCAwIDAgMS0xNiAwWiIgZmlsbD0iIzM0MzQzMyIvPjxwYXRoIGQ9Ik00OSAzNS42YTQgMi42IDAgMCAxIDggMCA3IDcgMCAwIDEtOCAwWiIgZmlsbD0iI0ZGNTMxMCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUzIDApIHNjYWxlKDEgMSkgdHJhbnNsYXRlKC01MyAwKSI+PC9nPjxyZWN0IHg9IjAiIHk9IjE0LjIiIHdpZHRoPSI3IiBoZWlnaHQ9IjMuNiIgcng9IjEuNiIgZmlsbD0iI0ZGNTMxMCIgdHJhbnNmb3JtPSJyb3RhdGUoMjAgMyAxNikiLz48cmVjdCB4PSIxNCIgeT0iLTkuOCIgd2lkdGg9IjciIGhlaWdodD0iMy42IiByeD0iMS42IiBmaWxsPSIjNDRDNjdGIiB0cmFuc2Zvcm09InJvdGF0ZSgtMzAgMTcgLTgpIi8+PHJlY3QgeD0iMzgiIHk9Ii0yMS44IiB3aWR0aD0iNyIgaGVpZ2h0PSIzLjYiIHJ4PSIxLjYiIGZpbGw9IiNGRkNGN0IiIHRyYW5zZm9ybT0icm90YXRlKDQ1IDQxIC0yMCkiLz48cmVjdCB4PSI2OCIgeT0iLTE5LjgiIHdpZHRoPSI3IiBoZWlnaHQ9IjMuNiIgcng9IjEuNiIgZmlsbD0iI0ZGNTMxMCIgdHJhbnNmb3JtPSJyb3RhdGUoLTE1IDcxIC0xOCkiLz48cmVjdCB4PSI5NCIgeT0iLTUuOCIgd2lkdGg9IjciIGhlaWdodD0iMy42IiByeD0iMS42IiBmaWxsPSIjNDRDNjdGIiB0cmFuc2Zvcm09InJvdGF0ZSgzMCA5NyAtNCkiLz48cmVjdCB4PSIxMDYiIHk9IjIwLjIiIHdpZHRoPSI3IiBoZWlnaHQ9IjMuNiIgcng9IjEuNiIgZmlsbD0iI0ZGQ0Y3QiIgdHJhbnNmb3JtPSJyb3RhdGUoLTQwIDEwOSAyMikiLz48cmVjdCB4PSItOCIgeT0iNDQuMiIgd2lkdGg9IjciIGhlaWdodD0iMy42IiByeD0iMS42IiBmaWxsPSIjRkZDRjdCIiB0cmFuc2Zvcm09InJvdGF0ZSgxMCAtNSA0NikiLz48cmVjdCB4PSIxMTIiIHk9IjQ4LjIiIHdpZHRoPSI3IiBoZWlnaHQ9IjMuNiIgcng9IjEuNiIgZmlsbD0iI0ZGNTMxMCIgdHJhbnNmb3JtPSJyb3RhdGUoNjAgMTE1IDUwKSIvPjwvZz48L3N2Zz4K" alt="" width="64" height="64">
+        <div><h2 class="milestone__title text-h3">تمرین تموم شد</h2><p class="milestone__description">نتیجه‌ی همین تمرین رو ببین.</p></div>
+      </div>
+      <dl class="milestone__metrics">
+        <div class="milestone__xp"><dt>امتیاز</dt><dd><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNMTQuMiAxLjggNC42IDEzLjZoNi42bC0xLjYgOC42IDkuOC0xMi40aC02LjhaIiBmaWxsPSIjRkZDODAwIiBzdHJva2U9IiNGRkM4MDAiIHN0cm9rZS13aWR0aD0iMS4yIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48L3BhdGg+PHBhdGggZD0iTTE0LjIgMS44IDExLjQgMTBoMi4yWiIgZmlsbD0iI0ZGRkZGRiIgZmlsbC1vcGFjaXR5PSIwLjQiPjwvcGF0aD48L2c+PC9zdmc+Cg==" alt="" width="20" height="20">۲۳</dd></div>
+        <div class="milestone__accuracy"><dt>دقت</dt><dd><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48Y2lyY2xlIGN4PSIxMSIgY3k9IjEzIiByPSI5LjUiIGZpbGw9IiM1OENDMDIiPjwvY2lyY2xlPjxjaXJjbGUgY3g9IjExIiBjeT0iMTMiIHI9IjYuOCIgZmlsbD0iI0ZGRkZGRiI+PC9jaXJjbGU+PGNpcmNsZSBjeD0iMTEiIGN5PSIxMyIgcj0iNC4zIiBmaWxsPSIjNThDQzAyIj48L2NpcmNsZT48Y2lyY2xlIGN4PSIxMSIgY3k9IjEzIiByPSIxLjkiIGZpbGw9IiNGRkZGRkYiPjwvY2lyY2xlPjxwYXRoIGQ9Im0xMSAxMyA4LjItOC4yIiBzdHJva2U9IiMzRTkwMDEiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48L3BhdGg+PHBhdGggZD0ibTE3LjYgMi42LjggMi45IDIuOS44IDEuOS0xLjktMi43LTEtMS0yLjdaIiBmaWxsPSIjM0U5MDAxIj48L3BhdGg+PC9nPjwvc3ZnPgo=" alt="" width="20" height="20">۹۳٪</dd></div>
+        <div class="milestone__time"><dt>زمان</dt><dd><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cmVjdCB4PSI5LjYiIHk9IjEuMiIgd2lkdGg9IjQuOCIgaGVpZ2h0PSIyLjYiIHJ4PSIxLjMiIGZpbGw9IiMxQ0IwRjYiPjwvcmVjdD48cmVjdCB4PSIxMSIgeT0iMy40IiB3aWR0aD0iMiIgaGVpZ2h0PSIyLjQiIGZpbGw9IiMxQ0IwRjYiPjwvcmVjdD48Y2lyY2xlIGN4PSIxMiIgY3k9IjE0IiByPSI4LjYiIGZpbGw9IiMxQ0IwRjYiPjwvY2lyY2xlPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTQiIHI9IjYuNiIgZmlsbD0iI0QyRUZGRCI+PC9jaXJjbGU+PHBhdGggZD0iTTEyIDE0VjcuNGE2LjYgNi42IDAgMCAxIDYuNiA2LjZaIiBmaWxsPSIjRkZGRkZGIj48L3BhdGg+PHBhdGggZD0ibTEyIDE0LTIuOC0yLjgiIHN0cm9rZT0iIzFDQjBGNiIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PC9wYXRoPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTQiIHI9IjEuMyIgZmlsbD0iIzFDQjBGNiI+PC9jaXJjbGU+PC9nPjwvc3ZnPgo=" alt="" width="20" height="20">۲:۴۹</dd></div>
+      </dl>
+    </article>
+    <article class="milestone">
+      <div class="coach-note">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMjAgMjAwIiB3aWR0aD0iMjIwIiBoZWlnaHQ9IjIwMCI+PGVsbGlwc2UgY3g9IjExMCIgY3k9IjE4MCIgcng9IjM0IiByeT0iNSIgZmlsbD0iIzAwMCIgb3BhY2l0eT0iLjA4Ii8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTEgNDgpIHJvdGF0ZSgwIDU5IDEwMikiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU5IDApIHNjYWxlKDEgMSkgdHJhbnNsYXRlKC01OSAwKSI+PHBhdGggZD0iTTEwIDc0US0yIDg0IC02IDEwMCIgc3Ryb2tlPSIjMzQzNDMzIiBzdHJva2Utd2lkdGg9IjguMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmaWxsPSJub25lIiB2ZWN0b3ItZWZmZWN0PSJub24tc2NhbGluZy1zdHJva2UiLz48cGF0aCBkPSJNMTA4IDc4UTEyNiA3NCAxMjggNTIiIHN0cm9rZT0iIzM0MzQzMyIgc3Ryb2tlLXdpZHRoPSI4LjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0ibm9uZSIgdmVjdG9yLWVmZmVjdD0ibm9uLXNjYWxpbmctc3Ryb2tlIi8+PHBhdGggZD0iTTQ5IDk2UTQ3IDExMCA0NiAxMjYiIHN0cm9rZT0iIzM0MzQzMyIgc3Ryb2tlLXdpZHRoPSI4LjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0ibm9uZSIgdmVjdG9yLWVmZmVjdD0ibm9uLXNjYWxpbmctc3Ryb2tlIi8+PHBhdGggZD0iTTQ2IDEyNmgtMTEiIHN0cm9rZT0iI0ZGNTMxMCIgc3Ryb2tlLXdpZHRoPSIxMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmaWxsPSJub25lIiB2ZWN0b3ItZWZmZWN0PSJub24tc2NhbGluZy1zdHJva2UiLz48cGF0aCBkPSJNNjYgOTZRNjggMTEwIDY5IDEyNiIgc3Ryb2tlPSIjMzQzNDMzIiBzdHJva2Utd2lkdGg9IjguMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmaWxsPSJub25lIiB2ZWN0b3ItZWZmZWN0PSJub24tc2NhbGluZy1zdHJva2UiLz48cGF0aCBkPSJNNjkgMTI2aDExIiBzdHJva2U9IiNGRjUzMTAiIHN0cm9rZS13aWR0aD0iMTAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0ibm9uZSIgdmVjdG9yLWVmZmVjdD0ibm9uLXNjYWxpbmctc3Ryb2tlIi8+PHBhdGggZD0iTTc1LjAxOTggMTUuMzk1Qzc2LjY1OTggMTEuMTU3IDc3LjY0OTggNi42NTg5NyA3My4wMDk4IDIuNTE2OTdDNzEuNDg5OCAxLjE1NDk3IDY5LjQ4OTggMC40MDM5NjEgNjcuMzI5OCAwLjExODk2MUM2NS4xNTk4IC0wLjE2NzAzOSA2My4wMzk5IDAuMDQyOTYyMyA2MS4yMDk5IDAuOTYzOTYyQzU1LjY1OTkgMy43NjM5NiA1NS40NDk4IDguMzY0OTYgNTUuOTM5OCAxMi44ODJDNTQuNTM5OCA5LjQ3Njk2IDQ5Ljk4OTggNi44NjY5NyA0NS4yOTk4IDguMjA4OTdDNDEuNDI5OCA5LjMyMDk3IDM5LjUyOTggMTIuNTM1IDM5LjAxOTggMTYuMTI2QzM4LjUwOTggMTkuNzE4IDM5Ljg1OTcgMjMuNDA5IDQyLjA4OTcgMjYuMzk5QzQ0LjMxOTcgMjkuMzg5IDQ3LjM4OTggMzEuNzQxIDUwLjYwOTggMzMuNzg4QzUzLjAzOTggMzUuMzMyIDU1LjA0OTggMzYuMzIxIDU4LjUxOTggMzcuNTQ5TDU4LjUyOTggMzcuNTQzQzU5Ljc0OTggMzcuOTcxIDYwLjk4OTggMzguMjExIDYyLjI4OTggMzguMzgxQzYzLjU3OTggMzguNTUxIDY0Ljg0OTggMzguNjQyIDY2LjEyOTggMzguNTQzTDY2LjEzOTggMzguNTUyQzY5LjgwOTggMzguMjY0IDcyLjAwOTggMzcuODMgNzQuNzU5OCAzNi45NjdDNzguMzk5OCAzNS44MjQgODEuOTY5OCAzNC4zNDYgODQuODk5OCAzMi4wMzZDODcuODI5OCAyOS43MjYgOTAuMDg5OCAyNi41MDcgOTAuNTI5OCAyMi45MDdDOTAuOTY5OCAxOS4zMDcgODkuOTU5OCAxNS43MSA4Ni40OTk4IDEzLjYzM0M4Mi4zMTk4IDExLjEyMyA3Ny4yNTk4IDEyLjQ2OCA3NS4wMTk4IDE1LjM5NVoiIGZpbGw9IiNGRkNGN0IiLz48cGF0aCBkPSJNNDQuMzI5OSAyMS4xNjNDMjMuMjE5OSAxOS44ODUgMy45OTk4OSAzMy40MzkgMS4yMDk4OSA1NC42NTZDLTAuODEwMTE0IDkzLjAwMyAzNC4yMjk4IDk3Ljg5NyA1NC4xMjk4IDEwMC41MThDNzQuMDI5OCAxMDMuMTM4IDEwOS4xMyAxMDcuNDc3IDExNy4xIDY5LjkxM0MxMTkuODkgNDguNjk3IDEwNC44MiAzMC43MTIgODQuMTA5OCAyNi40MDFDNzcuMTE5OCAyNC45NDUgNzIuMDc5OSAyNC4yOCA2NC4zMTk5IDIzLjI1OUw2NC4yOTk5IDIzLjI1N0M1Ni41Mjk5IDIyLjIzMyA1MS44Njk5IDIxLjYyIDQ0LjMyOTkgMjEuMTYzWiIgZmlsbD0iIzQ0QzY3RiIvPjxjaXJjbGUgY3g9IjMwIiBjeT0iNjMiIHI9IjQuNiIgZmlsbD0iI0ZGRkZGRiIgb3BhY2l0eT0iLjI1Ii8+PGNpcmNsZSBjeD0iODAiIGN5PSI3MCIgcj0iNC42IiBmaWxsPSIjRkZGRkZGIiBvcGFjaXR5PSIuMjUiLz48L2c+PHBhdGggZD0iTTM5IDU5cTYtOCAxMiAwIiBzdHJva2U9IiMzNDM0MzMiIHN0cm9rZS13aWR0aD0iNC4wNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmaWxsPSJub25lIiB2ZWN0b3ItZWZmZWN0PSJub24tc2NhbGluZy1zdHJva2UiLz48cGF0aCBkPSJNNjEgNjFxNi04IDEyIDAiIHN0cm9rZT0iIzM0MzQzMyIgc3Ryb2tlLXdpZHRoPSI0LjA2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGZpbGw9Im5vbmUiIHZlY3Rvci1lZmZlY3Q9Im5vbi1zY2FsaW5nLXN0cm9rZSIvPjxwYXRoIGQ9Ik00OCA2NmgxNmE4IDggMCAwIDEtMTYgMFoiIGZpbGw9IiMzNDM0MzMiLz48cGF0aCBkPSJNNTIgNzEuNmE0IDIuNiAwIDAgMSA4IDAgNyA3IDAgMCAxLTggMFoiIGZpbGw9IiNGRjUzMTAiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1OSAwKSBzY2FsZSgxIDEpIHRyYW5zbGF0ZSgtNTkgMCkiPjwvZz48cGF0aCBkPSJNMTM4IDMxUTEzOCAzOCAxNDUgMzhRMTM4IDM4IDEzOCA0NVExMzggMzggMTMxIDM4UTEzOCAzOCAxMzggMzFaIiBmaWxsPSIjRkZDRjdCIi8+PHBhdGggZD0iTTEyMiAxNy41UTEyMiAyMiAxMjYuNSAyMlExMjIgMjIgMTIyIDI2LjVRMTIyIDIyIDExNy41IDIyUTEyMiAyMiAxMjIgMTcuNVoiIGZpbGw9IiNGRkNGN0IiLz48L2c+PC9zdmc+Cg==" alt="" width="64" height="64">
+        <div><h2 class="milestone__title text-h3">۵ روز از هدف ۷ روزه</h2><p class="milestone__description">تمرین‌های قبلی‌ات ثبت شده‌اند. وقتی فرصت داری، ادامه بده.</p></div>
+      </div>
+      <div class="milestone__progress">
+        <div class="progress" role="progressbar" aria-label="پیشرفت هدف روزانه" aria-valuenow="5" aria-valuemax="7" aria-valuetext="۵ روز از ۷ روز">
+          <div class="progress__fill" style="--value:71.43%"></div>
+        </div>
+        <p class="text-body-sub text-secondary">۲ روز تا هدف باقی مونده.</p>
+      </div>
+    </article>
+    <article class="milestone">
+      <div><h2 class="milestone__title text-h3">مرور این واژه‌ها</h2><p class="milestone__description">۳ مورد از ۵ مورد آماده است. دو واژه‌ی باقی‌مانده را می‌توانی دوباره تمرین کنی.</p></div>
+      <div class="progress" role="progressbar" aria-label="پیشرفت مرور" aria-valuenow="3" aria-valuemax="5" aria-valuetext="۳ واژه از ۵ واژه">
+        <div class="progress__fill" style="--value:60%"></div>
+      </div>
+    </article>
+  </div>
+  <ol class="rules"><li>زمان، دقت و امتیاز را با واحد و برچسب جدا نشان بده.</li><li>پیشرفت، هدف بعدی و کار قابل مرور را روشن کن. هدف اختیاری و قابل تنظیم است.</li></ol>
+  <h2>توکن‌ها</h2>
+  <div class="table-wrap"><table class="ttable" data-tokens="progress-bar.,speech-bubble."></table></div>
+  <div data-code="HTML">&lt;article class="milestone"&gt;
+  &lt;h2 class="milestone__title text-h3"&gt;۵ روز از هدف ۷ روزه&lt;/h2&gt;
+  &lt;div class="progress" role="progressbar" aria-label="پیشرفت هدف"
+       aria-valuenow="5" aria-valuemax="7" aria-valuetext="۵ روز از ۷ روز"&gt;
+    &lt;div class="progress__fill" style="--value:71.43%"&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/article&gt;</div>
 </section>
 
 <section class="doc-page" data-page="quest-card" data-group="کامپوننت‌ها" data-icon="✓" data-title="مأموریت روزانه">
@@ -3265,6 +3723,7 @@ cd mobile &amp;&amp; npx tsc --noEmit                    # بررسی تایپ �
   <h2>۹. پیشرفت تا امروز</h2>
   <p class="text-body-sub text-secondary">هر مرحله یک commit روی <code>main</code> است؛ تازه‌ترین بالا. از کیت‌های فیگما تصویرسازی، پرچم، تصاویر لیگ و آثار دولینگو وارد نشده؛ همه‌ی عناصر به سبک فانگلیش (نارنجی برند، پیدا، راست‌به‌چپ، گوشه‌ی ۱۲، لبه‌ی عمق) و با آیکون‌های خودمان ساخته شده‌اند.</p>
   <div class="table-wrap"><table class="ttable"><thead><tr><th>مرحله</th><th>چه اضافه شد</th></tr></thead><tbody>
+    <tr><td>مرور مودبورد</td><td><a href="#answer-choice">گزینه‌های تمرین</a>، <a href="#match-pairs">جفت کردن</a>، <a href="#coach-note">پیام شخصیت</a>، <a href="#learning-milestone">دستاورد</a>، پخش آهسته، جمله‌ساز و پیش‌نمایش موبایل.</td></tr>
     <tr><td>کیت بخش ۲</td><td>سوییچ، چک‌باکس، ردیف فهرست، آکاردئون، متن چندخطی، منوی کشویی، آیکون و چشم در فیلد، پنجره‌ی تأیید، برگه‌ی پایین، تقویم زنجیره، گزینه‌ی صوتی، دکمه‌های رنگی و فقط‌آیکون؛ الگوهای تنظیمات و فرم‌های حساب؛ ۷ آیکون خطی تازه</td></tr>
     <tr><td>حرکت و وزن</td><td>فشار ۱۸۰ میلی‌ثانیه، پر شدن ۳۲۰ با ease-out، تپش گره‌ی فعال؛ تیترها و دکمه‌ها با وزن ۸۰۰</td></tr>
     <tr><td>رنگ درس‌ها</td><td>رنگ جدا برای هر نوع درس؛ پالت موضوع <code>color.lesson.*</code></td></tr>
@@ -3306,10 +3765,103 @@ python3 design-system/scripts/build-preview.py   # one-file copy of this page</d
   </div>
 </section>
 
+
+<section class="doc-page" data-page="mobile-section-2" data-group="الگوها" data-icon="▦" data-title="پیش‌نمایش موبایل — کیت بخش ۲">
+  <div class="doc-eyebrow">الگوها</div>
+  <h1 class="text-h1">پیش‌نمایش موبایل — کیت بخش ۲</h1>
+  <div class="mobile-preview">
+
+  <h2>سوییچ و چک‌باکس</h2>
+  <div class="stack">
+    <div class="preview-actions">
+      <label class="switch"><input type="checkbox" role="switch" aria-label="اعلان‌ها" checked  data-preview-notifications><span class="switch__track"></span></label>
+      <label class="switch"><input type="checkbox" role="switch" aria-label="خاموش، همسان"  disabled ><span class="switch__track"></span></label>
+      <label class="switch"><input type="checkbox" role="switch" aria-label="روشن، غیرفعال" checked disabled ><span class="switch__track"></span></label>
+    </div>
+    <label class="checkbox "><input type="checkbox" checked ><span class="checkbox__box"></span>مرا به خاطر بسپار</label>
+    <label class="checkbox is-error"><input type="checkbox"  ><span class="checkbox__box"></span>قوانین را می‌پذیرم</label>
+    <label class="checkbox "><input type="checkbox" checked disabled><span class="checkbox__box"></span>غیرفعال</label>
+  </div>
+  <h2>ردیف فهرست و پرسش‌ها</h2>
+  <div class="list">
+    <p class="list__title">عمومی</p>
+    <button class="list-row" type="button"><span class="list-row__lead"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxMCIgZmlsbD0iI0ZGQ0VBQSI+PC9jaXJjbGU+PGNpcmNsZSBjeD0iMTIiIGN5PSI5LjUiIHI9IjMuNiIgZmlsbD0iI0ZGNkQwMCI+PC9jaXJjbGU+PHBhdGggZD0iTTUuNSAxOC41YTcuNSA1LjUgMCAwIDEgMTMgMEE5LjkgOS45IDAgMCAxIDEyIDIyYTkuOSA5LjkgMCAwIDEtNi41LTMuNVoiIGZpbGw9IiNGRjZEMDAiPjwvcGF0aD48L2c+PC9zdmc+Cg==" alt="" width="28" height="28"></span><span class="list-row__body"><span class="list-row__title">پروفایل من</span></span><img class="list-row__end list-row__chevron" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48cGF0aCBkPSJNOSA1LjUgMTUuNSAxMiA5IDE4LjUiIHN0cm9rZT0iI0FGQUZBRiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0ibm9uZSI+PC9wYXRoPjwvc3ZnPgo=" alt="" width="24" height="24"></button>
+    <button class="list-row" type="button"><span class="list-row__body"><span class="list-row__title">هدف روزانه</span></span><span class="list-row__value">۱۰ دقیقه</span><img class="list-row__end list-row__chevron" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48cGF0aCBkPSJNOSA1LjUgMTUuNSAxMiA5IDE4LjUiIHN0cm9rZT0iI0FGQUZBRiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0ibm9uZSI+PC9wYXRoPjwvc3ZnPgo=" alt="" width="24" height="24"></button>
+    <button class="list-row is-selected" type="button"><span class="list-row__body"><span class="list-row__title">تم روشن</span></span><img class="list-row__end list-row__check" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48cGF0aCBkPSJtNC41IDEyLjUgNSA1TDE5LjUgNyIgc3Ryb2tlPSIjOUI5QjlCIiBzdHJva2Utd2lkdGg9IjMuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmaWxsPSJub25lIj48L3BhdGg+PC9zdmc+Cg==" alt="" width="24" height="24"></button>
+    <div class="list-row"><span class="list-row__body"><span class="list-row__title">اعلان‌ها</span><span class="list-row__desc">خبرهای تازه‌ی برنامه</span></span><label class="switch"><input type="checkbox" role="switch" aria-label="اعلان‌ها" checked  data-preview-notifications><span class="switch__track"></span></label></div>
+    <div class="list-row"><span class="list-row__body"><span class="list-row__title">جلوه‌های صوتی</span><span class="list-row__desc">صدای لمس و پاسخ</span></span><label class="switch"><input type="checkbox" role="switch" aria-label="جلوه‌های صوتی"   data-preview-sound><span class="switch__track"></span></label></div>
+    <div class="list-row"><span class="list-row__lead"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNMyA0LjVoMTFhMiAyIDAgMCAxIDIgMnY1YTIgMiAwIDAgMS0yIDJIOGwtMy41IDN2LTNIM2EyIDIgMCAwIDEtMi0ydi01YTIgMiAwIDAgMSAyLTJaIiBmaWxsPSIjMUNCMEY2Ij48L3BhdGg+PHBhdGggZD0iTTE4IDloM2EyIDIgMCAwIDEgMiAydjVhMiAyIDAgMCAxLTIgMmgtMXYzbC0zLjUtM0gxMmEyIDIgMCAwIDEtMi0ydi0uNWg0YTQgNCAwIDAgMCA0LTRaIiBmaWxsPSIjRkY4NTJBIj48L3BhdGg+PC9nPjwvc3ZnPgo=" alt="" width="28" height="28"></span><span class="list-row__body"><span class="list-row__title">انگلیسی آمریکایی</span></span><button class="list-row__delete" type="button" aria-label="حذف انگلیسی آمریکایی"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48cGF0aCBkPSJNNCA2LjVoMTZNOS41IDYuNVY0aDV2Mi41TTYuNSA2LjVsMSAxNGg5bDEtMTRNMTAuNSAxMC41djZNMTMuNSAxMC41djYiIHN0cm9rZT0iIzlCOUI5QiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0ibm9uZSI+PC9wYXRoPjwvc3ZnPgo=" alt="" width="22" height="22"></button></div>
+    <button class="list-row is-danger" type="button"><span class="list-row__body"><span class="list-row__title">خروج از حساب</span></span></button>
+  </div>
+  <div class="stack preview-faq">
+    <details class="accordion" open><summary><span>فانگلیش چیست؟</span><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48cGF0aCBkPSJNNS41IDkgMTIgMTUuNSAxOC41IDkiIHN0cm9rZT0iI0FGQUZBRiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0ibm9uZSI+PC9wYXRoPjwvc3ZnPgo=" alt="" width="22" height="22"></summary><p>برنامه‌ی یادگیری انگلیسی برای فارسی‌زبان‌ها؛ با درس‌های کوتاه و تمرین گفتار و شنیدار.</p></details>
+    <details class="accordion" ><summary><span>بدون اینترنت هم کار می‌کند؟</span><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48cGF0aCBkPSJNNS41IDkgMTIgMTUuNSAxOC41IDkiIHN0cm9rZT0iI0FGQUZBRiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0ibm9uZSI+PC9wYXRoPjwvc3ZnPgo=" alt="" width="22" height="22"></summary><p>درس‌های دانلودشده بدون اینترنت هم باز می‌شوند.</p></details>
+  </div>
+
+
+  <h2>متن چندخطی، منوی کشویی، فیلد با آیکون</h2>
+  <div class="stack">
+    <label class="field"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48cGF0aCBkPSJNMy41IDYuNWgxN3YxMWgtMTdaTTQgN2w4IDYuMkwyMCA3IiBzdHJva2U9IiNBRkFGQUYiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGZpbGw9Im5vbmUiPjwvcGF0aD48L3N2Zz4K" alt="" width="22" height="22"><input type="email" placeholder="ایمیل" aria-label="ایمیل" dir="ltr"></label>
+    <div>
+      <label class="field">
+        <input type="password" placeholder="رمز عبور" aria-label="رمز عبور" aria-describedby="preview-password-help">
+        <button class="field__toggle" type="button" aria-pressed="false" aria-label="نمایش رمز"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNNC42IDguMUMyLjkgOS45IDIgMTIgMiAxMnMzLjYgNi41IDEwIDYuNWMxLjcgMCAzLjItLjUgNC41LTEuMk05LjIgNS45Yy45LS4yIDEuOC0uNCAyLjgtLjQgNi40IDAgMTAgNi41IDEwIDYuNXMtLjggMS41LTIuMyAzLjEiIHN0cm9rZT0iI0FGQUZBRiIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0ibm9uZSI+PC9wYXRoPjxwYXRoIGQ9Ik0zLjUgMy41bDE3IDE3IiBzdHJva2U9IiNBRkFGQUYiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjwvcGF0aD48L2c+PC9zdmc+Cg==" alt="" width="22" height="22"></button>
+      </label>
+      <div class="field-msg field-msg--help" id="preview-password-help">دست‌کم ۸ نویسه، با عدد</div>
+    </div>
+    <div>
+      <label class="field-label" for="preview-message">پیام</label>
+      <div class="field field--area">
+        <textarea id="preview-message" rows="3" placeholder="برایمان بنویس…" maxlength="500"></textarea>
+        <span class="field__counter" aria-hidden="true">۰ / ۵۰۰</span>
+      </div>
+    </div>
+    <div>
+      <label class="field field--area is-error">
+        <textarea rows="3" placeholder="برایمان بنویس…" aria-label="پیام" aria-invalid="true" aria-describedby="preview-message-error"></textarea>
+      </label>
+      <div class="field-msg" id="preview-message-error">دست‌کم ۲۰ نویسه بنویس</div>
+    </div>
+    <label class="field field--select preview-select">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cmVjdCB4PSI5LjYiIHk9IjEuMiIgd2lkdGg9IjQuOCIgaGVpZ2h0PSIyLjYiIHJ4PSIxLjMiIGZpbGw9IiMxQ0IwRjYiPjwvcmVjdD48cmVjdCB4PSIxMSIgeT0iMy40IiB3aWR0aD0iMiIgaGVpZ2h0PSIyLjQiIGZpbGw9IiMxQ0IwRjYiPjwvcmVjdD48Y2lyY2xlIGN4PSIxMiIgY3k9IjE0IiByPSI4LjYiIGZpbGw9IiMxQ0IwRjYiPjwvY2lyY2xlPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTQiIHI9IjYuNiIgZmlsbD0iI0QyRUZGRCI+PC9jaXJjbGU+PHBhdGggZD0iTTEyIDE0VjcuNGE2LjYgNi42IDAgMCAxIDYuNiA2LjZaIiBmaWxsPSIjRkZGRkZGIj48L3BhdGg+PHBhdGggZD0ibTEyIDE0LTIuOC0yLjgiIHN0cm9rZT0iIzFDQjBGNiIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PC9wYXRoPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTQiIHI9IjEuMyIgZmlsbD0iIzFDQjBGNiI+PC9jaXJjbGU+PC9nPjwvc3ZnPgo=" alt="" width="22" height="22">
+      <select class="field__value" aria-label="هدف روزانه">
+        <option>۵ دقیقه در روز</option><option selected>۱۰ دقیقه در روز</option>
+        <option>۱۵ دقیقه در روز</option><option>۲۰ دقیقه در روز</option>
+      </select>
+      <img class="field__chevron" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48cGF0aCBkPSJNNS41IDkgMTIgMTUuNSAxOC41IDkiIHN0cm9rZT0iI0FGQUZBRiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0ibm9uZSI+PC9wYXRoPjwvc3ZnPgo=" alt="" width="22" height="22">
+    </label>
+  </div>
+
+    <h2>پنجره و برگه‌ی پایین</h2>
+    <p class="text-secondary">روی دکمه‌ها بزنید.</p>
+    <div class="preview-actions">
+      <button class="btn btn--secondary" type="button" data-open-preview="preview-modal"><span class="btn__label">پنجره‌ی تأیید</span></button>
+      <button class="btn btn--secondary" type="button" data-open-preview="preview-sheet"><span class="btn__label">برگه‌ی پایین</span></button>
+    </div>
+    <div class="preview-calendar"><div class="calendar"><div class="calendar__head"><button class="calendar__nav calendar__nav--prev" aria-label="ماه قبل"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48cGF0aCBkPSJNOSA1LjUgMTUuNSAxMiA5IDE4LjUiIHN0cm9rZT0iI0FGQUZBRiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0ibm9uZSI+PC9wYXRoPjwvc3ZnPgo=" alt="" width="20" height="20"></button><span class="calendar__title">آذر ۱۴۰۵</span><button class="calendar__nav calendar__nav--next" aria-label="ماه بعد"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48cGF0aCBkPSJNOSA1LjUgMTUuNSAxMiA5IDE4LjUiIHN0cm9rZT0iI0FGQUZBRiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0ibm9uZSI+PC9wYXRoPjwvc3ZnPgo=" alt="" width="20" height="20"></button></div><div class="calendar__grid"><span class="calendar__wd">ش</span><span class="calendar__wd">ی</span><span class="calendar__wd">د</span><span class="calendar__wd">س</span><span class="calendar__wd">چ</span><span class="calendar__wd">پ</span><span class="calendar__wd">ج</span><span class="calendar__day is-blank"></span><span class="calendar__day is-blank"></span><span class="calendar__day is-blank"></span><span class="calendar__day">۱</span><span class="calendar__day">۲</span><span class="calendar__day">۳</span><span class="calendar__day is-streak" aria-label="روز ۴، زنجیره"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNMTMuMyAxLjhjLjQgMi41IDIuMSA0IDMuOSA1LjlBOS4yIDkuMiAwIDAgMSAyMCAxNC4zYTggOCAwIDAgMS0xNiAwYzAtMi43IDEuMS00LjggMi44LTYuNS4zIDEuNyAxLjEgMi43IDIuMSAzLjIuMy0zLjggMi03IDQuNC05LjJaIiBmaWxsPSIjRkY5NjAwIj48L3BhdGg+PHBhdGggZD0iTTEyIDExLjZjMiAyIDMuNCAzLjQgMy40IDUuNGEzLjQgMy40IDAgMCAxLTYuOCAwYzAtMiAxLjQtMy40IDMuNC01LjRaIiBmaWxsPSIjRkZEQTU1Ij48L3BhdGg+PC9nPjwvc3ZnPgo=" alt="" width="20" height="20"></span><span class="calendar__day is-streak" aria-label="روز ۵، زنجیره"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNMTMuMyAxLjhjLjQgMi41IDIuMSA0IDMuOSA1LjlBOS4yIDkuMiAwIDAgMSAyMCAxNC4zYTggOCAwIDAgMS0xNiAwYzAtMi43IDEuMS00LjggMi44LTYuNS4zIDEuNyAxLjEgMi43IDIuMSAzLjIuMy0zLjggMi03IDQuNC05LjJaIiBmaWxsPSIjRkY5NjAwIj48L3BhdGg+PHBhdGggZD0iTTEyIDExLjZjMiAyIDMuNCAzLjQgMy40IDUuNGEzLjQgMy40IDAgMCAxLTYuOCAwYzAtMiAxLjQtMy40IDMuNC01LjRaIiBmaWxsPSIjRkZEQTU1Ij48L3BhdGg+PC9nPjwvc3ZnPgo=" alt="" width="20" height="20"></span><span class="calendar__day is-streak" aria-label="روز ۶، زنجیره"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNMTMuMyAxLjhjLjQgMi41IDIuMSA0IDMuOSA1LjlBOS4yIDkuMiAwIDAgMSAyMCAxNC4zYTggOCAwIDAgMS0xNiAwYzAtMi43IDEuMS00LjggMi44LTYuNS4zIDEuNyAxLjEgMi43IDIuMSAzLjIuMy0zLjggMi03IDQuNC05LjJaIiBmaWxsPSIjRkY5NjAwIj48L3BhdGg+PHBhdGggZD0iTTEyIDExLjZjMiAyIDMuNCAzLjQgMy40IDUuNGEzLjQgMy40IDAgMCAxLTYuOCAwYzAtMiAxLjQtMy40IDMuNC01LjRaIiBmaWxsPSIjRkZEQTU1Ij48L3BhdGg+PC9nPjwvc3ZnPgo=" alt="" width="20" height="20"></span><span class="calendar__day is-streak" aria-label="روز ۷، زنجیره"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNMTMuMyAxLjhjLjQgMi41IDIuMSA0IDMuOSA1LjlBOS4yIDkuMiAwIDAgMSAyMCAxNC4zYTggOCAwIDAgMS0xNiAwYzAtMi43IDEuMS00LjggMi44LTYuNS4zIDEuNyAxLjEgMi43IDIuMSAzLjIuMy0zLjggMi03IDQuNC05LjJaIiBmaWxsPSIjRkY5NjAwIj48L3BhdGg+PHBhdGggZD0iTTEyIDExLjZjMiAyIDMuNCAzLjQgMy40IDUuNGEzLjQgMy40IDAgMCAxLTYuOCAwYzAtMiAxLjQtMy40IDMuNC01LjRaIiBmaWxsPSIjRkZEQTU1Ij48L3BhdGg+PC9nPjwvc3ZnPgo=" alt="" width="20" height="20"></span><span class="calendar__day is-streak" aria-label="روز ۸، زنجیره"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNMTMuMyAxLjhjLjQgMi41IDIuMSA0IDMuOSA1LjlBOS4yIDkuMiAwIDAgMSAyMCAxNC4zYTggOCAwIDAgMS0xNiAwYzAtMi43IDEuMS00LjggMi44LTYuNS4zIDEuNyAxLjEgMi43IDIuMSAzLjIuMy0zLjggMi03IDQuNC05LjJaIiBmaWxsPSIjRkY5NjAwIj48L3BhdGg+PHBhdGggZD0iTTEyIDExLjZjMiAyIDMuNCAzLjQgMy40IDUuNGEzLjQgMy40IDAgMCAxLTYuOCAwYzAtMiAxLjQtMy40IDMuNC01LjRaIiBmaWxsPSIjRkZEQTU1Ij48L3BhdGg+PC9nPjwvc3ZnPgo=" alt="" width="20" height="20"></span><span class="calendar__day is-streak" aria-label="روز ۹، زنجیره"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNMTMuMyAxLjhjLjQgMi41IDIuMSA0IDMuOSA1LjlBOS4yIDkuMiAwIDAgMSAyMCAxNC4zYTggOCAwIDAgMS0xNiAwYzAtMi43IDEuMS00LjggMi44LTYuNS4zIDEuNyAxLjEgMi43IDIuMSAzLjIuMy0zLjggMi03IDQuNC05LjJaIiBmaWxsPSIjRkY5NjAwIj48L3BhdGg+PHBhdGggZD0iTTEyIDExLjZjMiAyIDMuNCAzLjQgMy40IDUuNGEzLjQgMy40IDAgMCAxLTYuOCAwYzAtMiAxLjQtMy40IDMuNC01LjRaIiBmaWxsPSIjRkZEQTU1Ij48L3BhdGg+PC9nPjwvc3ZnPgo=" alt="" width="20" height="20"></span><span class="calendar__day is-streak" aria-label="روز ۱۰، زنجیره"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNMTMuMyAxLjhjLjQgMi41IDIuMSA0IDMuOSA1LjlBOS4yIDkuMiAwIDAgMSAyMCAxNC4zYTggOCAwIDAgMS0xNiAwYzAtMi43IDEuMS00LjggMi44LTYuNS4zIDEuNyAxLjEgMi43IDIuMSAzLjIuMy0zLjggMi03IDQuNC05LjJaIiBmaWxsPSIjRkY5NjAwIj48L3BhdGg+PHBhdGggZD0iTTEyIDExLjZjMiAyIDMuNCAzLjQgMy40IDUuNGEzLjQgMy40IDAgMCAxLTYuOCAwYzAtMiAxLjQtMy40IDMuNC01LjRaIiBmaWxsPSIjRkZEQTU1Ij48L3BhdGg+PC9nPjwvc3ZnPgo=" alt="" width="20" height="20"></span><span class="calendar__day is-streak" aria-label="روز ۱۱، زنجیره"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNMTMuMyAxLjhjLjQgMi41IDIuMSA0IDMuOSA1LjlBOS4yIDkuMiAwIDAgMSAyMCAxNC4zYTggOCAwIDAgMS0xNiAwYzAtMi43IDEuMS00LjggMi44LTYuNS4zIDEuNyAxLjEgMi43IDIuMSAzLjIuMy0zLjggMi03IDQuNC05LjJaIiBmaWxsPSIjRkY5NjAwIj48L3BhdGg+PHBhdGggZD0iTTEyIDExLjZjMiAyIDMuNCAzLjQgMy40IDUuNGEzLjQgMy40IDAgMCAxLTYuOCAwYzAtMiAxLjQtMy40IDMuNC01LjRaIiBmaWxsPSIjRkZEQTU1Ij48L3BhdGg+PC9nPjwvc3ZnPgo=" alt="" width="20" height="20"></span><span class="calendar__day is-streak" aria-label="روز ۱۲، زنجیره"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNMTMuMyAxLjhjLjQgMi41IDIuMSA0IDMuOSA1LjlBOS4yIDkuMiAwIDAgMSAyMCAxNC4zYTggOCAwIDAgMS0xNiAwYzAtMi43IDEuMS00LjggMi44LTYuNS4zIDEuNyAxLjEgMi43IDIuMSAzLjIuMy0zLjggMi03IDQuNC05LjJaIiBmaWxsPSIjRkY5NjAwIj48L3BhdGg+PHBhdGggZD0iTTEyIDExLjZjMiAyIDMuNCAzLjQgMy40IDUuNGEzLjQgMy40IDAgMCAxLTYuOCAwYzAtMiAxLjQtMy40IDMuNC01LjRaIiBmaWxsPSIjRkZEQTU1Ij48L3BhdGg+PC9nPjwvc3ZnPgo=" alt="" width="20" height="20"></span><span class="calendar__day is-streak" aria-label="روز ۱۳، زنجیره"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNMTMuMyAxLjhjLjQgMi41IDIuMSA0IDMuOSA1LjlBOS4yIDkuMiAwIDAgMSAyMCAxNC4zYTggOCAwIDAgMS0xNiAwYzAtMi43IDEuMS00LjggMi44LTYuNS4zIDEuNyAxLjEgMi43IDIuMSAzLjIuMy0zLjggMi03IDQuNC05LjJaIiBmaWxsPSIjRkY5NjAwIj48L3BhdGg+PHBhdGggZD0iTTEyIDExLjZjMiAyIDMuNCAzLjQgMy40IDUuNGEzLjQgMy40IDAgMCAxLTYuOCAwYzAtMiAxLjQtMy40IDMuNC01LjRaIiBmaWxsPSIjRkZEQTU1Ij48L3BhdGg+PC9nPjwvc3ZnPgo=" alt="" width="20" height="20"></span><span class="calendar__day is-streak" aria-label="روز ۱۴، زنجیره"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNMTMuMyAxLjhjLjQgMi41IDIuMSA0IDMuOSA1LjlBOS4yIDkuMiAwIDAgMSAyMCAxNC4zYTggOCAwIDAgMS0xNiAwYzAtMi43IDEuMS00LjggMi44LTYuNS4zIDEuNyAxLjEgMi43IDIuMSAzLjIuMy0zLjggMi03IDQuNC05LjJaIiBmaWxsPSIjRkY5NjAwIj48L3BhdGg+PHBhdGggZD0iTTEyIDExLjZjMiAyIDMuNCAzLjQgMy40IDUuNGEzLjQgMy40IDAgMCAxLTYuOCAwYzAtMiAxLjQtMy40IDMuNC01LjRaIiBmaWxsPSIjRkZEQTU1Ij48L3BhdGg+PC9nPjwvc3ZnPgo=" alt="" width="20" height="20"></span><span class="calendar__day is-streak" aria-label="روز ۱۵، زنجیره"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNMTMuMyAxLjhjLjQgMi41IDIuMSA0IDMuOSA1LjlBOS4yIDkuMiAwIDAgMSAyMCAxNC4zYTggOCAwIDAgMS0xNiAwYzAtMi43IDEuMS00LjggMi44LTYuNS4zIDEuNyAxLjEgMi43IDIuMSAzLjIuMy0zLjggMi03IDQuNC05LjJaIiBmaWxsPSIjRkY5NjAwIj48L3BhdGg+PHBhdGggZD0iTTEyIDExLjZjMiAyIDMuNCAzLjQgMy40IDUuNGEzLjQgMy40IDAgMCAxLTYuOCAwYzAtMiAxLjQtMy40IDMuNC01LjRaIiBmaWxsPSIjRkZEQTU1Ij48L3BhdGg+PC9nPjwvc3ZnPgo=" alt="" width="20" height="20"></span><span class="calendar__day is-today" aria-current="date">۱۶</span><span class="calendar__day is-future">۱۷</span><span class="calendar__day is-future">۱۸</span><span class="calendar__day is-future">۱۹</span><span class="calendar__day is-future">۲۰</span><span class="calendar__day is-future">۲۱</span><span class="calendar__day is-future">۲۲</span><span class="calendar__day is-future">۲۳</span><span class="calendar__day is-future">۲۴</span><span class="calendar__day is-future">۲۵</span><span class="calendar__day is-future">۲۶</span><span class="calendar__day is-future">۲۷</span><span class="calendar__day is-future">۲۸</span><span class="calendar__day is-future">۲۹</span><span class="calendar__day is-future">۳۰</span></div></div></div>
+    <dialog class="preview-overlay" id="preview-modal" aria-label="از درس خارج می‌شوی؟"><div class="modal"><h3 class="modal__title">از درس خارج می‌شوی؟</h3><p class="modal__body">پیشرفت این درس از دست می‌رود.</p><div class="modal__actions"><button class="btn btn--secondary btn--neutral" data-close-preview=""><span class="btn__label">ادامه</span></button><button class="btn btn--error" data-close-preview=""><span class="btn__label">خروج</span></button></div></div></dialog>
+    <dialog class="preview-overlay preview-overlay--sheet" id="preview-sheet" aria-labelledby="preview-sheet-title">
+      <div class="bottom-sheet">
+        <div class="bottom-sheet__handle" aria-hidden="true"></div>
+        <div class="bottom-sheet__head">
+          <h3 class="bottom-sheet__title" id="preview-sheet-title">زنجیره</h3>
+          <button class="icon-btn" type="button" aria-label="بستن" data-close-preview><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxMCIgZmlsbD0iI0ZGNEI0QiI+PC9jaXJjbGU+PHBhdGggZD0ibTguNSA4LjUgNyA3bTAtNy03IDciIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PC9wYXRoPjwvZz48L3N2Zz4K" alt="" width="22" height="22"></button>
+        </div>
+        <div class="calendar"><div class="calendar__head"><button class="calendar__nav calendar__nav--prev" aria-label="ماه قبل"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48cGF0aCBkPSJNOSA1LjUgMTUuNSAxMiA5IDE4LjUiIHN0cm9rZT0iI0FGQUZBRiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0ibm9uZSI+PC9wYXRoPjwvc3ZnPgo=" alt="" width="20" height="20"></button><span class="calendar__title">آذر ۱۴۰۵</span><button class="calendar__nav calendar__nav--next" aria-label="ماه بعد"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48cGF0aCBkPSJNOSA1LjUgMTUuNSAxMiA5IDE4LjUiIHN0cm9rZT0iI0FGQUZBRiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0ibm9uZSI+PC9wYXRoPjwvc3ZnPgo=" alt="" width="20" height="20"></button></div><div class="calendar__grid"><span class="calendar__wd">ش</span><span class="calendar__wd">ی</span><span class="calendar__wd">د</span><span class="calendar__wd">س</span><span class="calendar__wd">چ</span><span class="calendar__wd">پ</span><span class="calendar__wd">ج</span><span class="calendar__day is-blank"></span><span class="calendar__day is-blank"></span><span class="calendar__day is-blank"></span><span class="calendar__day">۱</span><span class="calendar__day">۲</span><span class="calendar__day">۳</span><span class="calendar__day is-streak" aria-label="روز ۴، زنجیره"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNMTMuMyAxLjhjLjQgMi41IDIuMSA0IDMuOSA1LjlBOS4yIDkuMiAwIDAgMSAyMCAxNC4zYTggOCAwIDAgMS0xNiAwYzAtMi43IDEuMS00LjggMi44LTYuNS4zIDEuNyAxLjEgMi43IDIuMSAzLjIuMy0zLjggMi03IDQuNC05LjJaIiBmaWxsPSIjRkY5NjAwIj48L3BhdGg+PHBhdGggZD0iTTEyIDExLjZjMiAyIDMuNCAzLjQgMy40IDUuNGEzLjQgMy40IDAgMCAxLTYuOCAwYzAtMiAxLjQtMy40IDMuNC01LjRaIiBmaWxsPSIjRkZEQTU1Ij48L3BhdGg+PC9nPjwvc3ZnPgo=" alt="" width="20" height="20"></span><span class="calendar__day is-streak" aria-label="روز ۵، زنجیره"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNMTMuMyAxLjhjLjQgMi41IDIuMSA0IDMuOSA1LjlBOS4yIDkuMiAwIDAgMSAyMCAxNC4zYTggOCAwIDAgMS0xNiAwYzAtMi43IDEuMS00LjggMi44LTYuNS4zIDEuNyAxLjEgMi43IDIuMSAzLjIuMy0zLjggMi03IDQuNC05LjJaIiBmaWxsPSIjRkY5NjAwIj48L3BhdGg+PHBhdGggZD0iTTEyIDExLjZjMiAyIDMuNCAzLjQgMy40IDUuNGEzLjQgMy40IDAgMCAxLTYuOCAwYzAtMiAxLjQtMy40IDMuNC01LjRaIiBmaWxsPSIjRkZEQTU1Ij48L3BhdGg+PC9nPjwvc3ZnPgo=" alt="" width="20" height="20"></span><span class="calendar__day is-streak" aria-label="روز ۶، زنجیره"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNMTMuMyAxLjhjLjQgMi41IDIuMSA0IDMuOSA1LjlBOS4yIDkuMiAwIDAgMSAyMCAxNC4zYTggOCAwIDAgMS0xNiAwYzAtMi43IDEuMS00LjggMi44LTYuNS4zIDEuNyAxLjEgMi43IDIuMSAzLjIuMy0zLjggMi03IDQuNC05LjJaIiBmaWxsPSIjRkY5NjAwIj48L3BhdGg+PHBhdGggZD0iTTEyIDExLjZjMiAyIDMuNCAzLjQgMy40IDUuNGEzLjQgMy40IDAgMCAxLTYuOCAwYzAtMiAxLjQtMy40IDMuNC01LjRaIiBmaWxsPSIjRkZEQTU1Ij48L3BhdGg+PC9nPjwvc3ZnPgo=" alt="" width="20" height="20"></span><span class="calendar__day is-streak" aria-label="روز ۷، زنجیره"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNMTMuMyAxLjhjLjQgMi41IDIuMSA0IDMuOSA1LjlBOS4yIDkuMiAwIDAgMSAyMCAxNC4zYTggOCAwIDAgMS0xNiAwYzAtMi43IDEuMS00LjggMi44LTYuNS4zIDEuNyAxLjEgMi43IDIuMSAzLjIuMy0zLjggMi03IDQuNC05LjJaIiBmaWxsPSIjRkY5NjAwIj48L3BhdGg+PHBhdGggZD0iTTEyIDExLjZjMiAyIDMuNCAzLjQgMy40IDUuNGEzLjQgMy40IDAgMCAxLTYuOCAwYzAtMiAxLjQtMy40IDMuNC01LjRaIiBmaWxsPSIjRkZEQTU1Ij48L3BhdGg+PC9nPjwvc3ZnPgo=" alt="" width="20" height="20"></span><span class="calendar__day is-streak" aria-label="روز ۸، زنجیره"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNMTMuMyAxLjhjLjQgMi41IDIuMSA0IDMuOSA1LjlBOS4yIDkuMiAwIDAgMSAyMCAxNC4zYTggOCAwIDAgMS0xNiAwYzAtMi43IDEuMS00LjggMi44LTYuNS4zIDEuNyAxLjEgMi43IDIuMSAzLjIuMy0zLjggMi03IDQuNC05LjJaIiBmaWxsPSIjRkY5NjAwIj48L3BhdGg+PHBhdGggZD0iTTEyIDExLjZjMiAyIDMuNCAzLjQgMy40IDUuNGEzLjQgMy40IDAgMCAxLTYuOCAwYzAtMiAxLjQtMy40IDMuNC01LjRaIiBmaWxsPSIjRkZEQTU1Ij48L3BhdGg+PC9nPjwvc3ZnPgo=" alt="" width="20" height="20"></span><span class="calendar__day is-streak" aria-label="روز ۹، زنجیره"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNMTMuMyAxLjhjLjQgMi41IDIuMSA0IDMuOSA1LjlBOS4yIDkuMiAwIDAgMSAyMCAxNC4zYTggOCAwIDAgMS0xNiAwYzAtMi43IDEuMS00LjggMi44LTYuNS4zIDEuNyAxLjEgMi43IDIuMSAzLjIuMy0zLjggMi03IDQuNC05LjJaIiBmaWxsPSIjRkY5NjAwIj48L3BhdGg+PHBhdGggZD0iTTEyIDExLjZjMiAyIDMuNCAzLjQgMy40IDUuNGEzLjQgMy40IDAgMCAxLTYuOCAwYzAtMiAxLjQtMy40IDMuNC01LjRaIiBmaWxsPSIjRkZEQTU1Ij48L3BhdGg+PC9nPjwvc3ZnPgo=" alt="" width="20" height="20"></span><span class="calendar__day is-streak" aria-label="روز ۱۰، زنجیره"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNMTMuMyAxLjhjLjQgMi41IDIuMSA0IDMuOSA1LjlBOS4yIDkuMiAwIDAgMSAyMCAxNC4zYTggOCAwIDAgMS0xNiAwYzAtMi43IDEuMS00LjggMi44LTYuNS4zIDEuNyAxLjEgMi43IDIuMSAzLjIuMy0zLjggMi03IDQuNC05LjJaIiBmaWxsPSIjRkY5NjAwIj48L3BhdGg+PHBhdGggZD0iTTEyIDExLjZjMiAyIDMuNCAzLjQgMy40IDUuNGEzLjQgMy40IDAgMCAxLTYuOCAwYzAtMiAxLjQtMy40IDMuNC01LjRaIiBmaWxsPSIjRkZEQTU1Ij48L3BhdGg+PC9nPjwvc3ZnPgo=" alt="" width="20" height="20"></span><span class="calendar__day is-streak" aria-label="روز ۱۱، زنجیره"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNMTMuMyAxLjhjLjQgMi41IDIuMSA0IDMuOSA1LjlBOS4yIDkuMiAwIDAgMSAyMCAxNC4zYTggOCAwIDAgMS0xNiAwYzAtMi43IDEuMS00LjggMi44LTYuNS4zIDEuNyAxLjEgMi43IDIuMSAzLjIuMy0zLjggMi03IDQuNC05LjJaIiBmaWxsPSIjRkY5NjAwIj48L3BhdGg+PHBhdGggZD0iTTEyIDExLjZjMiAyIDMuNCAzLjQgMy40IDUuNGEzLjQgMy40IDAgMCAxLTYuOCAwYzAtMiAxLjQtMy40IDMuNC01LjRaIiBmaWxsPSIjRkZEQTU1Ij48L3BhdGg+PC9nPjwvc3ZnPgo=" alt="" width="20" height="20"></span><span class="calendar__day is-streak" aria-label="روز ۱۲، زنجیره"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNMTMuMyAxLjhjLjQgMi41IDIuMSA0IDMuOSA1LjlBOS4yIDkuMiAwIDAgMSAyMCAxNC4zYTggOCAwIDAgMS0xNiAwYzAtMi43IDEuMS00LjggMi44LTYuNS4zIDEuNyAxLjEgMi43IDIuMSAzLjIuMy0zLjggMi03IDQuNC05LjJaIiBmaWxsPSIjRkY5NjAwIj48L3BhdGg+PHBhdGggZD0iTTEyIDExLjZjMiAyIDMuNCAzLjQgMy40IDUuNGEzLjQgMy40IDAgMCAxLTYuOCAwYzAtMiAxLjQtMy40IDMuNC01LjRaIiBmaWxsPSIjRkZEQTU1Ij48L3BhdGg+PC9nPjwvc3ZnPgo=" alt="" width="20" height="20"></span><span class="calendar__day is-streak" aria-label="روز ۱۳، زنجیره"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNMTMuMyAxLjhjLjQgMi41IDIuMSA0IDMuOSA1LjlBOS4yIDkuMiAwIDAgMSAyMCAxNC4zYTggOCAwIDAgMS0xNiAwYzAtMi43IDEuMS00LjggMi44LTYuNS4zIDEuNyAxLjEgMi43IDIuMSAzLjIuMy0zLjggMi03IDQuNC05LjJaIiBmaWxsPSIjRkY5NjAwIj48L3BhdGg+PHBhdGggZD0iTTEyIDExLjZjMiAyIDMuNCAzLjQgMy40IDUuNGEzLjQgMy40IDAgMCAxLTYuOCAwYzAtMiAxLjQtMy40IDMuNC01LjRaIiBmaWxsPSIjRkZEQTU1Ij48L3BhdGg+PC9nPjwvc3ZnPgo=" alt="" width="20" height="20"></span><span class="calendar__day is-streak" aria-label="روز ۱۴، زنجیره"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNMTMuMyAxLjhjLjQgMi41IDIuMSA0IDMuOSA1LjlBOS4yIDkuMiAwIDAgMSAyMCAxNC4zYTggOCAwIDAgMS0xNiAwYzAtMi43IDEuMS00LjggMi44LTYuNS4zIDEuNyAxLjEgMi43IDIuMSAzLjIuMy0zLjggMi03IDQuNC05LjJaIiBmaWxsPSIjRkY5NjAwIj48L3BhdGg+PHBhdGggZD0iTTEyIDExLjZjMiAyIDMuNCAzLjQgMy40IDUuNGEzLjQgMy40IDAgMCAxLTYuOCAwYzAtMiAxLjQtMy40IDMuNC01LjRaIiBmaWxsPSIjRkZEQTU1Ij48L3BhdGg+PC9nPjwvc3ZnPgo=" alt="" width="20" height="20"></span><span class="calendar__day is-streak" aria-label="روز ۱۵، زنجیره"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNMTMuMyAxLjhjLjQgMi41IDIuMSA0IDMuOSA1LjlBOS4yIDkuMiAwIDAgMSAyMCAxNC4zYTggOCAwIDAgMS0xNiAwYzAtMi43IDEuMS00LjggMi44LTYuNS4zIDEuNyAxLjEgMi43IDIuMSAzLjIuMy0zLjggMi03IDQuNC05LjJaIiBmaWxsPSIjRkY5NjAwIj48L3BhdGg+PHBhdGggZD0iTTEyIDExLjZjMiAyIDMuNCAzLjQgMy40IDUuNGEzLjQgMy40IDAgMCAxLTYuOCAwYzAtMiAxLjQtMy40IDMuNC01LjRaIiBmaWxsPSIjRkZEQTU1Ij48L3BhdGg+PC9nPjwvc3ZnPgo=" alt="" width="20" height="20"></span><span class="calendar__day is-today" aria-current="date">۱۶</span><span class="calendar__day is-future">۱۷</span><span class="calendar__day is-future">۱۸</span><span class="calendar__day is-future">۱۹</span><span class="calendar__day is-future">۲۰</span><span class="calendar__day is-future">۲۱</span><span class="calendar__day is-future">۲۲</span><span class="calendar__day is-future">۲۳</span><span class="calendar__day is-future">۲۴</span><span class="calendar__day is-future">۲۵</span><span class="calendar__day is-future">۲۶</span><span class="calendar__day is-future">۲۷</span><span class="calendar__day is-future">۲۸</span><span class="calendar__day is-future">۲۹</span><span class="calendar__day is-future">۳۰</span></div></div>
+        <button class="btn btn--block" type="button" data-close-preview><span class="btn__label">بستن</span></button>
+      </div>
+    </dialog>
+    <h2>گزینه‌ی صوتی</h2>
+    <div class="stack"><button class="option-card audio-option" aria-label="پخش صدا"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNMyA5LjVoMy41TDExIDUuNXYxM2wtNC41LTRIM1oiIGZpbGw9IiMxQ0IwRjYiPjwvcGF0aD48cGF0aCBkPSJNMTQuNSA5YTQgNCAwIDAgMSAwIDZNMTcuNSA2LjVhNy41IDcuNSAwIDAgMSAwIDExIiBzdHJva2U9IiMxQ0IwRjYiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiPjwvcGF0aD48L2c+PC9zdmc+Cg==" alt="" width="22" height="22"><span class="audio-option__wave" aria-hidden="true"><i style="height:6px"></i><i style="height:10px"></i><i style="height:14px"></i><i style="height:9px"></i><i style="height:18px"></i><i style="height:22px"></i><i style="height:12px"></i><i style="height:20px"></i><i style="height:24px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:14px"></i><i style="height:18px"></i><i style="height:10px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:8px"></i><i style="height:6px"></i></span></button><button class="option-card audio-option is-selected" aria-label="پخش صدا"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNMyA5LjVoMy41TDExIDUuNXYxM2wtNC41LTRIM1oiIGZpbGw9IiMxQ0IwRjYiPjwvcGF0aD48cGF0aCBkPSJNMTQuNSA5YTQgNCAwIDAgMSAwIDZNMTcuNSA2LjVhNy41IDcuNSAwIDAgMSAwIDExIiBzdHJva2U9IiMxQ0IwRjYiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiPjwvcGF0aD48L2c+PC9zdmc+Cg==" alt="" width="22" height="22"><span class="audio-option__wave" aria-hidden="true"><i style="height:6px"></i><i style="height:10px"></i><i style="height:14px"></i><i style="height:9px"></i><i style="height:18px"></i><i style="height:22px"></i><i style="height:12px"></i><i style="height:20px"></i><i style="height:24px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:14px"></i><i style="height:18px"></i><i style="height:10px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:8px"></i><i style="height:6px"></i></span></button><button class="option-card audio-option is-correct" aria-label="پخش صدا"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNMyA5LjVoMy41TDExIDUuNXYxM2wtNC41LTRIM1oiIGZpbGw9IiMxQ0IwRjYiPjwvcGF0aD48cGF0aCBkPSJNMTQuNSA5YTQgNCAwIDAgMSAwIDZNMTcuNSA2LjVhNy41IDcuNSAwIDAgMSAwIDExIiBzdHJva2U9IiMxQ0IwRjYiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiPjwvcGF0aD48L2c+PC9zdmc+Cg==" alt="" width="22" height="22"><span class="audio-option__wave" aria-hidden="true"><i style="height:6px"></i><i style="height:10px"></i><i style="height:14px"></i><i style="height:9px"></i><i style="height:18px"></i><i style="height:22px"></i><i style="height:12px"></i><i style="height:20px"></i><i style="height:24px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:14px"></i><i style="height:18px"></i><i style="height:10px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:8px"></i><i style="height:6px"></i></span></button><button class="option-card audio-option is-incorrect" aria-label="پخش صدا"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNMyA5LjVoMy41TDExIDUuNXYxM2wtNC41LTRIM1oiIGZpbGw9IiMxQ0IwRjYiPjwvcGF0aD48cGF0aCBkPSJNMTQuNSA5YTQgNCAwIDAgMSAwIDZNMTcuNSA2LjVhNy41IDcuNSAwIDAgMSAwIDExIiBzdHJva2U9IiMxQ0IwRjYiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiPjwvcGF0aD48L2c+PC9zdmc+Cg==" alt="" width="22" height="22"><span class="audio-option__wave" aria-hidden="true"><i style="height:6px"></i><i style="height:10px"></i><i style="height:14px"></i><i style="height:9px"></i><i style="height:18px"></i><i style="height:22px"></i><i style="height:12px"></i><i style="height:20px"></i><i style="height:24px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:14px"></i><i style="height:18px"></i><i style="height:10px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:8px"></i><i style="height:6px"></i></span></button><button class="option-card audio-option" aria-label="پخش صدا" disabled><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNMyA5LjVoMy41TDExIDUuNXYxM2wtNC41LTRIM1oiIGZpbGw9IiMxQ0IwRjYiPjwvcGF0aD48cGF0aCBkPSJNMTQuNSA5YTQgNCAwIDAgMSAwIDZNMTcuNSA2LjVhNy41IDcuNSAwIDAgMSAwIDExIiBzdHJva2U9IiMxQ0IwRjYiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiPjwvcGF0aD48L2c+PC9zdmc+Cg==" alt="" width="22" height="22"><span class="audio-option__wave" aria-hidden="true"><i style="height:6px"></i><i style="height:10px"></i><i style="height:14px"></i><i style="height:9px"></i><i style="height:18px"></i><i style="height:22px"></i><i style="height:12px"></i><i style="height:20px"></i><i style="height:24px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:14px"></i><i style="height:18px"></i><i style="height:10px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:8px"></i><i style="height:6px"></i></span></button></div>
+    <h2>ضبط صدا</h2>
+    <button class="record-btn" data-toggle-rec><span class="record-btn__idle"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cmVjdCB4PSI4LjUiIHk9IjIuNSIgd2lkdGg9IjciIGhlaWdodD0iMTIiIHJ4PSIzLjUiIGZpbGw9IiNGRjZEMDAiPjwvcmVjdD48cGF0aCBkPSJNNS41IDExYTYuNSA2LjUgMCAwIDAgMTMgME0xMiAxNy41djMuNSIgc3Ryb2tlPSIjRkY2RDAwIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSJub25lIj48L3BhdGg+PC9nPjwvc3ZnPgo=" alt="" width="24" height="24"> برای صحبت بزن</span><span class="record-btn__wave"><i style="--h:11px;--i:0"></i><i style="--h:19px;--i:1"></i><i style="--h:32px;--i:2"></i><i style="--h:22px;--i:3"></i><i style="--h:29px;--i:4"></i><i style="--h:16px;--i:5"></i><i style="--h:24px;--i:6"></i><i style="--h:13px;--i:7"></i><i style="--h:8px;--i:8"></i></span></button>
+  </div>
+</section>
+
     <nav class="doc-pager" id="pager" aria-label="صفحه‌ی قبلی و بعدی"></nav>
   </main>
 </div>
-<template id="icon-src"><img data-name="check" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxMCIgZmlsbD0iIzU4Q0MwMiI+PC9jaXJjbGU+PHBhdGggZD0ibTcuNSAxMi4zIDMgMyA2LTYuMyIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmaWxsPSJub25lIj48L3BhdGg+PC9nPjwvc3ZnPgo=" alt=""><img data-name="cross" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxMCIgZmlsbD0iI0ZGNEI0QiI+PC9jaXJjbGU+PHBhdGggZD0ibTguNSA4LjUgNyA3bTAtNy03IDciIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PC9wYXRoPjwvZz48L3N2Zz4K" alt=""><img data-name="streak" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNMTMuMyAxLjhjLjQgMi41IDIuMSA0IDMuOSA1LjlBOS4yIDkuMiAwIDAgMSAyMCAxNC4zYTggOCAwIDAgMS0xNiAwYzAtMi43IDEuMS00LjggMi44LTYuNS4zIDEuNyAxLjEgMi43IDIuMSAzLjIuMy0zLjggMi03IDQuNC05LjJaIiBmaWxsPSIjRkY5NjAwIj48L3BhdGg+PHBhdGggZD0iTTEyIDExLjZjMiAyIDMuNCAzLjQgMy40IDUuNGEzLjQgMy40IDAgMCAxLTYuOCAwYzAtMiAxLjQtMy40IDMuNC01LjRaIiBmaWxsPSIjRkZEQTU1Ij48L3BhdGg+PC9nPjwvc3ZnPgo=" alt=""><img data-name="celebrate" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNMi41IDIxLjUgNy4yIDguNmw4LjIgOC4yWiIgZmlsbD0iI0ZGNkQwMCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PC9wYXRoPjxwYXRoIGQ9Ik01LjcgMTIuOWw1LjQgNS40TTQuMyAxNi44bDIuOSAyLjkiIHN0cm9rZT0iI0ZGREE1NSIgc3Ryb2tlLXdpZHRoPSIxLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PC9wYXRoPjxjaXJjbGUgY3g9IjE3LjIiIGN5PSI0LjQiIHI9IjEuNiIgZmlsbD0iIzFDQjBGNiI+PC9jaXJjbGU+PGNpcmNsZSBjeD0iMjAuNiIgY3k9IjExLjQiIHI9IjEuNCIgZmlsbD0iI0UwNDA5QSI+PC9jaXJjbGU+PHJlY3QgeD0iMTEuNCIgeT0iMS42IiB3aWR0aD0iMi40IiBoZWlnaHQ9IjQuMiIgcng9IjEuMiIgZmlsbD0iIzZFRkQwNCIgdHJhbnNmb3JtPSJyb3RhdGUoMjAgMTIuNiAzLjcpIj48L3JlY3Q+PHBhdGggZD0iTTEzLjYgMTAuNGMxLjYtMi42IDQuMS0zLjYgNi43LTMuMSIgc3Ryb2tlPSIjQUYzMkZGIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZmlsbD0ibm9uZSI+PC9wYXRoPjwvZz48L3N2Zz4K" alt=""><img data-name="volume" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNMyA5LjVoMy41TDExIDUuNXYxM2wtNC41LTRIM1oiIGZpbGw9IiMxQ0IwRjYiPjwvcGF0aD48cGF0aCBkPSJNMTQuNSA5YTQgNCAwIDAgMSAwIDZNMTcuNSA2LjVhNy41IDcuNSAwIDAgMSAwIDExIiBzdHJva2U9IiMxQ0IwRjYiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiPjwvcGF0aD48L2c+PC9zdmc+Cg==" alt=""><img data-name="volumeOff" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNMyA5LjVoMy41TDExIDUuNXYxM2wtNC41LTRIM1oiIGZpbGw9IiM5QjlCOUIiPjwvcGF0aD48cGF0aCBkPSJtMTUgOS41IDUgNW0wLTUtNSA1IiBzdHJva2U9IiM5QjlCOUIiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiPjwvcGF0aD48L2c+PC9zdmc+Cg==" alt=""><img data-name="smile" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxMCIgZmlsbD0iI0ZGRDEyQiI+PC9jaXJjbGU+PGNpcmNsZSBjeD0iOC42IiBjeT0iMTAiIHI9IjEuNCIgZmlsbD0iIzM0MzQzMyI+PC9jaXJjbGU+PGNpcmNsZSBjeD0iMTUuNCIgY3k9IjEwIiByPSIxLjQiIGZpbGw9IiMzNDM0MzMiPjwvY2lyY2xlPjxwYXRoIGQ9Ik04LjIgMTQuNGE0LjYgNC42IDAgMCAwIDcuNiAwIiBzdHJva2U9IiMzNDM0MzMiIHN0cm9rZS13aWR0aD0iMS44IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiPjwvcGF0aD48L2c+PC9zdmc+Cg==" alt=""><img data-name="grin" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxMCIgZmlsbD0iI0ZGRDEyQiI+PC9jaXJjbGU+PHBhdGggZD0iTTcuNCAxMC4yYy40LTEuMiAyLTEuMiAyLjQgME0xNC4yIDEwLjJjLjQtMS4yIDItMS4yIDIuNCAwIiBzdHJva2U9IiMzNDM0MzMiIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiPjwvcGF0aD48cGF0aCBkPSJNNi44IDEzaDEwLjRhNS4yIDUuMiAwIDAgMS0xMC40IDBaIiBmaWxsPSIjMzQzNDMzIj48L3BhdGg+PHBhdGggZD0iTTguNiAxNi4yYTUgNSAwIDAgMCA2LjggMCAzLjYgMiAwIDAgMC02LjggMFoiIGZpbGw9IiNGRjRCNEIiPjwvcGF0aD48L2c+PC9zdmc+Cg==" alt=""><img data-name="love" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxMCIgZmlsbD0iI0ZGRDEyQiI+PC9jaXJjbGU+PHBhdGggZD0iTTguNiAxMnMtMi42LTEuNS0yLjYtMy4zYTEuNCAxLjQgMCAwIDEgMi42LS43IDEuNCAxLjQgMCAwIDEgMi42LjdjMCAxLjgtMi42IDMuMy0yLjYgMy4zWk0xNS40IDEycy0yLjYtMS41LTIuNi0zLjNhMS40IDEuNCAwIDAgMSAyLjYtLjcgMS40IDEuNCAwIDAgMSAyLjYuN2MwIDEuOC0yLjYgMy4zLTIuNiAzLjNaIiBmaWxsPSIjRkY0QjRCIj48L3BhdGg+PHBhdGggZD0iTTguMiAxNWE0LjYgNC42IDAgMCAwIDcuNiAwIiBzdHJva2U9IiMzNDM0MzMiIHN0cm9rZS13aWR0aD0iMS44IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiPjwvcGF0aD48L2c+PC9zdmc+Cg==" alt=""><img data-name="starEyes" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxMCIgZmlsbD0iI0ZGRDEyQiI+PC9jaXJjbGU+PHBhdGggZD0ibTguNCA2LjYuOSAxLjkgMiAuMy0xLjUgMS40LjQgMi0xLjgtMS0xLjggMSAuNC0yLTEuNS0xLjQgMi0uM1pNMTUuNiA2LjZsLjkgMS45IDIgLjMtMS41IDEuNC40IDItMS44LTEtMS44IDEgLjQtMi0xLjUtMS40IDItLjNaIiBmaWxsPSIjRkY2RDAwIj48L3BhdGg+PHBhdGggZD0iTTcuNCAxNGg5LjJhNC42IDQuNiAwIDAgMS05LjIgMFoiIGZpbGw9IiMzNDM0MzMiPjwvcGF0aD48L2c+PC9zdmc+Cg==" alt=""><img data-name="home" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNNC44IDExLjIgMTIgNWw3LjIgNi4ydjkuM2ExIDEgMCAwIDEtMSAxSDUuOGExIDEgMCAwIDEtMS0xWiIgZmlsbD0iI0ZGRDEyQiI+PC9wYXRoPjxwYXRoIGQ9Ik0yIDEyIDEyIDMuNCAyMiAxMiIgc3Ryb2tlPSIjRkY0QjRCIiBzdHJva2Utd2lkdGg9IjMuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmaWxsPSJub25lIj48L3BhdGg+PGNpcmNsZSBjeD0iMTIiIGN5PSIxMy40IiByPSIyLjMiIGZpbGw9IiM2NjJDMDAiPjwvY2lyY2xlPjxyZWN0IHg9IjEwLjkiIHk9IjE2LjMiIHdpZHRoPSIyLjIiIGhlaWdodD0iMi42IiByeD0iMC44IiBmaWxsPSIjNjYyQzAwIj48L3JlY3Q+PC9nPjwvc3ZnPgo=" alt=""><img data-name="family" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48Y2lyY2xlIGN4PSI2LjUiIGN5PSI2IiByPSIzIiBmaWxsPSIjRkZDRjdCIj48L2NpcmNsZT48cGF0aCBkPSJNMS41IDIwLjV2LTVhNSA1IDAgMCAxIDEwIDB2NVoiIGZpbGw9IiNGRjZEMDAiPjwvcGF0aD48Y2lyY2xlIGN4PSIxNy41IiBjeT0iNiIgcj0iMyIgZmlsbD0iI0ZGQ0Y3QiI+PC9jaXJjbGU+PHBhdGggZD0iTTEyLjUgMjAuNXYtNWE1IDUgMCAwIDEgMTAgMHY1WiIgZmlsbD0iI0FGMzJGRiI+PC9wYXRoPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIuNCIgcj0iMi40IiBmaWxsPSIjRkZDRjdCIj48L2NpcmNsZT48cGF0aCBkPSJNOC41IDIxLjV2LTIuOGEzLjUgMy41IDAgMCAxIDcgMHYyLjhaIiBmaWxsPSIjNkVGRDA0Ij48L3BhdGg+PC9nPjwvc3ZnPgo=" alt=""><img data-name="suitcase" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNOSA2LjVWNC44QTEuOCAxLjggMCAwIDEgMTAuOCAzaDIuNEExLjggMS44IDAgMCAxIDE1IDQuOHYxLjciIHN0cm9rZT0iIzlCOUI5QiIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIj48L3BhdGg+PHJlY3QgeD0iMi41IiB5PSI2LjUiIHdpZHRoPSIxOSIgaGVpZ2h0PSIxNCIgcng9IjIuOCIgZmlsbD0iI0Q5NUQwMCI+PC9yZWN0PjxyZWN0IHg9IjYuNSIgeT0iNi41IiB3aWR0aD0iMi4yIiBoZWlnaHQ9IjE0IiBmaWxsPSIjRkZCNjgwIj48L3JlY3Q+PHJlY3QgeD0iMTUuMyIgeT0iNi41IiB3aWR0aD0iMi4yIiBoZWlnaHQ9IjE0IiBmaWxsPSIjRkZCNjgwIj48L3JlY3Q+PC9nPjwvc3ZnPgo=" alt=""><img data-name="coffee" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNOCAyLjVjLTEgMS4yIDEgMi4yIDAgMy41TTEyIDIuNWMtMSAxLjIgMSAyLjIgMCAzLjUiIHN0cm9rZT0iI0MzQzNDMyIgc3Ryb2tlLXdpZHRoPSIxLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZmlsbD0ibm9uZSI+PC9wYXRoPjxwYXRoIGQ9Ik0zIDhoMTV2NmE2IDYgMCAwIDEtNiA2SDlhNiA2IDAgMCAxLTYtNloiIGZpbGw9IiNBRjMyRkYiPjwvcGF0aD48cGF0aCBkPSJNMTggOS41aDFhMi41IDIuNSAwIDAgMSAwIDVoLTEuNCIgc3Ryb2tlPSIjQUYzMkZGIiBzdHJva2Utd2lkdGg9IjIuMiIgZmlsbD0ibm9uZSI+PC9wYXRoPjxlbGxpcHNlIGN4PSIxMC41IiBjeT0iOCIgcng9IjcuNSIgcnk9IjEuNCIgZmlsbD0iIzhDM0MwMCI+PC9lbGxpcHNlPjxyZWN0IHg9IjIiIHk9IjIwLjUiIHdpZHRoPSIxNyIgaGVpZ2h0PSIyIiByeD0iMSIgZmlsbD0iI0MzQzNDMyI+PC9yZWN0PjwvZz48L3N2Zz4K" alt=""><img data-name="tea" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNMyA5aDE1djQuNWE3LjUgNy41IDAgMCAxLTE1IDBaIiBmaWxsPSIjNkVGRDA0Ij48L3BhdGg+PHBhdGggZD0iTTE4IDEwLjVoMS4yYTIuNSAyLjUgMCAwIDEgMCA1SDE3IiBzdHJva2U9IiM2RUZEMDQiIHN0cm9rZS13aWR0aD0iMi4yIiBmaWxsPSJub25lIj48L3BhdGg+PHBhdGggZD0iTTEyIDlWNS41IiBzdHJva2U9IiNBRkFGQUYiIHN0cm9rZS13aWR0aD0iMS4yIj48L3BhdGg+PHJlY3QgeD0iMTAuNiIgeT0iMi41IiB3aWR0aD0iMi44IiBoZWlnaHQ9IjMuNCIgcng9IjAuNiIgZmlsbD0iI0ZGRDEyQiI+PC9yZWN0PjxwYXRoIGQ9Ik04IDEzLjVjMi0yLjYgNC40LTIuNiA1LjQtMi4yLS40IDIuMi0zIDMuNi01LjQgMi4yWiIgZmlsbD0iIzRCQUUwMiI+PC9wYXRoPjwvZz48L3N2Zz4K" alt=""><img data-name="moon" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNMTUuNSAzLjJBOS41IDkuNSAwIDEgMCAyMC44IDE1IDcuNiA3LjYgMCAwIDEgMTUuNSAzLjJaIiBmaWxsPSIjRkZEMTJCIj48L3BhdGg+PGNpcmNsZSBjeD0iOSIgY3k9IjE0IiByPSIxLjMiIGZpbGw9IiNGRjk2MDAiPjwvY2lyY2xlPjxjaXJjbGUgY3g9IjEyLjUiIGN5PSIxOCIgcj0iMC45IiBmaWxsPSIjRkY5NjAwIj48L2NpcmNsZT48cGF0aCBkPSJtMTkgNCAuNiAxLjQgMS40LjYtMS40LjYtLjYgMS40LS42LTEuNEwxNyA2bDEuNC0uNloiIGZpbGw9IiNGRkQxMkIiPjwvcGF0aD48L2c+PC9zdmc+Cg==" alt=""><img data-name="bus" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cmVjdCB4PSIzIiB5PSIyLjUiIHdpZHRoPSIxOCIgaGVpZ2h0PSIxNi41IiByeD0iMy4yIiBmaWxsPSIjRkZEMTJCIj48L3JlY3Q+PHJlY3QgeD0iNSIgeT0iNSIgd2lkdGg9IjE0IiBoZWlnaHQ9IjYiIHJ4PSIxLjQiIGZpbGw9IiNBNERGRkIiPjwvcmVjdD48Y2lyY2xlIGN4PSI3LjIiIGN5PSIxNSIgcj0iMS40IiBmaWxsPSIjRkZGRkZGIj48L2NpcmNsZT48Y2lyY2xlIGN4PSIxNi44IiBjeT0iMTUiIHI9IjEuNCIgZmlsbD0iI0ZGRkZGRiI+PC9jaXJjbGU+PHJlY3QgeD0iNSIgeT0iMTguNSIgd2lkdGg9IjMuNCIgaGVpZ2h0PSIzIiByeD0iMS4yIiBmaWxsPSIjMzQzNDMzIj48L3JlY3Q+PHJlY3QgeD0iMTUuNiIgeT0iMTguNSIgd2lkdGg9IjMuNCIgaGVpZ2h0PSIzIiByeD0iMS4yIiBmaWxsPSIjMzQzNDMzIj48L3JlY3Q+PC9nPjwvc3ZnPgo=" alt=""><img data-name="train" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cmVjdCB4PSI0IiB5PSIyIiB3aWR0aD0iMTYiIGhlaWdodD0iMTYuNSIgcng9IjQiIGZpbGw9IiNGRjI1MjUiPjwvcmVjdD48cmVjdCB4PSI2LjIiIHk9IjUiIHdpZHRoPSIxMS42IiBoZWlnaHQ9IjUuNiIgcng9IjEuNCIgZmlsbD0iI0E0REZGQiI+PC9yZWN0PjxjaXJjbGUgY3g9IjguNCIgY3k9IjE0LjQiIHI9IjEuNCIgZmlsbD0iI0ZGRkZGRiI+PC9jaXJjbGU+PGNpcmNsZSBjeD0iMTUuNiIgY3k9IjE0LjQiIHI9IjEuNCIgZmlsbD0iI0ZGRkZGRiI+PC9jaXJjbGU+PHBhdGggZD0ibTcuNSAxOC41LTMgMy41TTE2LjUgMTguNWwzIDMuNSIgc3Ryb2tlPSIjOUI5QjlCIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PC9wYXRoPjwvZz48L3N2Zz4K" alt=""><img data-name="plane" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48ZyB0cmFuc2Zvcm09InJvdGF0ZSgtNDUgMTIgMTIpIj48cGF0aCBkPSJNMTIgMS41YzEuMiAwIDIgMS4yIDIgMi42djUuNGw4IDQuNnYyLjRsLTgtMi40djQuNmwyLjYgMnYxLjhMMTIgMjFsLTQuNiAxLjV2LTEuOGwyLjYtMnYtNC42bC04IDIuNHYtMi40bDgtNC42VjQuMWMwLTEuNC44LTIuNiAyLTIuNloiIGZpbGw9IiMxQ0IwRjYiPjwvcGF0aD48cGF0aCBkPSJNMTQgOS41bDggNC42djIuNGwtOC0yLjRaIiBmaWxsPSIjMDg4N0MzIj48L3BhdGg+PC9nPjwvc3ZnPgo=" alt=""><img data-name="woman" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNNS41IDEyLjVWOWE2LjUgNi41IDAgMCAxIDEzIDB2My41YzAgMi0xIDMuNS0xIDMuNWgtMTFzLTEtMS41LTEtMy41WiIgZmlsbD0iI0IyNEMwMCI+PC9wYXRoPjxjaXJjbGUgY3g9IjEyIiBjeT0iOS41IiByPSI0LjQiIGZpbGw9IiNGRkNGN0IiPjwvY2lyY2xlPjxwYXRoIGQ9Ik0zLjUgMjJhOC41IDYuNSAwIDAgMSAxNyAwWiIgZmlsbD0iI0FGMzJGRiI+PC9wYXRoPjwvZz48L3N2Zz4K" alt=""><img data-name="man" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48Y2lyY2xlIGN4PSIxMiIgY3k9IjkiIHI9IjQuNiIgZmlsbD0iI0ZGQ0Y3QiI+PC9jaXJjbGU+PHBhdGggZD0iTTcuNCA4LjRhNC42IDQuNiAwIDAgMSA5LjIgMGMtMS42LS4zLTMuNi0xLjQtNC42LTIuNi0xIDEuMi0zIDIuMy00LjYgMi42WiIgZmlsbD0iIzM0MzQzMyI+PC9wYXRoPjxwYXRoIGQ9Ik0zLjUgMjJhOC41IDYuNSAwIDAgMSAxNyAwWiIgZmlsbD0iIzFDQjBGNiI+PC9wYXRoPjwvZz48L3N2Zz4K" alt=""><img data-name="girl" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48Y2lyY2xlIGN4PSI1LjQiIGN5PSI5LjQiIHI9IjIuNCIgZmlsbD0iI0IyNEMwMCI+PC9jaXJjbGU+PGNpcmNsZSBjeD0iMTguNiIgY3k9IjkuNCIgcj0iMi40IiBmaWxsPSIjQjI0QzAwIj48L2NpcmNsZT48Y2lyY2xlIGN4PSIxMiIgY3k9IjEwIiByPSI0LjYiIGZpbGw9IiNGRkNGN0IiPjwvY2lyY2xlPjxwYXRoIGQ9Ik03LjQgOS40YTQuNiA0LjYgMCAwIDEgOS4yIDBjLTIuNCAwLTQtMS00LjYtMi40LS42IDEuNC0yLjIgMi40LTQuNiAyLjRaIiBmaWxsPSIjQjI0QzAwIj48L3BhdGg+PHBhdGggZD0iTTUgMjJhNyA2IDAgMCAxIDE0IDBaIiBmaWxsPSIjRTA0MDlBIj48L3BhdGg+PC9nPjwvc3ZnPgo=" alt=""><img data-name="notebook" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cmVjdCB4PSI0IiB5PSIyLjUiIHdpZHRoPSIxNiIgaGVpZ2h0PSIxOSIgcng9IjIuNCIgZmlsbD0iI0ZGMjUyNSI+PC9yZWN0PjxyZWN0IHg9IjQiIHk9IjIuNSIgd2lkdGg9IjMuNiIgaGVpZ2h0PSIxOSIgcng9IjEuNiIgZmlsbD0iI0Q4MDAwMCI+PC9yZWN0PjxyZWN0IHg9IjEwIiB5PSI2IiB3aWR0aD0iNyIgaGVpZ2h0PSIzIiByeD0iMSIgZmlsbD0iI0ZGRkZGRiI+PC9yZWN0PjwvZz48L3N2Zz4K" alt=""><img data-name="bookOpen" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNMS41IDYuNXYxM2MzLjgtLjYgNy40LS4yIDEwLjUgMS42IDMuMS0xLjggNi43LTIuMiAxMC41LTEuNnYtMTNaIiBmaWxsPSIjRkY2RDAwIj48L3BhdGg+PHBhdGggZD0iTTEyIDYuNEM5LjUgNC43IDYuNSA0LjQgMy41IDQuOXYxMi42YzMtLjQgNiAwIDguNSAxLjZaIiBmaWxsPSIjRkZGRkZGIj48L3BhdGg+PHBhdGggZD0iTTEyIDYuNGMyLjUtMS43IDUuNS0yIDguNS0xLjV2MTIuNmMtMy0uNC02IDAtOC41IDEuNloiIGZpbGw9IiNEN0Q3RDciPjwvcGF0aD48cGF0aCBkPSJNNiA4LjVoMy41TTYgMTFoMy41TTE0LjUgOC41SDE4TTE0LjUgMTFIMTgiIHN0cm9rZT0iI0MzQzNDMyIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PC9wYXRoPjwvZz48L3N2Zz4K" alt=""><img data-name="books" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cmVjdCB4PSIyLjUiIHk9IjQiIHdpZHRoPSI0LjYiIGhlaWdodD0iMTciIHJ4PSIxLjIiIGZpbGw9IiMxQ0IwRjYiPjwvcmVjdD48cmVjdCB4PSI4IiB5PSIyIiB3aWR0aD0iNC42IiBoZWlnaHQ9IjE5IiByeD0iMS4yIiBmaWxsPSIjRkYyNTI1Ij48L3JlY3Q+PHJlY3QgeD0iMTQuMSIgeT0iNC42IiB3aWR0aD0iNC42IiBoZWlnaHQ9IjE2LjYiIHJ4PSIxLjIiIGZpbGw9IiM2RUZEMDQiIHRyYW5zZm9ybT0icm90YXRlKC0xNCAxNi40IDEyLjkpIj48L3JlY3Q+PHBhdGggZD0iTTMuNSA4aDIuNk05IDZoMi42IiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMS40IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjwvcGF0aD48cmVjdCB4PSIxLjUiIHk9IjIwLjUiIHdpZHRoPSIyMSIgaGVpZ2h0PSIyIiByeD0iMSIgZmlsbD0iI0FGQUZBRiI+PC9yZWN0PjwvZz48L3N2Zz4K" alt=""><img data-name="phone" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cmVjdCB4PSI1LjUiIHk9IjEuNSIgd2lkdGg9IjEzIiBoZWlnaHQ9IjIxIiByeD0iMyIgZmlsbD0iIzM0MzQzMyI+PC9yZWN0PjxyZWN0IHg9IjcuMiIgeT0iNC40IiB3aWR0aD0iOS42IiBoZWlnaHQ9IjE0IiByeD0iMS4yIiBmaWxsPSIjRkY2RDAwIj48L3JlY3Q+PHJlY3QgeD0iMTAuMiIgeT0iMi42IiB3aWR0aD0iMy42IiBoZWlnaHQ9IjEiIHJ4PSIwLjUiIGZpbGw9IiNBRkFGQUYiPjwvcmVjdD48Y2lyY2xlIGN4PSIxMiIgY3k9IjIwLjQiIHI9IjAuOSIgZmlsbD0iI0FGQUZBRiI+PC9jaXJjbGU+PC9nPjwvc3ZnPgo=" alt=""><img data-name="mic" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cmVjdCB4PSI4LjUiIHk9IjIuNSIgd2lkdGg9IjciIGhlaWdodD0iMTIiIHJ4PSIzLjUiIGZpbGw9IiNGRjZEMDAiPjwvcmVjdD48cGF0aCBkPSJNNS41IDExYTYuNSA2LjUgMCAwIDAgMTMgME0xMiAxNy41djMuNSIgc3Ryb2tlPSIjRkY2RDAwIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSJub25lIj48L3BhdGg+PC9nPjwvc3ZnPgo=" alt=""><img data-name="alert" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxMCIgZmlsbD0iI0ZGOTYwMCI+PC9jaXJjbGU+PHBhdGggZD0iTTEyIDd2NiIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjIuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48L3BhdGg+PGNpcmNsZSBjeD0iMTIiIGN5PSIxNi44IiByPSIxLjYiIGZpbGw9IiNGRkZGRkYiPjwvY2lyY2xlPjwvZz48L3N2Zz4K" alt=""></template>
+<template id="icon-src"><img data-name="check" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxMCIgZmlsbD0iIzU4Q0MwMiI+PC9jaXJjbGU+PHBhdGggZD0ibTcuNSAxMi4zIDMgMyA2LTYuMyIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmaWxsPSJub25lIj48L3BhdGg+PC9nPjwvc3ZnPgo=" alt=""><img data-name="cross" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxMCIgZmlsbD0iI0ZGNEI0QiI+PC9jaXJjbGU+PHBhdGggZD0ibTguNSA4LjUgNyA3bTAtNy03IDciIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PC9wYXRoPjwvZz48L3N2Zz4K" alt=""><img data-name="streak" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNMTMuMyAxLjhjLjQgMi41IDIuMSA0IDMuOSA1LjlBOS4yIDkuMiAwIDAgMSAyMCAxNC4zYTggOCAwIDAgMS0xNiAwYzAtMi43IDEuMS00LjggMi44LTYuNS4zIDEuNyAxLjEgMi43IDIuMSAzLjIuMy0zLjggMi03IDQuNC05LjJaIiBmaWxsPSIjRkY5NjAwIj48L3BhdGg+PHBhdGggZD0iTTEyIDExLjZjMiAyIDMuNCAzLjQgMy40IDUuNGEzLjQgMy40IDAgMCAxLTYuOCAwYzAtMiAxLjQtMy40IDMuNC01LjRaIiBmaWxsPSIjRkZEQTU1Ij48L3BhdGg+PC9nPjwvc3ZnPgo=" alt=""><img data-name="celebrate" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNMi41IDIxLjUgNy4yIDguNmw4LjIgOC4yWiIgZmlsbD0iI0ZGNkQwMCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PC9wYXRoPjxwYXRoIGQ9Ik01LjcgMTIuOWw1LjQgNS40TTQuMyAxNi44bDIuOSAyLjkiIHN0cm9rZT0iI0ZGREE1NSIgc3Ryb2tlLXdpZHRoPSIxLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PC9wYXRoPjxjaXJjbGUgY3g9IjE3LjIiIGN5PSI0LjQiIHI9IjEuNiIgZmlsbD0iIzFDQjBGNiI+PC9jaXJjbGU+PGNpcmNsZSBjeD0iMjAuNiIgY3k9IjExLjQiIHI9IjEuNCIgZmlsbD0iI0UwNDA5QSI+PC9jaXJjbGU+PHJlY3QgeD0iMTEuNCIgeT0iMS42IiB3aWR0aD0iMi40IiBoZWlnaHQ9IjQuMiIgcng9IjEuMiIgZmlsbD0iIzZFRkQwNCIgdHJhbnNmb3JtPSJyb3RhdGUoMjAgMTIuNiAzLjcpIj48L3JlY3Q+PHBhdGggZD0iTTEzLjYgMTAuNGMxLjYtMi42IDQuMS0zLjYgNi43LTMuMSIgc3Ryb2tlPSIjQUYzMkZGIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZmlsbD0ibm9uZSI+PC9wYXRoPjwvZz48L3N2Zz4K" alt=""><img data-name="volume" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNMyA5LjVoMy41TDExIDUuNXYxM2wtNC41LTRIM1oiIGZpbGw9IiMxQ0IwRjYiPjwvcGF0aD48cGF0aCBkPSJNMTQuNSA5YTQgNCAwIDAgMSAwIDZNMTcuNSA2LjVhNy41IDcuNSAwIDAgMSAwIDExIiBzdHJva2U9IiMxQ0IwRjYiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiPjwvcGF0aD48L2c+PC9zdmc+Cg==" alt=""><img data-name="volumeOff" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNMyA5LjVoMy41TDExIDUuNXYxM2wtNC41LTRIM1oiIGZpbGw9IiM5QjlCOUIiPjwvcGF0aD48cGF0aCBkPSJtMTUgOS41IDUgNW0wLTUtNSA1IiBzdHJva2U9IiM5QjlCOUIiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiPjwvcGF0aD48L2c+PC9zdmc+Cg==" alt=""><img data-name="smile" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxMCIgZmlsbD0iI0ZGRDEyQiI+PC9jaXJjbGU+PGNpcmNsZSBjeD0iOC42IiBjeT0iMTAiIHI9IjEuNCIgZmlsbD0iIzM0MzQzMyI+PC9jaXJjbGU+PGNpcmNsZSBjeD0iMTUuNCIgY3k9IjEwIiByPSIxLjQiIGZpbGw9IiMzNDM0MzMiPjwvY2lyY2xlPjxwYXRoIGQ9Ik04LjIgMTQuNGE0LjYgNC42IDAgMCAwIDcuNiAwIiBzdHJva2U9IiMzNDM0MzMiIHN0cm9rZS13aWR0aD0iMS44IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiPjwvcGF0aD48L2c+PC9zdmc+Cg==" alt=""><img data-name="grin" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxMCIgZmlsbD0iI0ZGRDEyQiI+PC9jaXJjbGU+PHBhdGggZD0iTTcuNCAxMC4yYy40LTEuMiAyLTEuMiAyLjQgME0xNC4yIDEwLjJjLjQtMS4yIDItMS4yIDIuNCAwIiBzdHJva2U9IiMzNDM0MzMiIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiPjwvcGF0aD48cGF0aCBkPSJNNi44IDEzaDEwLjRhNS4yIDUuMiAwIDAgMS0xMC40IDBaIiBmaWxsPSIjMzQzNDMzIj48L3BhdGg+PHBhdGggZD0iTTguNiAxNi4yYTUgNSAwIDAgMCA2LjggMCAzLjYgMiAwIDAgMC02LjggMFoiIGZpbGw9IiNGRjRCNEIiPjwvcGF0aD48L2c+PC9zdmc+Cg==" alt=""><img data-name="love" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxMCIgZmlsbD0iI0ZGRDEyQiI+PC9jaXJjbGU+PHBhdGggZD0iTTguNiAxMnMtMi42LTEuNS0yLjYtMy4zYTEuNCAxLjQgMCAwIDEgMi42LS43IDEuNCAxLjQgMCAwIDEgMi42LjdjMCAxLjgtMi42IDMuMy0yLjYgMy4zWk0xNS40IDEycy0yLjYtMS41LTIuNi0zLjNhMS40IDEuNCAwIDAgMSAyLjYtLjcgMS40IDEuNCAwIDAgMSAyLjYuN2MwIDEuOC0yLjYgMy4zLTIuNiAzLjNaIiBmaWxsPSIjRkY0QjRCIj48L3BhdGg+PHBhdGggZD0iTTguMiAxNWE0LjYgNC42IDAgMCAwIDcuNiAwIiBzdHJva2U9IiMzNDM0MzMiIHN0cm9rZS13aWR0aD0iMS44IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiPjwvcGF0aD48L2c+PC9zdmc+Cg==" alt=""><img data-name="starEyes" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxMCIgZmlsbD0iI0ZGRDEyQiI+PC9jaXJjbGU+PHBhdGggZD0ibTguNCA2LjYuOSAxLjkgMiAuMy0xLjUgMS40LjQgMi0xLjgtMS0xLjggMSAuNC0yLTEuNS0xLjQgMi0uM1pNMTUuNiA2LjZsLjkgMS45IDIgLjMtMS41IDEuNC40IDItMS44LTEtMS44IDEgLjQtMi0xLjUtMS40IDItLjNaIiBmaWxsPSIjRkY2RDAwIj48L3BhdGg+PHBhdGggZD0iTTcuNCAxNGg5LjJhNC42IDQuNiAwIDAgMS05LjIgMFoiIGZpbGw9IiMzNDM0MzMiPjwvcGF0aD48L2c+PC9zdmc+Cg==" alt=""><img data-name="home" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNNC44IDExLjIgMTIgNWw3LjIgNi4ydjkuM2ExIDEgMCAwIDEtMSAxSDUuOGExIDEgMCAwIDEtMS0xWiIgZmlsbD0iI0ZGRDEyQiI+PC9wYXRoPjxwYXRoIGQ9Ik0yIDEyIDEyIDMuNCAyMiAxMiIgc3Ryb2tlPSIjRkY0QjRCIiBzdHJva2Utd2lkdGg9IjMuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmaWxsPSJub25lIj48L3BhdGg+PGNpcmNsZSBjeD0iMTIiIGN5PSIxMy40IiByPSIyLjMiIGZpbGw9IiM2NjJDMDAiPjwvY2lyY2xlPjxyZWN0IHg9IjEwLjkiIHk9IjE2LjMiIHdpZHRoPSIyLjIiIGhlaWdodD0iMi42IiByeD0iMC44IiBmaWxsPSIjNjYyQzAwIj48L3JlY3Q+PC9nPjwvc3ZnPgo=" alt=""><img data-name="family" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48Y2lyY2xlIGN4PSI2LjUiIGN5PSI2IiByPSIzIiBmaWxsPSIjRkZDRjdCIj48L2NpcmNsZT48cGF0aCBkPSJNMS41IDIwLjV2LTVhNSA1IDAgMCAxIDEwIDB2NVoiIGZpbGw9IiNGRjZEMDAiPjwvcGF0aD48Y2lyY2xlIGN4PSIxNy41IiBjeT0iNiIgcj0iMyIgZmlsbD0iI0ZGQ0Y3QiI+PC9jaXJjbGU+PHBhdGggZD0iTTEyLjUgMjAuNXYtNWE1IDUgMCAwIDEgMTAgMHY1WiIgZmlsbD0iI0FGMzJGRiI+PC9wYXRoPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIuNCIgcj0iMi40IiBmaWxsPSIjRkZDRjdCIj48L2NpcmNsZT48cGF0aCBkPSJNOC41IDIxLjV2LTIuOGEzLjUgMy41IDAgMCAxIDcgMHYyLjhaIiBmaWxsPSIjNkVGRDA0Ij48L3BhdGg+PC9nPjwvc3ZnPgo=" alt=""><img data-name="suitcase" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNOSA2LjVWNC44QTEuOCAxLjggMCAwIDEgMTAuOCAzaDIuNEExLjggMS44IDAgMCAxIDE1IDQuOHYxLjciIHN0cm9rZT0iIzlCOUI5QiIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIj48L3BhdGg+PHJlY3QgeD0iMi41IiB5PSI2LjUiIHdpZHRoPSIxOSIgaGVpZ2h0PSIxNCIgcng9IjIuOCIgZmlsbD0iI0Q5NUQwMCI+PC9yZWN0PjxyZWN0IHg9IjYuNSIgeT0iNi41IiB3aWR0aD0iMi4yIiBoZWlnaHQ9IjE0IiBmaWxsPSIjRkZCNjgwIj48L3JlY3Q+PHJlY3QgeD0iMTUuMyIgeT0iNi41IiB3aWR0aD0iMi4yIiBoZWlnaHQ9IjE0IiBmaWxsPSIjRkZCNjgwIj48L3JlY3Q+PC9nPjwvc3ZnPgo=" alt=""><img data-name="coffee" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNOCAyLjVjLTEgMS4yIDEgMi4yIDAgMy41TTEyIDIuNWMtMSAxLjIgMSAyLjIgMCAzLjUiIHN0cm9rZT0iI0MzQzNDMyIgc3Ryb2tlLXdpZHRoPSIxLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZmlsbD0ibm9uZSI+PC9wYXRoPjxwYXRoIGQ9Ik0zIDhoMTV2NmE2IDYgMCAwIDEtNiA2SDlhNiA2IDAgMCAxLTYtNloiIGZpbGw9IiNBRjMyRkYiPjwvcGF0aD48cGF0aCBkPSJNMTggOS41aDFhMi41IDIuNSAwIDAgMSAwIDVoLTEuNCIgc3Ryb2tlPSIjQUYzMkZGIiBzdHJva2Utd2lkdGg9IjIuMiIgZmlsbD0ibm9uZSI+PC9wYXRoPjxlbGxpcHNlIGN4PSIxMC41IiBjeT0iOCIgcng9IjcuNSIgcnk9IjEuNCIgZmlsbD0iIzhDM0MwMCI+PC9lbGxpcHNlPjxyZWN0IHg9IjIiIHk9IjIwLjUiIHdpZHRoPSIxNyIgaGVpZ2h0PSIyIiByeD0iMSIgZmlsbD0iI0MzQzNDMyI+PC9yZWN0PjwvZz48L3N2Zz4K" alt=""><img data-name="tea" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNMyA5aDE1djQuNWE3LjUgNy41IDAgMCAxLTE1IDBaIiBmaWxsPSIjNkVGRDA0Ij48L3BhdGg+PHBhdGggZD0iTTE4IDEwLjVoMS4yYTIuNSAyLjUgMCAwIDEgMCA1SDE3IiBzdHJva2U9IiM2RUZEMDQiIHN0cm9rZS13aWR0aD0iMi4yIiBmaWxsPSJub25lIj48L3BhdGg+PHBhdGggZD0iTTEyIDlWNS41IiBzdHJva2U9IiNBRkFGQUYiIHN0cm9rZS13aWR0aD0iMS4yIj48L3BhdGg+PHJlY3QgeD0iMTAuNiIgeT0iMi41IiB3aWR0aD0iMi44IiBoZWlnaHQ9IjMuNCIgcng9IjAuNiIgZmlsbD0iI0ZGRDEyQiI+PC9yZWN0PjxwYXRoIGQ9Ik04IDEzLjVjMi0yLjYgNC40LTIuNiA1LjQtMi4yLS40IDIuMi0zIDMuNi01LjQgMi4yWiIgZmlsbD0iIzRCQUUwMiI+PC9wYXRoPjwvZz48L3N2Zz4K" alt=""><img data-name="moon" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNMTUuNSAzLjJBOS41IDkuNSAwIDEgMCAyMC44IDE1IDcuNiA3LjYgMCAwIDEgMTUuNSAzLjJaIiBmaWxsPSIjRkZEMTJCIj48L3BhdGg+PGNpcmNsZSBjeD0iOSIgY3k9IjE0IiByPSIxLjMiIGZpbGw9IiNGRjk2MDAiPjwvY2lyY2xlPjxjaXJjbGUgY3g9IjEyLjUiIGN5PSIxOCIgcj0iMC45IiBmaWxsPSIjRkY5NjAwIj48L2NpcmNsZT48cGF0aCBkPSJtMTkgNCAuNiAxLjQgMS40LjYtMS40LjYtLjYgMS40LS42LTEuNEwxNyA2bDEuNC0uNloiIGZpbGw9IiNGRkQxMkIiPjwvcGF0aD48L2c+PC9zdmc+Cg==" alt=""><img data-name="bus" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cmVjdCB4PSIzIiB5PSIyLjUiIHdpZHRoPSIxOCIgaGVpZ2h0PSIxNi41IiByeD0iMy4yIiBmaWxsPSIjRkZEMTJCIj48L3JlY3Q+PHJlY3QgeD0iNSIgeT0iNSIgd2lkdGg9IjE0IiBoZWlnaHQ9IjYiIHJ4PSIxLjQiIGZpbGw9IiNBNERGRkIiPjwvcmVjdD48Y2lyY2xlIGN4PSI3LjIiIGN5PSIxNSIgcj0iMS40IiBmaWxsPSIjRkZGRkZGIj48L2NpcmNsZT48Y2lyY2xlIGN4PSIxNi44IiBjeT0iMTUiIHI9IjEuNCIgZmlsbD0iI0ZGRkZGRiI+PC9jaXJjbGU+PHJlY3QgeD0iNSIgeT0iMTguNSIgd2lkdGg9IjMuNCIgaGVpZ2h0PSIzIiByeD0iMS4yIiBmaWxsPSIjMzQzNDMzIj48L3JlY3Q+PHJlY3QgeD0iMTUuNiIgeT0iMTguNSIgd2lkdGg9IjMuNCIgaGVpZ2h0PSIzIiByeD0iMS4yIiBmaWxsPSIjMzQzNDMzIj48L3JlY3Q+PC9nPjwvc3ZnPgo=" alt=""><img data-name="train" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cmVjdCB4PSI0IiB5PSIyIiB3aWR0aD0iMTYiIGhlaWdodD0iMTYuNSIgcng9IjQiIGZpbGw9IiNGRjI1MjUiPjwvcmVjdD48cmVjdCB4PSI2LjIiIHk9IjUiIHdpZHRoPSIxMS42IiBoZWlnaHQ9IjUuNiIgcng9IjEuNCIgZmlsbD0iI0E0REZGQiI+PC9yZWN0PjxjaXJjbGUgY3g9IjguNCIgY3k9IjE0LjQiIHI9IjEuNCIgZmlsbD0iI0ZGRkZGRiI+PC9jaXJjbGU+PGNpcmNsZSBjeD0iMTUuNiIgY3k9IjE0LjQiIHI9IjEuNCIgZmlsbD0iI0ZGRkZGRiI+PC9jaXJjbGU+PHBhdGggZD0ibTcuNSAxOC41LTMgMy41TTE2LjUgMTguNWwzIDMuNSIgc3Ryb2tlPSIjOUI5QjlCIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PC9wYXRoPjwvZz48L3N2Zz4K" alt=""><img data-name="plane" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48ZyB0cmFuc2Zvcm09InJvdGF0ZSgtNDUgMTIgMTIpIj48cGF0aCBkPSJNMTIgMS41YzEuMiAwIDIgMS4yIDIgMi42djUuNGw4IDQuNnYyLjRsLTgtMi40djQuNmwyLjYgMnYxLjhMMTIgMjFsLTQuNiAxLjV2LTEuOGwyLjYtMnYtNC42bC04IDIuNHYtMi40bDgtNC42VjQuMWMwLTEuNC44LTIuNiAyLTIuNloiIGZpbGw9IiMxQ0IwRjYiPjwvcGF0aD48cGF0aCBkPSJNMTQgOS41bDggNC42djIuNGwtOC0yLjRaIiBmaWxsPSIjMDg4N0MzIj48L3BhdGg+PC9nPjwvc3ZnPgo=" alt=""><img data-name="woman" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNNS41IDEyLjVWOWE2LjUgNi41IDAgMCAxIDEzIDB2My41YzAgMi0xIDMuNS0xIDMuNWgtMTFzLTEtMS41LTEtMy41WiIgZmlsbD0iI0IyNEMwMCI+PC9wYXRoPjxjaXJjbGUgY3g9IjEyIiBjeT0iOS41IiByPSI0LjQiIGZpbGw9IiNGRkNGN0IiPjwvY2lyY2xlPjxwYXRoIGQ9Ik0zLjUgMjJhOC41IDYuNSAwIDAgMSAxNyAwWiIgZmlsbD0iI0FGMzJGRiI+PC9wYXRoPjwvZz48L3N2Zz4K" alt=""><img data-name="man" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48Y2lyY2xlIGN4PSIxMiIgY3k9IjkiIHI9IjQuNiIgZmlsbD0iI0ZGQ0Y3QiI+PC9jaXJjbGU+PHBhdGggZD0iTTcuNCA4LjRhNC42IDQuNiAwIDAgMSA5LjIgMGMtMS42LS4zLTMuNi0xLjQtNC42LTIuNi0xIDEuMi0zIDIuMy00LjYgMi42WiIgZmlsbD0iIzM0MzQzMyI+PC9wYXRoPjxwYXRoIGQ9Ik0zLjUgMjJhOC41IDYuNSAwIDAgMSAxNyAwWiIgZmlsbD0iIzFDQjBGNiI+PC9wYXRoPjwvZz48L3N2Zz4K" alt=""><img data-name="girl" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48Y2lyY2xlIGN4PSI1LjQiIGN5PSI5LjQiIHI9IjIuNCIgZmlsbD0iI0IyNEMwMCI+PC9jaXJjbGU+PGNpcmNsZSBjeD0iMTguNiIgY3k9IjkuNCIgcj0iMi40IiBmaWxsPSIjQjI0QzAwIj48L2NpcmNsZT48Y2lyY2xlIGN4PSIxMiIgY3k9IjEwIiByPSI0LjYiIGZpbGw9IiNGRkNGN0IiPjwvY2lyY2xlPjxwYXRoIGQ9Ik03LjQgOS40YTQuNiA0LjYgMCAwIDEgOS4yIDBjLTIuNCAwLTQtMS00LjYtMi40LS42IDEuNC0yLjIgMi40LTQuNiAyLjRaIiBmaWxsPSIjQjI0QzAwIj48L3BhdGg+PHBhdGggZD0iTTUgMjJhNyA2IDAgMCAxIDE0IDBaIiBmaWxsPSIjRTA0MDlBIj48L3BhdGg+PC9nPjwvc3ZnPgo=" alt=""><img data-name="notebook" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cmVjdCB4PSI0IiB5PSIyLjUiIHdpZHRoPSIxNiIgaGVpZ2h0PSIxOSIgcng9IjIuNCIgZmlsbD0iI0ZGMjUyNSI+PC9yZWN0PjxyZWN0IHg9IjQiIHk9IjIuNSIgd2lkdGg9IjMuNiIgaGVpZ2h0PSIxOSIgcng9IjEuNiIgZmlsbD0iI0Q4MDAwMCI+PC9yZWN0PjxyZWN0IHg9IjEwIiB5PSI2IiB3aWR0aD0iNyIgaGVpZ2h0PSIzIiByeD0iMSIgZmlsbD0iI0ZGRkZGRiI+PC9yZWN0PjwvZz48L3N2Zz4K" alt=""><img data-name="bookOpen" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNMS41IDYuNXYxM2MzLjgtLjYgNy40LS4yIDEwLjUgMS42IDMuMS0xLjggNi43LTIuMiAxMC41LTEuNnYtMTNaIiBmaWxsPSIjRkY2RDAwIj48L3BhdGg+PHBhdGggZD0iTTEyIDYuNEM5LjUgNC43IDYuNSA0LjQgMy41IDQuOXYxMi42YzMtLjQgNiAwIDguNSAxLjZaIiBmaWxsPSIjRkZGRkZGIj48L3BhdGg+PHBhdGggZD0iTTEyIDYuNGMyLjUtMS43IDUuNS0yIDguNS0xLjV2MTIuNmMtMy0uNC02IDAtOC41IDEuNloiIGZpbGw9IiNEN0Q3RDciPjwvcGF0aD48cGF0aCBkPSJNNiA4LjVoMy41TTYgMTFoMy41TTE0LjUgOC41SDE4TTE0LjUgMTFIMTgiIHN0cm9rZT0iI0MzQzNDMyIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PC9wYXRoPjwvZz48L3N2Zz4K" alt=""><img data-name="books" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cmVjdCB4PSIyLjUiIHk9IjQiIHdpZHRoPSI0LjYiIGhlaWdodD0iMTciIHJ4PSIxLjIiIGZpbGw9IiMxQ0IwRjYiPjwvcmVjdD48cmVjdCB4PSI4IiB5PSIyIiB3aWR0aD0iNC42IiBoZWlnaHQ9IjE5IiByeD0iMS4yIiBmaWxsPSIjRkYyNTI1Ij48L3JlY3Q+PHJlY3QgeD0iMTQuMSIgeT0iNC42IiB3aWR0aD0iNC42IiBoZWlnaHQ9IjE2LjYiIHJ4PSIxLjIiIGZpbGw9IiM2RUZEMDQiIHRyYW5zZm9ybT0icm90YXRlKC0xNCAxNi40IDEyLjkpIj48L3JlY3Q+PHBhdGggZD0iTTMuNSA4aDIuNk05IDZoMi42IiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMS40IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjwvcGF0aD48cmVjdCB4PSIxLjUiIHk9IjIwLjUiIHdpZHRoPSIyMSIgaGVpZ2h0PSIyIiByeD0iMSIgZmlsbD0iI0FGQUZBRiI+PC9yZWN0PjwvZz48L3N2Zz4K" alt=""><img data-name="phone" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cmVjdCB4PSI1LjUiIHk9IjEuNSIgd2lkdGg9IjEzIiBoZWlnaHQ9IjIxIiByeD0iMyIgZmlsbD0iIzM0MzQzMyI+PC9yZWN0PjxyZWN0IHg9IjcuMiIgeT0iNC40IiB3aWR0aD0iOS42IiBoZWlnaHQ9IjE0IiByeD0iMS4yIiBmaWxsPSIjRkY2RDAwIj48L3JlY3Q+PHJlY3QgeD0iMTAuMiIgeT0iMi42IiB3aWR0aD0iMy42IiBoZWlnaHQ9IjEiIHJ4PSIwLjUiIGZpbGw9IiNBRkFGQUYiPjwvcmVjdD48Y2lyY2xlIGN4PSIxMiIgY3k9IjIwLjQiIHI9IjAuOSIgZmlsbD0iI0FGQUZBRiI+PC9jaXJjbGU+PC9nPjwvc3ZnPgo=" alt=""><img data-name="mic" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cmVjdCB4PSI4LjUiIHk9IjIuNSIgd2lkdGg9IjciIGhlaWdodD0iMTIiIHJ4PSIzLjUiIGZpbGw9IiNGRjZEMDAiPjwvcmVjdD48cGF0aCBkPSJNNS41IDExYTYuNSA2LjUgMCAwIDAgMTMgME0xMiAxNy41djMuNSIgc3Ryb2tlPSIjRkY2RDAwIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSJub25lIj48L3BhdGg+PC9nPjwvc3ZnPgo=" alt=""><img data-name="alert" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxMCIgZmlsbD0iI0ZGOTYwMCI+PC9jaXJjbGU+PHBhdGggZD0iTTEyIDd2NiIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjIuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48L3BhdGg+PGNpcmNsZSBjeD0iMTIiIGN5PSIxNi44IiByPSIxLjYiIGZpbGw9IiNGRkZGRkYiPjwvY2lyY2xlPjwvZz48L3N2Zz4K" alt=""><img data-name="eye" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNMiAxMnMzLjYtNi41IDEwLTYuNVMyMiAxMiAyMiAxMnMtMy42IDYuNS0xMCA2LjVTMiAxMiAyIDEyWiIgc3Ryb2tlPSIjQUZBRkFGIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0ibm9uZSI+PC9wYXRoPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjMiIGZpbGw9IiNBRkFGQUYiPjwvY2lyY2xlPjwvZz48L3N2Zz4K" alt=""><img data-name="letters" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cmVjdCB4PSIyIiB5PSIzIiB3aWR0aD0iMjAiIGhlaWdodD0iMTgiIHJ4PSI0IiBmaWxsPSIjRkY2RDAwIj48L3JlY3Q+PHBhdGggZD0iTTUuNSAxNi41IDguNiA3LjVoMUwxMi43IDE2LjVNNi42IDEzLjRoNS4xIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmaWxsPSJub25lIj48L3BhdGg+PHBhdGggZD0iTTE1IDh2OC41TTE1IDEzLjZhMi4yIDIuMiAwIDEgMCAwLS4yIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSJub25lIj48L3BhdGg+PC9nPjwvc3ZnPgo=" alt=""><img data-name="puzzle" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNNCA3LjVoNGEyLjggMi44IDAgMSAxIDUuNiAwaDQuNHY0LjRhMi44IDIuOCAwIDEgMSAwIDUuNlYyMUg0di00LjJhMi42IDIuNiAwIDEgMCAwLTUuMloiIGZpbGw9IiM2RUZEMDQiPjwvcGF0aD48cGF0aCBkPSJNMTggMTcuNVYyMWgtNC4yIiBzdHJva2U9IiM0QkFFMDIiIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiPjwvcGF0aD48L2c+PC9zdmc+Cg==" alt=""><img data-name="talk" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48Zz48cGF0aCBkPSJNMyA0LjVoMTFhMiAyIDAgMCAxIDIgMnY1YTIgMiAwIDAgMS0yIDJIOGwtMy41IDN2LTNIM2EyIDIgMCAwIDEtMi0ydi01YTIgMiAwIDAgMSAyLTJaIiBmaWxsPSIjMUNCMEY2Ij48L3BhdGg+PHBhdGggZD0iTTE4IDloM2EyIDIgMCAwIDEgMiAydjVhMiAyIDAgMCAxLTIgMmgtMXYzbC0zLjUtM0gxMmEyIDIgMCAwIDEtMi0ydi0uNWg0YTQgNCAwIDAgMCA0LTRaIiBmaWxsPSIjRkY4NTJBIj48L3BhdGg+PC9nPjwvc3ZnPgo=" alt=""></template>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script type="module">
@@ -3423,6 +3975,314 @@ function createAnswerFeedback(player = sounds, streakSize = 5) {
   };
 }
 
+// Catalog interactions. Product code can render the same component states with its own data.
+const selectedOptions = (form) => [...form.querySelectorAll('[data-choice]:checked')];
+
+function wireAnswerCheck(form, soundPlayer) {
+  const submit = form.querySelector('[data-check-answer]');
+  const reset = form.querySelector('[data-reset-answer]');
+  const result = form.querySelector('[data-answer-result]');
+  const note = form.querySelector('[data-answer-note]');
+  const typed = form.querySelector('[data-typed-answer]');
+  const selectionStatus = form.querySelector('[data-selection-status]');
+  const bank = form.querySelector('.word-bank');
+  const line = form.querySelector('.answer-lines');
+  const options = [...form.querySelectorAll('[data-choice]')];
+  let submitted = false;
+
+  function normalizeAnswer(text) {
+    return text.trim().toLowerCase().replace(/\s+/g, ' ').replace(/[’‘]/g, "'").replace(/[.!?]+$/, '');
+  }
+
+  function isReady() {
+    if (typed) return typed.value.trim().length > 0;
+    if (bank) return line.children.length > 0;
+    return selectedOptions(form).length === Number(form.dataset.selectionCount || 1);
+  }
+
+  function clearFeedback() {
+    submitted = false;
+    submit.disabled = !isReady();
+    result.textContent = '';
+    result.classList.remove('is-correct', 'is-incorrect');
+    note.hidden = true;
+    for (const option of options) option.nextElementSibling.classList.remove('is-correct', 'is-incorrect');
+    if (selectionStatus) {
+      selectionStatus.hidden = selectedOptions(form).length <= Number(form.dataset.selectionCount);
+    }
+    typed?.removeAttribute('aria-invalid');
+    typed?.closest('.field').classList.remove('is-error', 'is-correct');
+  }
+
+  form.addEventListener('input', clearFeedback);
+
+  if (bank) {
+    form.addEventListener('click', (event) => {
+      const word = event.target.closest('button[data-word]');
+      if (!word) return;
+      const wordId = word.dataset.word;
+      if (bank.contains(word)) {
+        const answerWord = word.cloneNode(true);
+        answerWord.setAttribute('aria-label', `Remove ${word.textContent.trim()}`);
+        line.append(answerWord);
+        const nextWord = [...bank.children].find((item) => !item.disabled && item !== word);
+        (nextWord || answerWord).focus();
+        word.disabled = true;
+        word.classList.add('is-used');
+      } else {
+        const source = [...bank.children].find((item) => item.dataset.word === wordId);
+        word.remove();
+        source.disabled = false;
+        source.classList.remove('is-used');
+        source.focus();
+      }
+      clearFeedback();
+    });
+  }
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (submitted || !isReady()) return;
+    let correct;
+    if (typed || bank) {
+      const answer = typed ? typed.value : [...line.children].map((word) => word.textContent.trim()).join(' ');
+      correct = normalizeAnswer(answer) === normalizeAnswer(form.dataset.expected);
+      typed?.setAttribute('aria-invalid', String(!correct));
+      typed?.closest('.field').classList.add(correct ? 'is-correct' : 'is-error');
+    } else {
+      const picked = selectedOptions(form);
+      correct = picked.every((option) => option.hasAttribute('data-correct'));
+      for (const option of picked) {
+        option.nextElementSibling.classList.add(option.hasAttribute('data-correct') ? 'is-correct' : 'is-incorrect');
+      }
+    }
+    submitted = true;
+    submit.disabled = true;
+    result.textContent = correct ? 'آفرین، پاسخ درسته.' : 'این بار نشد. راهنما رو ببین و دوباره امتحان کن.';
+    result.classList.add(correct ? 'is-correct' : 'is-incorrect');
+    note.hidden = correct;
+    soundPlayer.play(correct ? 'correct' : 'incorrect');
+    reset.focus();
+  });
+
+  form.addEventListener('reset', (event) => {
+    event.preventDefault();
+    if (typed) typed.value = '';
+    options.forEach((option) => { option.checked = false; });
+    if (bank) {
+      line.replaceChildren();
+      for (const word of bank.children) {
+        word.disabled = false;
+        word.classList.remove('is-used');
+      }
+    }
+    clearFeedback();
+    (typed || options[0] || bank?.firstElementChild)?.focus();
+  });
+}
+
+function wireMatching(demo, soundPlayer) {
+  const tiles = [...demo.querySelectorAll('[data-pair]')];
+  const status = demo.querySelector('[data-pair-status]');
+  let picked = null;
+
+  function clearPairStates() {
+    for (const tile of tiles) {
+      tile.classList.remove('is-selected', 'is-incorrect');
+      if (!tile.disabled) tile.setAttribute('aria-pressed', 'false');
+    }
+    picked = null;
+  }
+
+  demo.addEventListener('click', (event) => {
+    const tile = event.target.closest('button[data-pair]');
+    if (!tile || tile.disabled) return;
+    if (tile === picked) {
+      clearPairStates();
+      status.textContent = '';
+      return;
+    }
+    if (!picked || picked.dataset.side === tile.dataset.side) {
+      clearPairStates();
+      picked = tile;
+      tile.classList.add('is-selected');
+      tile.setAttribute('aria-pressed', 'true');
+      status.textContent = 'حالا همتای این واژه رو انتخاب کن.';
+      return;
+    }
+
+    const first = picked;
+    clearPairStates();
+    const correct = first.dataset.pair === tile.dataset.pair;
+    for (const item of [first, tile]) {
+      item.classList.add(correct ? 'is-correct' : 'is-incorrect');
+      item.disabled = correct;
+    }
+    const next = tiles.find((item) => !item.disabled);
+    if (correct) (next || demo.querySelector('[data-reset-pairs]')).focus();
+    status.textContent = correct
+      ? (next ? 'این جفت درسته.' : 'همه‌ی واژه‌ها رو جفت کردی.')
+      : 'این دو واژه همتا نیستند. دوباره امتحان کن.';
+    soundPlayer.play(correct ? 'correct' : 'incorrect');
+  });
+
+  demo.querySelector('[data-reset-pairs]').addEventListener('click', () => {
+    for (const tile of tiles) {
+      tile.classList.remove('is-correct');
+      tile.disabled = false;
+    }
+    clearPairStates();
+    status.textContent = '';
+    tiles[0].focus();
+  });
+}
+
+function wireListening(player) {
+  const clip = player.querySelector('audio');
+  const controls = [...player.querySelectorAll('[data-rate]')];
+  const status = player.querySelector('[data-playback-status]');
+  let active;
+  let request = 0;
+
+  function syncPlayback() {
+    for (const button of controls) {
+      const playing = button === active && !clip.paused;
+      button.setAttribute('aria-pressed', String(playing));
+      button.classList.toggle('is-playing', playing);
+    }
+  }
+
+  for (const button of controls) {
+    button.addEventListener('click', async () => {
+      const currentRequest = ++request;
+      if (button === active && !clip.paused) {
+        clip.pause();
+        return;
+      }
+      active = button;
+      clip.playbackRate = Number(button.dataset.rate);
+      clip.currentTime = 0;
+      status.textContent = '';
+      try {
+        await clip.play();
+      } catch {
+        if (currentRequest === request) status.textContent = 'صدا پخش نشد. متن جمله در دسترسه.';
+      }
+      syncPlayback();
+    });
+  }
+  for (const event of ['play', 'pause', 'ended']) clip.addEventListener(event, syncPlayback);
+  window.addEventListener('hashchange', () => {
+    request++;
+    clip.pause();
+  });
+}
+
+function wireEmailExample(form) {
+  const email = form.querySelector('input[type="email"]');
+  const field = email.closest('.field');
+  const status = form.querySelector('[data-email-status]');
+  const suggestion = form.querySelector('[data-email-suggestion]');
+
+  function update(isInvalid, message = '') {
+    email.setAttribute('aria-invalid', String(isInvalid));
+    field.classList.toggle('is-error', isInvalid);
+    status.classList.toggle('is-incorrect', isInvalid);
+    status.textContent = message;
+  }
+
+  email.addEventListener('input', () => {
+    update(false);
+    suggestion.hidden = true;
+  });
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const hasExampleTypo = email.value.toLowerCase() === 'learner@example.c';
+    const isInvalid = !email.validity.valid || hasExampleTypo;
+    suggestion.hidden = !hasExampleTypo;
+    update(isInvalid, isInvalid ? 'نشانی ایمیل رو بررسی کن.' : 'قالب ایمیل درسته.');
+    if (isInvalid) email.focus();
+  });
+  suggestion.addEventListener('click', () => {
+    email.value = suggestion.textContent.trim();
+    update(false, 'پیشنهاد در فیلد قرار گرفت.');
+    suggestion.hidden = true;
+    email.focus();
+  });
+}
+
+function mountComponentDemos({ sounds, syncMute, toPersianDigits }) {
+  for (const form of document.querySelectorAll('[data-answer-exercise]')) wireAnswerCheck(form, sounds);
+  for (const demo of document.querySelectorAll('[data-match-pairs]')) wireMatching(demo, sounds);
+  for (const player of document.querySelectorAll('[data-listening-player]')) wireListening(player);
+  for (const form of document.querySelectorAll('[data-email-demo]')) wireEmailExample(form);
+
+  const mobile = document.querySelector('.mobile-preview');
+  if (mobile) {
+    for (const trigger of mobile.querySelectorAll('[data-open-preview]')) {
+      const dialog = document.getElementById(trigger.dataset.openPreview);
+      trigger.addEventListener('click', () => dialog.showModal());
+      for (const button of dialog.querySelectorAll('[data-close-preview]')) {
+        button.addEventListener('click', () => dialog.close());
+      }
+      dialog.addEventListener('click', (event) => {
+        if (event.target === dialog) dialog.close();
+      });
+    }
+    const notificationToggles = mobile.querySelectorAll('[data-preview-notifications]');
+    for (const toggle of notificationToggles) {
+      toggle.addEventListener('change', () => {
+        for (const peer of notificationToggles) peer.checked = toggle.checked;
+      });
+    }
+
+    const soundToggle = mobile.querySelector('[data-preview-sound]');
+    const setPreviewSound = () => { soundToggle.checked = !sounds.muted; };
+    soundToggle.addEventListener('change', () => {
+      sounds.setMuted(!soundToggle.checked);
+      syncMute();
+    });
+    document.querySelector('#mute-btn').addEventListener('click', setPreviewSound);
+    setPreviewSound();
+
+    const audioDemo = mobile.querySelector('.audio-option');
+    audioDemo.setAttribute('aria-label', 'نمایش حالت پخش صدا');
+    audioDemo.setAttribute('aria-pressed', 'false');
+    audioDemo.addEventListener('click', () => {
+      const playing = audioDemo.classList.toggle('is-playing');
+      audioDemo.setAttribute('aria-pressed', String(playing));
+    });
+  }
+
+  for (const button of document.querySelectorAll('.field__toggle:not(:disabled)')) {
+    if (button.closest('.field.is-disabled')) continue;
+    const password = button.closest('.field').querySelector('input[type="password"]');
+    if (!password || password.disabled) continue;
+    const icon = button.querySelector('img');
+    const hiddenIcon = icon.getAttribute('src');
+    const visibleIcon = document.querySelector('#icon-src').content.querySelector('[data-name="eye"]').getAttribute('src');
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', (event) => {
+      event.preventDefault();
+      const revealed = password.type === 'password';
+      password.type = revealed ? 'text' : 'password';
+      icon.setAttribute('src', revealed ? visibleIcon : hiddenIcon);
+      button.setAttribute('aria-pressed', String(revealed));
+      button.setAttribute('aria-label', revealed ? 'پنهان کردن رمز' : 'نمایش رمز');
+    });
+  }
+
+  for (const field of document.querySelectorAll('.field--area')) {
+    const counter = field.querySelector('.field__counter');
+    const textarea = field.querySelector('textarea');
+    if (!counter || !textarea || textarea.disabled) continue;
+    textarea.maxLength = 500;
+    textarea.addEventListener('input', () => {
+      counter.textContent = toPersianDigits(`${textarea.value.length} / ${textarea.maxLength}`);
+    });
+  }
+}
+
 
 const T = window.FUNGLISH_TOKENS;
 const $ = (s, r = document) => r.querySelector(s);
@@ -3503,10 +4363,12 @@ document.addEventListener('click', (e) => { if (document.body.classList.contains
 const syncMute = () => { $('#mute-icon').replaceChildren(ico(sounds.muted ? 'volumeOff' : 'volume', 18)); $('#mute-label').textContent = sounds.muted ? 'بی‌صدا' : 'صدا روشن'; $('#mute-btn').setAttribute('aria-pressed', String(sounds.muted)); };
 $('#mute-btn').addEventListener('click', () => { sounds.setMuted(!sounds.muted); syncMute(); });
 syncMute();
+mountComponentDemos({ sounds, syncMute, toPersianDigits });
 
 // ── Persian numbers in static markup ──
 $$('[data-num]').forEach((n) => (n.textContent = formatNumber(Number(n.dataset.num))));
 $$('[data-num-text]').forEach((n) => (n.textContent = fa(n.dataset.numText)));
+
 
 // ── Token helpers ──
 const tokensWith = (prefixes) => Object.entries(T).filter(([p]) => prefixes.some((x) => p.startsWith(x)));
@@ -3733,7 +4595,19 @@ if (play) {
   };
   play.addEventListener('input', render); render();
 }
-$$('[data-toggle-rec]').forEach((b) => b.addEventListener('click', () => { const on = b.classList.toggle('is-recording'); b.setAttribute('aria-busy', on); }));
+for (const recordButton of $$('[data-toggle-rec]')) {
+  const syncRecord = () => {
+    const active = recordButton.classList.contains('is-recording');
+    recordButton.setAttribute('aria-pressed', String(active));
+    recordButton.setAttribute('aria-label', active ? 'توقف نمونه‌ی ضبط' : 'شروع نمونه‌ی ضبط');
+    recordButton.removeAttribute('aria-busy');
+  };
+  syncRecord();
+  recordButton.addEventListener('click', () => {
+    recordButton.classList.toggle('is-recording');
+    syncRecord();
+  });
+}
 
 $('#m-fill-btn')?.addEventListener('click', () => { const f = $('#m-fill'); const v = (parseInt(f.style.getPropertyValue('--value')) + 20) % 120; f.style.setProperty('--value', v + '%'); });
 </script>

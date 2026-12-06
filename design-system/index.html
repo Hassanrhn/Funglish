@@ -246,6 +246,20 @@ input[type="range"] { width: 100%; accent-color: var(--color-brand-primary); }
 .login__legal { margin: 0; text-align: center; color: var(--color-text-tertiary); font-size: 13px; }
 .login__legal a { color: var(--color-text-secondary); font-weight: var(--font-weight-bold); }
 @media (max-width: 760px) { .pose-grid--6 { grid-template-columns:repeat(3, minmax(0,1fr)); } .pose-grid--4 { grid-template-columns:repeat(2, minmax(0,1fr)); } }
+
+/* Mobile-width composition of the Section 2 component demos. */
+.mobile-preview { max-inline-size: 420px; }
+.mobile-preview h2 { margin-block: var(--space-32) var(--space-16); }
+.mobile-preview .preview-faq,
+.mobile-preview .preview-calendar { margin-block-start: var(--space-12); }
+.preview-actions { display: flex; flex-wrap: wrap; gap: var(--space-12); }
+.preview-select select { appearance: none; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; min-block-size: 100%; }
+.preview-select .field__chevron { pointer-events: none; }
+.preview-overlay { max-inline-size: min(420px, 100%); max-block-size: 90dvh; border: 0; padding: 0; background: transparent; }
+.preview-overlay::backdrop { background: var(--modal-scrim); }
+.preview-overlay--sheet { inline-size: min(420px, 100%); margin-block-end: 0; }
+.mobile-preview .calendar__grid { grid-template-columns: repeat(7, minmax(0, var(--calendar-cell-size))); }
+.mobile-preview .calendar__day { inline-size: 100%; }
 </style>
 </head>
 <body>
@@ -644,7 +658,7 @@ feedback.complete();          // lesson-complete</div>
     <div><div class="state-label">با دکمه‌ی داخلی <code>field__action</code></div><label class="field is-focus"><input type="password" placeholder="رمز عبور" aria-label="رمز عبور"><button class="field__action" type="button">فراموش کردی؟</button></label></div>
     <div><div class="state-label">خطا <code>is-error + field-msg</code></div><label class="field is-error"><input value="۰۹۱۲" placeholder="شماره موبایل" aria-invalid="true" aria-describedby="in-err" aria-label="شماره موبایل"></label><div class="field-msg" id="in-err" role="alert">شماره‌ی موبایل کامل نیست</div></div>
     <div><div class="state-label">غیرفعال <code>is-disabled</code></div><label class="field is-disabled"><input placeholder="کد معرف" disabled aria-label="کد معرف"></label></div>
-    
+
     <div><div class="state-label">گروه فیلدها <code>field-group</code></div><div class="field-group"><label class="field"><input placeholder="شماره موبایل یا ایمیل" aria-label="شماره موبایل یا ایمیل"></label><label class="field"><input type="password" placeholder="رمز عبور" aria-label="رمز عبور"><button class="field__action" type="button">فراموش کردی؟</button></label></div></div>
   </div>
 
@@ -673,6 +687,19 @@ feedback.complete();          // lesson-complete</div>
     <li>همه‌ی فیلدها placeholder دارند، حتی وقتی پر شده‌اند (برای وقتی که کاربر متن را پاک می‌کند).</li>
     <li>شماره و کد را پیش از ارسال با <code>toLatinDigits</code> تبدیل کنید.</li>
   </ol>
+  <h2>خطای ایمیل با پیشنهاد قابل انتخاب</h2>
+  <form class="stage answer-exercise" data-email-demo novalidate>
+    <label class="field-label" for="email-demo-input">ایمیل</label>
+    <div class="field">
+      <img class="field__icon" src="../assets/icons/mail.svg" alt="" width="22" height="22">
+      <input id="email-demo-input" type="email" placeholder="ایمیل" value="learner@example.c" aria-describedby="email-demo-status" dir="ltr" autocomplete="off" required>
+    </div>
+    <p class="answer-exercise__status" id="email-demo-status" role="status" data-email-status></p>
+    <div class="answer-exercise__actions">
+      <button class="btn" type="submit"><span class="btn__label">بررسی قالب</span></button>
+      <button class="btn btn--secondary btn--neutral" type="button" lang="en" aria-label="استفاده از پیشنهاد learner@example.com" data-email-suggestion hidden>learner@example.com</button>
+    </div>
+  </form>
   <h2>توکن‌ها</h2>
   <div class="table-wrap"><table class="ttable" data-tokens="input."></table></div>
   <div data-code="HTML">&lt;label class=&quot;field&quot;&gt;
@@ -1017,11 +1044,139 @@ feedback.complete();          // lesson-complete</div>
   <div class="doc-eyebrow">کامپوننت‌ها</div>
   <h1 class="text-h1">حلقه‌ی پیشرفت</h1>
   <p class="doc-lead">پیشرفت دایره‌ای با عدد وسط؛ دور گره‌ی فعال مسیر هم همین حلقه است.</p>
-  <div class="stage row"><div class="progress-ring" style="--value:0" role="progressbar" aria-valuenow="0" aria-valuemax="5"><span data-num="0/5"></span></div><div class="progress-ring" style="--value:40" role="progressbar" aria-valuenow="2" aria-valuemax="5"><span data-num="2/5"></span></div><div class="progress-ring" style="--value:100" role="progressbar" aria-valuenow="5" aria-valuemax="5"><span data-num="5/5"></span></div></div>
+  <div class="stage row"><div class="progress-ring" style="--value:0" role="progressbar" aria-valuenow="0" aria-valuemax="5"><span data-num-text="0/5"></span></div><div class="progress-ring" style="--value:40" role="progressbar" aria-valuenow="2" aria-valuemax="5"><span data-num-text="2/5"></span></div><div class="progress-ring" style="--value:100" role="progressbar" aria-valuenow="5" aria-valuemax="5"><span data-num-text="5/5"></span></div></div>
   <h2>توکن‌ها</h2>
   <div class="table-wrap"><table class="ttable" data-tokens="progress-ring."></table></div>
   <div data-code="HTML">&lt;div class=&quot;progress-ring&quot; style=&quot;--value: 40&quot; role=&quot;progressbar&quot; aria-valuenow=&quot;2&quot; aria-valuemax=&quot;5&quot;&gt;۲/۵&lt;/div&gt;</div>
   <div data-code="React Native">&lt;ProgressRing value={2} max={5} /&gt;</div>
+</section>
+
+<section class="doc-page" data-page="answer-choice" data-group="کامپوننت‌ها" data-icon-img="puzzle" data-title="گزینه‌های تمرین">
+  <div class="doc-eyebrow">کامپوننت‌ها</div>
+  <h1 class="text-h1">گزینه‌های تمرین</h1>
+  <p class="doc-lead">انتخاب تصویر، درک جمله و جای خالی با کارت‌های دوجهته و بازخورد روشن.</p>
+  <h2>انتخاب تصویر</h2>
+  <form class="stage answer-exercise" data-answer-exercise>
+    <fieldset class="answer-choice-group">
+      <legend class="text-subheading">کدوم تصویر <b lang="en">tea</b> رو نشون می‌ده؟</legend>
+      <div class="answer-choice-grid">
+      <label class="answer-choice">
+        <input type="radio" name="tea-image" data-choice data-correct>
+        <span class="option-card"><img class="option-card__icon" src="../assets/icons/tea.svg" alt="" width="48" height="48"><span>چای</span></span>
+      </label>
+      <label class="answer-choice">
+        <input type="radio" name="tea-image" data-choice>
+        <span class="option-card"><img class="option-card__icon" src="../assets/icons/coffee.svg" alt="" width="48" height="48"><span>قهوه</span></span>
+      </label>
+      <label class="answer-choice">
+        <input type="radio" name="tea-image" data-choice>
+        <span class="option-card"><img class="option-card__icon" src="../assets/icons/phone.svg" alt="" width="48" height="48"><span>تلفن</span></span>
+      </label>
+      <label class="answer-choice">
+        <input type="radio" name="tea-image" data-choice>
+        <span class="option-card"><img class="option-card__icon" src="../assets/icons/books.svg" alt="" width="48" height="48"><span>کتاب</span></span>
+      </label>
+      </div>
+    </fieldset>
+    <div class="answer-exercise__actions">
+      <button class="btn" type="submit" data-check-answer disabled><span class="btn__label">بررسی</span></button>
+      <button class="btn btn--secondary" type="reset" data-reset-answer><span class="btn__label">از اول</span></button>
+    </div>
+    <p class="answer-exercise__status" role="status" data-answer-result></p>
+    <p class="answer-exercise__note" data-answer-note hidden><b lang="en">Tea</b> یعنی «چای».</p>
+  </form>
+
+  <h2>درست یا نادرست</h2>
+  <form class="stage answer-exercise" data-answer-exercise>
+    <p class="answer-exercise__note" lang="en">I have two sisters.</p>
+    <fieldset class="answer-choice-group">
+      <legend><span lang="en">The speaker has three sisters.</span></legend>
+      <div class="answer-choice-grid">
+      <label class="answer-choice">
+        <input type="radio" name="story-check" data-choice>
+        <span class="option-card"><img class="option-card__icon" src="../assets/icons/check.svg" alt="" width="48" height="48"><span>درست</span></span>
+      </label>
+      <label class="answer-choice">
+        <input type="radio" name="story-check" data-choice data-correct>
+        <span class="option-card"><img class="option-card__icon" src="../assets/icons/cross.svg" alt="" width="48" height="48"><span>نادرست</span></span>
+      </label>
+      </div>
+    </fieldset>
+    <div class="answer-exercise__actions">
+      <button class="btn" type="submit" data-check-answer disabled><span class="btn__label">بررسی</span></button>
+      <button class="btn btn--secondary" type="reset" data-reset-answer><span class="btn__label">از اول</span></button>
+    </div>
+    <p class="answer-exercise__status" role="status" data-answer-result></p>
+    <p class="answer-exercise__note" data-answer-note hidden>گوینده می‌گه دو خواهر داره. <span lang="en">Two</span> یعنی دو.</p>
+  </form>
+
+  <h2>جای خالی</h2>
+  <form class="stage answer-exercise" data-answer-exercise>
+    <fieldset class="answer-choice-group">
+      <legend><span lang="en" aria-label="I blank tea every morning.">I ___ tea every morning.</span></legend>
+      <div class="answer-choice-grid">
+      <label class="answer-choice">
+        <input type="radio" name="cloze-word" data-choice data-correct>
+        <span class="option-card"><span lang="en">drink</span></span>
+      </label>
+      <label class="answer-choice">
+        <input type="radio" name="cloze-word" data-choice>
+        <span class="option-card"><span lang="en">read</span></span>
+      </label>
+      </div>
+    </fieldset>
+    <div class="answer-exercise__actions">
+      <button class="btn" type="submit" data-check-answer disabled><span class="btn__label">بررسی</span></button>
+      <button class="btn btn--secondary" type="reset" data-reset-answer><span class="btn__label">از اول</span></button>
+    </div>
+    <p class="answer-exercise__status" role="status" data-answer-result></p>
+    <p class="answer-exercise__note" data-answer-note hidden>برای نوشیدن از <b lang="en">drink</b> استفاده کن.</p>
+  </form>
+  <ol class="rules"><li>دستور کوتاه و مستقل از رنگ یا تصویر باشد.</li><li>بعد از انتخاب، «بررسی» فعال می‌شود. در صورت خطا، یک سرنخ کوتاه برای تلاش بعدی بده.</li></ol>
+  <h2>توکن‌ها</h2>
+  <div class="table-wrap"><table class="ttable" data-tokens="option-card."></table></div>
+  <div data-code="HTML">&lt;fieldset class="answer-choice-group"&gt;
+  &lt;legend&gt;کدوم تصویر چای رو نشون می‌ده؟&lt;/legend&gt;
+  &lt;div class="answer-choice-grid"&gt;
+    &lt;label class="answer-choice"&gt;
+      &lt;input type="radio" name="image-answer"&gt;
+      &lt;span class="option-card"&gt;چای&lt;/span&gt;
+    &lt;/label&gt;
+  &lt;/div&gt;
+&lt;/fieldset&gt;</div>
+</section>
+
+<section class="doc-page" data-page="match-pairs" data-group="کامپوننت‌ها" data-icon-img="letters" data-title="جفت کردن واژه‌ها">
+  <div class="doc-eyebrow">کامپوننت‌ها</div>
+  <h1 class="text-h1">جفت کردن واژه‌ها</h1>
+  <p class="doc-lead">واژه‌ی انگلیسی و معنی فارسی‌اش را با دو انتخاب به هم وصل کن.</p>
+  <div class="stage answer-exercise" data-match-pairs>
+    <div class="answer-choice-grid">
+      <div class="match-pairs__column" lang="en">
+        <button class="option-card" type="button" data-side="en" data-pair="coffee" aria-pressed="false">Coffee</button>
+        <button class="option-card" type="button" data-side="en" data-pair="tea" aria-pressed="false">Tea</button>
+        <button class="option-card" type="button" data-side="en" data-pair="water" aria-pressed="false">Water</button>
+      </div>
+      <div class="match-pairs__column" lang="fa">
+        <button class="option-card" type="button" data-side="fa" data-pair="water" aria-pressed="false">آب</button>
+        <button class="option-card" type="button" data-side="fa" data-pair="tea" aria-pressed="false">چای</button>
+        <button class="option-card" type="button" data-side="fa" data-pair="coffee" aria-pressed="false">قهوه</button>
+      </div>
+    </div>
+    <p class="answer-exercise__status" role="status" data-pair-status></p>
+    <div class="answer-exercise__actions"><button class="btn btn--secondary" type="button" data-reset-pairs><span class="btn__label">از اول</span></button></div>
+  </div>
+  <ol class="rules"><li>از هر ستون یک واژه انتخاب کن. جفت درست قفل می‌شود و جفت نادرست قابل تلاش دوباره است.</li><li>بازخورد متنی وضعیت جفت را روشن می‌کند. ترتیب ستون انگلیسی چپ‌به‌راست است.</li></ol>
+  <h2>توکن‌ها</h2>
+  <div class="table-wrap"><table class="ttable" data-tokens="option-card."></table></div>
+  <div data-code="HTML">&lt;div class="answer-choice-grid"&gt;
+  &lt;div class="match-pairs__column" lang="en"&gt;
+    &lt;button class="option-card" type="button" aria-pressed="false"&gt;Tea&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="match-pairs__column" lang="fa"&gt;
+    &lt;button class="option-card" type="button" aria-pressed="false"&gt;چای&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</div>
 </section>
 
 <section class="doc-page" data-page="word-chip" data-group="کامپوننت‌ها" data-icon="▢" data-title="کلمه و جمله‌ساز">
@@ -1032,6 +1187,24 @@ feedback.complete();          // lesson-complete</div>
     <div class="state-label">خط جواب</div><div class="answer-lines" dir="ltr"><button class="word-chip">I</button><button class="word-chip">live</button></div>
     <div class="state-label">بانک کلمه‌ها <code>is-used = جای خالی</code></div><div class="word-bank"><button class="word-chip is-used" disabled>I</button><button class="word-chip is-used" disabled>live</button><button class="word-chip">with</button><button class="word-chip">my</button><button class="word-chip">parents</button><button class="word-chip">friends</button><button class="word-chip">travel</button></div>
   </div>
+  <h2>جمله‌ساز قابل تمرین</h2>
+  <form class="stage answer-exercise" data-answer-exercise data-expected="I drink tea">
+    <p class="answer-exercise__note">«من چای می‌نوشم» را به انگلیسی بساز.</p>
+    <div class="answer-lines" role="group" aria-label="واژه‌های پاسخ" lang="en"></div>
+    <div class="word-bank" role="group" aria-label="بانک واژه" lang="en">
+      <button class="word-chip" type="button" data-word="tea">tea</button>
+      <button class="word-chip" type="button" data-word="read">read</button>
+      <button class="word-chip" type="button" data-word="I">I</button>
+      <button class="word-chip" type="button" data-word="drink">drink</button>
+    </div>
+    <div class="answer-exercise__actions">
+      <button class="btn" type="submit" data-check-answer disabled><span class="btn__label">بررسی</span></button>
+      <button class="btn btn--secondary" type="reset" data-reset-answer><span class="btn__label">از اول</span></button>
+    </div>
+    <p class="answer-exercise__status" role="status" data-answer-result></p>
+    <p class="answer-exercise__note" data-answer-note hidden>فاعل اول می‌آد: <b lang="en">I</b>، بعد فعل و مفعول.</p>
+  </form>
+  <p>با انتخاب واژه در خط جواب، آن را به بانک برگردان. برای چیدن واژه‌ها می‌توانی از صفحه‌کلید هم استفاده کنی.</p>
   <h2>توکن‌ها</h2>
   <div class="table-wrap"><table class="ttable" data-tokens="word-chip.,answer-line."></table></div>
   <div data-code="HTML">&lt;div class=&quot;answer-lines&quot;&gt;&lt;button class=&quot;word-chip&quot;&gt;I&lt;/button&gt;&lt;/div&gt;
@@ -1070,6 +1243,49 @@ feedback.complete();          // lesson-complete</div>
 &lt;QuestionWord word=&quot;parents&quot; isNew /&gt;</div>
 </section>
 
+<section class="doc-page" data-page="coach-note" data-group="کامپوننت‌ها" data-icon-img="talk" data-title="پیام شخصیت و مرور گفتگو">
+  <div class="doc-eyebrow">کامپوننت‌ها</div>
+  <h1 class="text-h1">پیام شخصیت و مرور گفتگو</h1>
+  <p class="doc-lead">فان، واژه، آوا و گپ در راهنمایی، تمرین دوباره و جشن نقش مشخصی دارند.</p>
+  <div class="stage cols-2">
+    <article class="coach-note">
+      <img src="../assets/characters/poses/fan-neutral.svg" alt="" width="64" height="64">
+      <div><h3 class="coach-note__title text-label">راهنمای تمرین با فان</h3><p class="coach-note__body">اول به جمله گوش کن. بعد گزینه‌ای رو که شنیدی بزن.</p></div>
+    </article>
+    <article class="coach-note coach-note--hint">
+      <img src="../assets/characters/poses/bean-thinking.svg" alt="" width="64" height="64">
+      <div><h3 class="coach-note__title text-label">راهنمای واژه با واژه</h3><p class="coach-note__body">اگه گیر کردی، معنی واژه‌ی کلیدی رو ببین.</p></div>
+    </article>
+    <article class="coach-note coach-note--retry">
+      <img src="../assets/characters/poses/bloom-oops.svg" alt="" width="64" height="64">
+      <div><h3 class="coach-note__title text-label">تلاش دوباره با آوا</h3><p class="coach-note__body">یک بار آهسته‌تر گوش کن و به آخر جمله دقت کن.</p></div>
+    </article>
+    <article class="coach-note coach-note--celebrate">
+      <img src="../assets/characters/poses/peak-celebrate.svg" alt="" width="64" height="64">
+      <div><h3 class="coach-note__title text-label">پایان تمرین با گپ</h3><p class="coach-note__body">عالی بود! امروز یک عبارت تازه برای گپ زدن یاد گرفتی.</p></div>
+    </article>
+  </div>
+  <h2>مرور یک نوبت گفتگو</h2>
+  <div class="stage conversation-line">
+    <div class="speech-bubble"><img src="../assets/icons/talk.svg" alt="" width="22" height="22"><span lang="en">Would you like tea or coffee?</span></div>
+    <p class="answer-exercise__note" lang="en">I would like some tea, please.</p>
+    <details class="accordion">
+      <summary><span>معنی و نکته‌ی گفتگو</span><img src="../assets/icons/chevronDown.svg" alt="" width="22" height="22"></summary>
+      <p>«چای می‌خوای یا قهوه؟» — برای سفارش مؤدبانه از <b lang="en">I would like</b> استفاده کن.</p>
+    </details>
+  </div>
+  <ol class="rules"><li>حالت چهره با موقعیت یادگیری هماهنگ باشد. یک جمله‌ی روشن و قابل انجام در کنار آن قرار بگیرد.</li><li>در پیام تلاش دوباره یک راه پیشنهادی بده. در گفتگو، معنی یا نکته به‌درخواست زبان‌آموز باز می‌شود.</li></ol>
+  <h2>توکن‌ها</h2>
+  <div class="table-wrap"><table class="ttable" data-tokens="speech-bubble.,accordion."></table></div>
+  <div data-code="HTML">&lt;article class="coach-note coach-note--hint"&gt;
+  &lt;img src=&quot;assets/characters/poses/bean-thinking.svg&quot; alt=&quot;&quot;&gt;
+  &lt;div&gt;
+    &lt;h3 class="coach-note__title text-label"&gt;راهنمای واژه&lt;/h3&gt;
+    &lt;p class="coach-note__body"&gt;معنی واژه‌ی کلیدی رو ببین.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/article&gt;</div>
+</section>
+
 <section class="doc-page" data-page="record" data-group="کامپوننت‌ها" data-icon="" data-icon-img="mic" data-title="دکمه‌ی ضبط">
   <div class="doc-eyebrow">کامپوننت‌ها</div>
   <h1 class="text-h1">دکمه‌ی ضبط</h1>
@@ -1077,6 +1293,24 @@ feedback.complete();          // lesson-complete</div>
   <div class="stage cols-2">
     <div><div class="state-label">آماده</div><button class="record-btn" data-toggle-rec><span class="record-btn__idle"><img src="../assets/icons/mic.svg" alt="" width="24" height="24"> برای صحبت بزن</span><span class="record-btn__wave"><i style="--h:11px;--i:0"></i><i style="--h:19px;--i:1"></i><i style="--h:32px;--i:2"></i><i style="--h:22px;--i:3"></i><i style="--h:29px;--i:4"></i><i style="--h:16px;--i:5"></i><i style="--h:24px;--i:6"></i><i style="--h:13px;--i:7"></i><i style="--h:8px;--i:8"></i></span></button></div>
     <div><div class="state-label">در حال ضبط <code>is-recording</code></div><button class="record-btn is-recording" aria-busy="true" data-toggle-rec><span class="record-btn__idle"><img src="../assets/icons/mic.svg" alt="" width="24" height="24"> برای صحبت بزن</span><span class="record-btn__wave"><i style="--h:11px;--i:0"></i><i style="--h:19px;--i:1"></i><i style="--h:32px;--i:2"></i><i style="--h:22px;--i:3"></i><i style="--h:29px;--i:4"></i><i style="--h:16px;--i:5"></i><i style="--h:24px;--i:6"></i><i style="--h:13px;--i:7"></i><i style="--h:8px;--i:8"></i></span></button></div>
+  </div>
+  <h2>گزینه‌ی نوشتن به‌جای صحبت</h2>
+  <div class="stage">
+    <details class="accordion">
+      <summary><span>الان نمی‌تونم صحبت کنم</span><img src="../assets/icons/chevronDown.svg" alt="" width="22" height="22"></summary>
+      <form class="answer-exercise" data-answer-exercise data-expected="I would like some tea">
+        <label class="field-label" for="spoken-answer">«کمی چای می‌خوام» را به انگلیسی بنویس.</label>
+        <div class="field">
+          <input id="spoken-answer" type="text" lang="en" dir="ltr" placeholder="Write an answer" data-typed-answer autocomplete="off" aria-describedby="spoken-note">
+        </div>
+    <div class="answer-exercise__actions">
+      <button class="btn" type="submit" data-check-answer disabled><span class="btn__label">بررسی</span></button>
+      <button class="btn btn--secondary" type="reset" data-reset-answer><span class="btn__label">از اول</span></button>
+    </div>
+    <p class="answer-exercise__status" role="status" data-answer-result></p>
+    <p class="answer-exercise__note" id="spoken-note" data-answer-note hidden>برای درخواست مؤدبانه جمله را با <b lang="en">I would like</b> شروع کن.</p>
+      </form>
+    </details>
   </div>
   <h2>توکن‌ها</h2>
   <div class="table-wrap"><table class="ttable" data-tokens="record-button."></table></div>
@@ -1103,6 +1337,49 @@ feedback.complete();          // lesson-complete</div>
   <div class="stage"><div class="audio-pairs" style="max-width:420px"><button class="option-card audio-option is-correct" aria-label="پخش صدا"><img src="../assets/icons/volume.svg" alt="" width="22" height="22"><span class="audio-option__wave" aria-hidden="true"><i style="height:6px"></i><i style="height:10px"></i><i style="height:14px"></i><i style="height:9px"></i><i style="height:18px"></i><i style="height:22px"></i><i style="height:12px"></i><i style="height:20px"></i><i style="height:24px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:14px"></i><i style="height:18px"></i><i style="height:10px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:8px"></i><i style="height:6px"></i></span></button><button class="option-card is-correct" style="justify-content:center"><span class="option-card__label" style="flex:none">Menu</span></button><button class="option-card audio-option is-selected" aria-label="پخش صدا"><img src="../assets/icons/volume.svg" alt="" width="22" height="22"><span class="audio-option__wave" aria-hidden="true"><i style="height:6px"></i><i style="height:10px"></i><i style="height:14px"></i><i style="height:9px"></i><i style="height:18px"></i><i style="height:22px"></i><i style="height:12px"></i><i style="height:20px"></i><i style="height:24px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:14px"></i><i style="height:18px"></i><i style="height:10px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:8px"></i><i style="height:6px"></i></span></button><button class="option-card" style="justify-content:center"><span class="option-card__label" style="flex:none">Waiter</span></button><button class="option-card audio-option" aria-label="پخش صدا"><img src="../assets/icons/volume.svg" alt="" width="22" height="22"><span class="audio-option__wave" aria-hidden="true"><i style="height:6px"></i><i style="height:10px"></i><i style="height:14px"></i><i style="height:9px"></i><i style="height:18px"></i><i style="height:22px"></i><i style="height:12px"></i><i style="height:20px"></i><i style="height:24px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:14px"></i><i style="height:18px"></i><i style="height:10px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:8px"></i><i style="height:6px"></i></span></button><button class="option-card is-selected" style="justify-content:center"><span class="option-card__label" style="flex:none">Table</span></button><button class="option-card audio-option" aria-label="پخش صدا" disabled><img src="../assets/icons/volume.svg" alt="" width="22" height="22"><span class="audio-option__wave" aria-hidden="true"><i style="height:6px"></i><i style="height:10px"></i><i style="height:14px"></i><i style="height:9px"></i><i style="height:18px"></i><i style="height:22px"></i><i style="height:12px"></i><i style="height:20px"></i><i style="height:24px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:14px"></i><i style="height:18px"></i><i style="height:10px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:8px"></i><i style="height:6px"></i></span></button><button class="option-card" style="justify-content:center"><span class="option-card__label" style="flex:none">Coffee</span></button></div></div>
   <h2>دکمه‌ی «بزن و بگو»</h2>
   <div class="stage" style="max-width:420px"><button class="btn btn--secondary btn--lg"><span class="btn__icon"><img src="../assets/icons/mic.svg" alt="" width="20" height="20"></span><span class="btn__label">بزن و بگو</span></button></div>
+  <h2>پخش عادی و آهسته</h2>
+  <form class="stage answer-exercise" data-answer-exercise data-selection-count="2">
+    <div class="answer-exercise" data-listening-player>
+      <audio preload="none" src="assets/audio/morning-tea.mp3"></audio>
+      <div class="answer-choice-grid">
+        <button class="option-card audio-option" type="button" data-rate="1" aria-pressed="false"><img src="../assets/icons/volume.svg" alt="" width="22" height="22"><span class="audio-option__wave" aria-hidden="true"><i style="height:var(--space-4)"></i><i style="height:var(--space-8)"></i><i style="height:var(--space-12)"></i><i style="height:var(--space-16)"></i><i style="height:var(--space-8)"></i><i style="height:var(--space-12)"></i><i style="height:var(--space-4)"></i></span><span class="audio-option__label">عادی</span></button>
+        <button class="option-card audio-option" type="button" data-rate="0.7" aria-pressed="false"><img src="../assets/icons/volume.svg" alt="" width="22" height="22"><span class="audio-option__wave" aria-hidden="true"><i style="height:var(--space-4)"></i><i style="height:var(--space-8)"></i><i style="height:var(--space-12)"></i><i style="height:var(--space-16)"></i><i style="height:var(--space-8)"></i><i style="height:var(--space-12)"></i><i style="height:var(--space-4)"></i></span><span class="audio-option__label">آهسته</span></button>
+      </div>
+      <p class="answer-exercise__status" role="status" data-playback-status></p>
+      <details class="accordion">
+        <summary><span>متن جمله</span><img src="../assets/icons/chevronDown.svg" alt="" width="22" height="22"></summary>
+        <p lang="en">I drink tea every morning.</p>
+      </details>
+    </div>
+    <fieldset class="answer-choice-group">
+      <legend>دو واژه‌ای را که شنیدی، انتخاب کن.</legend>
+      <div class="answer-choice-grid">
+      <label class="answer-choice">
+        <input type="checkbox" name="heard-words" data-choice>
+        <span class="option-card"><span lang="en">coffee</span></span>
+      </label>
+      <label class="answer-choice">
+        <input type="checkbox" name="heard-words" data-choice data-correct>
+        <span class="option-card"><span lang="en">tea</span></span>
+      </label>
+      <label class="answer-choice">
+        <input type="checkbox" name="heard-words" data-choice data-correct>
+        <span class="option-card"><span lang="en">morning</span></span>
+      </label>
+      <label class="answer-choice">
+        <input type="checkbox" name="heard-words" data-choice>
+        <span class="option-card"><span lang="en">night</span></span>
+      </label>
+      </div>
+    </fieldset>
+    <p class="answer-exercise__note" role="status" data-selection-status hidden>برای بررسی فقط دو واژه انتخاب کن.</p>
+    <div class="answer-exercise__actions">
+      <button class="btn" type="submit" data-check-answer disabled><span class="btn__label">بررسی</span></button>
+      <button class="btn btn--secondary" type="reset" data-reset-answer><span class="btn__label">از اول</span></button>
+    </div>
+    <p class="answer-exercise__status" role="status" data-answer-result></p>
+    <p class="answer-exercise__note" data-answer-note hidden>دوباره به واژه‌های بعد از <b lang="en">drink</b> و بعد از <b lang="en">every</b> گوش کن.</p>
+  </form>
   <h2>توکن‌ها</h2>
   <div class="table-wrap"><table class="ttable" data-tokens="audio-option."></table></div>
   <div data-code="HTML">&lt;button class=&quot;option-card audio-option is-playing&quot; aria-label=&quot;پخش صدا&quot;&gt;
@@ -1220,6 +1497,53 @@ feedback.complete();          // lesson-complete</div>
   <div class="stage chest-row"><figure><svg width="56" height="56" viewBox="0 0 40 40" role="img" aria-label="صندوقچه"><rect x="3" y="5" width="34" height="31" rx="5" style="fill:#FFFFFF"/><rect x="5" y="7" width="30" height="27" rx="4" style="fill:var(--color-reward-bronze)"/><rect x="5" y="30" width="30" height="4" rx="2" style="fill:var(--color-reward-bronze-depth)"/><rect x="9" y="10.5" width="22" height="18" rx="2" style="fill:var(--color-reward-wood)"/><path d="M9 18h22" style="stroke:var(--color-reward-wood-depth)" stroke-width="1.4"/><rect x="16" y="14" width="8" height="9" rx="1.6" style="fill:var(--color-reward-bronze)"/><circle cx="20" cy="17.6" r="1.4" style="fill:var(--color-reward-bronze-depth)"/><rect x="19.3" y="18.4" width="1.4" height="2.2" rx="0.6" style="fill:var(--color-reward-bronze-depth)"/><path d="M7.5 9.5l2.5-1.2" stroke="#fff" stroke-opacity="0.7" stroke-width="1.4" stroke-linecap="round"/></svg><figcaption class="state-label">برنز · بسته</figcaption></figure><figure><svg width="56" height="56" viewBox="0 0 40 40" role="img" aria-label="صندوقچه"><rect x="3" y="5" width="34" height="31" rx="5" style="fill:#FFFFFF"/><rect x="5" y="7" width="30" height="27" rx="4" style="fill:var(--color-reward-silver)"/><rect x="5" y="30" width="30" height="4" rx="2" style="fill:var(--color-reward-silver-depth)"/><rect x="9" y="10.5" width="22" height="18" rx="2" style="fill:var(--color-reward-wood)"/><path d="M9 18h22" style="stroke:var(--color-reward-wood-depth)" stroke-width="1.4"/><rect x="16" y="14" width="8" height="9" rx="1.6" style="fill:var(--color-reward-silver)"/><circle cx="20" cy="17.6" r="1.4" style="fill:var(--color-reward-silver-depth)"/><rect x="19.3" y="18.4" width="1.4" height="2.2" rx="0.6" style="fill:var(--color-reward-silver-depth)"/><path d="M7.5 9.5l2.5-1.2" stroke="#fff" stroke-opacity="0.7" stroke-width="1.4" stroke-linecap="round"/></svg><figcaption class="state-label">نقره · بسته</figcaption></figure><figure><svg width="56" height="56" viewBox="0 0 40 40" role="img" aria-label="صندوقچه"><rect x="3" y="5" width="34" height="31" rx="5" style="fill:#FFFFFF"/><rect x="5" y="7" width="30" height="27" rx="4" style="fill:var(--color-reward-gold)"/><rect x="5" y="30" width="30" height="4" rx="2" style="fill:var(--color-reward-gold-depth)"/><rect x="9" y="10.5" width="22" height="18" rx="2" style="fill:var(--color-reward-wood)"/><path d="M9 18h22" style="stroke:var(--color-reward-wood-depth)" stroke-width="1.4"/><rect x="16" y="14" width="8" height="9" rx="1.6" style="fill:var(--color-reward-gold)"/><circle cx="20" cy="17.6" r="1.4" style="fill:var(--color-reward-gold-depth)"/><rect x="19.3" y="18.4" width="1.4" height="2.2" rx="0.6" style="fill:var(--color-reward-gold-depth)"/><path d="M7.5 9.5l2.5-1.2" stroke="#fff" stroke-opacity="0.7" stroke-width="1.4" stroke-linecap="round"/></svg><figcaption class="state-label">طلا · بسته</figcaption></figure><figure><svg width="56" height="56" viewBox="0 0 40 40" role="img" aria-label="صندوقچه"><rect x="4" y="1" width="32" height="17" rx="5" style="fill:#FFFFFF"/><rect x="6" y="3" width="28" height="13" rx="3.5" style="fill:var(--color-reward-bronze)"/><rect x="9.5" y="5.5" width="21" height="8.5" rx="1.5" style="fill:var(--color-reward-wood-depth)"/><rect x="3" y="15" width="34" height="23" rx="5" style="fill:#FFFFFF"/><rect x="5" y="17" width="30" height="19" rx="4" style="fill:var(--color-reward-bronze)"/><rect x="5" y="32" width="30" height="4" rx="2" style="fill:var(--color-reward-bronze-depth)"/><rect x="9" y="20.5" width="22" height="10" rx="2" style="fill:var(--color-reward-wood)"/><rect x="16" y="20" width="8" height="7.5" rx="1.6" style="fill:var(--color-reward-bronze)"/><circle cx="20" cy="22.8" r="1.4" style="fill:var(--color-reward-bronze-depth)"/><rect x="19.3" y="23.4" width="1.4" height="2.2" rx="0.6" style="fill:var(--color-reward-bronze-depth)"/><path d="M7.5 19.5l2.5-1.2" stroke="#fff" stroke-opacity="0.7" stroke-width="1.4" stroke-linecap="round"/></svg><figcaption class="state-label">برنز · باز</figcaption></figure><figure><svg width="56" height="56" viewBox="0 0 40 40" role="img" aria-label="صندوقچه"><rect x="4" y="1" width="32" height="17" rx="5" style="fill:#FFFFFF"/><rect x="6" y="3" width="28" height="13" rx="3.5" style="fill:var(--color-reward-silver)"/><rect x="9.5" y="5.5" width="21" height="8.5" rx="1.5" style="fill:var(--color-reward-wood-depth)"/><rect x="3" y="15" width="34" height="23" rx="5" style="fill:#FFFFFF"/><rect x="5" y="17" width="30" height="19" rx="4" style="fill:var(--color-reward-silver)"/><rect x="5" y="32" width="30" height="4" rx="2" style="fill:var(--color-reward-silver-depth)"/><rect x="9" y="20.5" width="22" height="10" rx="2" style="fill:var(--color-reward-wood)"/><rect x="16" y="20" width="8" height="7.5" rx="1.6" style="fill:var(--color-reward-silver)"/><circle cx="20" cy="22.8" r="1.4" style="fill:var(--color-reward-silver-depth)"/><rect x="19.3" y="23.4" width="1.4" height="2.2" rx="0.6" style="fill:var(--color-reward-silver-depth)"/><path d="M7.5 19.5l2.5-1.2" stroke="#fff" stroke-opacity="0.7" stroke-width="1.4" stroke-linecap="round"/></svg><figcaption class="state-label">نقره · باز</figcaption></figure><figure><svg width="56" height="56" viewBox="0 0 40 40" role="img" aria-label="صندوقچه"><rect x="4" y="1" width="32" height="17" rx="5" style="fill:#FFFFFF"/><rect x="6" y="3" width="28" height="13" rx="3.5" style="fill:var(--color-reward-gold)"/><rect x="9.5" y="5.5" width="21" height="8.5" rx="1.5" style="fill:var(--color-reward-wood-depth)"/><rect x="3" y="15" width="34" height="23" rx="5" style="fill:#FFFFFF"/><rect x="5" y="17" width="30" height="19" rx="4" style="fill:var(--color-reward-gold)"/><rect x="5" y="32" width="30" height="4" rx="2" style="fill:var(--color-reward-gold-depth)"/><rect x="9" y="20.5" width="22" height="10" rx="2" style="fill:var(--color-reward-wood)"/><rect x="16" y="20" width="8" height="7.5" rx="1.6" style="fill:var(--color-reward-gold)"/><circle cx="20" cy="22.8" r="1.4" style="fill:var(--color-reward-gold-depth)"/><rect x="19.3" y="23.4" width="1.4" height="2.2" rx="0.6" style="fill:var(--color-reward-gold-depth)"/><path d="M7.5 19.5l2.5-1.2" stroke="#fff" stroke-opacity="0.7" stroke-width="1.4" stroke-linecap="round"/></svg><figcaption class="state-label">طلا · باز</figcaption></figure></div>
   <div data-code="React Native">&lt;Chest tier=&quot;gold&quot; /&gt;
 &lt;Chest tier=&quot;bronze&quot; open size={56} /&gt;</div>
+</section>
+
+<section class="doc-page" data-page="learning-milestone" data-group="کامپوننت‌ها" data-icon-img="celebrate" data-title="دستاورد و مرور">
+  <div class="doc-eyebrow">کامپوننت‌ها</div>
+  <h1 class="text-h1">دستاورد و مرور</h1>
+  <p class="doc-lead">سه کارت برای نتیجه‌ی تمرین، پیشرفت هدف و مرور. هر عدد واحد و معنای خودش را دارد.</p>
+  <div class="stage stack">
+    <article class="milestone">
+      <div class="coach-note coach-note--celebrate">
+        <img src="../assets/characters/poses/fan-celebrate.svg" alt="" width="64" height="64">
+        <div><h2 class="milestone__title text-h3">تمرین تموم شد</h2><p class="milestone__description">نتیجه‌ی همین تمرین رو ببین.</p></div>
+      </div>
+      <dl class="milestone__metrics">
+        <div class="milestone__xp"><dt>امتیاز</dt><dd><img src="../assets/icons/xp.svg" alt="" width="20" height="20">۲۳</dd></div>
+        <div class="milestone__accuracy"><dt>دقت</dt><dd><img src="../assets/icons/target.svg" alt="" width="20" height="20">۹۳٪</dd></div>
+        <div class="milestone__time"><dt>زمان</dt><dd><img src="../assets/icons/timer.svg" alt="" width="20" height="20">۲:۴۹</dd></div>
+      </dl>
+    </article>
+    <article class="milestone">
+      <div class="coach-note">
+        <img src="../assets/characters/poses/bean-happy.svg" alt="" width="64" height="64">
+        <div><h2 class="milestone__title text-h3">۵ روز از هدف ۷ روزه</h2><p class="milestone__description">تمرین‌های قبلی‌ات ثبت شده‌اند. وقتی فرصت داری، ادامه بده.</p></div>
+      </div>
+      <div class="milestone__progress">
+        <div class="progress" role="progressbar" aria-label="پیشرفت هدف روزانه" aria-valuenow="5" aria-valuemax="7" aria-valuetext="۵ روز از ۷ روز">
+          <div class="progress__fill" style="--value:71.43%"></div>
+        </div>
+        <p class="text-body-sub text-secondary">۲ روز تا هدف باقی مونده.</p>
+      </div>
+    </article>
+    <article class="milestone">
+      <div><h2 class="milestone__title text-h3">مرور این واژه‌ها</h2><p class="milestone__description">۳ مورد از ۵ مورد آماده است. دو واژه‌ی باقی‌مانده را می‌توانی دوباره تمرین کنی.</p></div>
+      <div class="progress" role="progressbar" aria-label="پیشرفت مرور" aria-valuenow="3" aria-valuemax="5" aria-valuetext="۳ واژه از ۵ واژه">
+        <div class="progress__fill" style="--value:60%"></div>
+      </div>
+    </article>
+  </div>
+  <ol class="rules"><li>زمان، دقت و امتیاز را با واحد و برچسب جدا نشان بده.</li><li>پیشرفت، هدف بعدی و کار قابل مرور را روشن کن. هدف اختیاری و قابل تنظیم است.</li></ol>
+  <h2>توکن‌ها</h2>
+  <div class="table-wrap"><table class="ttable" data-tokens="progress-bar.,speech-bubble."></table></div>
+  <div data-code="HTML">&lt;article class="milestone"&gt;
+  &lt;h2 class="milestone__title text-h3"&gt;۵ روز از هدف ۷ روزه&lt;/h2&gt;
+  &lt;div class="progress" role="progressbar" aria-label="پیشرفت هدف"
+       aria-valuenow="5" aria-valuemax="7" aria-valuetext="۵ روز از ۷ روز"&gt;
+    &lt;div class="progress__fill" style="--value:71.43%"&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/article&gt;</div>
 </section>
 
 <section class="doc-page" data-page="quest-card" data-group="کامپوننت‌ها" data-icon="✓" data-title="مأموریت روزانه">
@@ -1663,6 +1987,7 @@ cd mobile &amp;&amp; npx tsc --noEmit                    # بررسی تایپ �
   <h2>۹. پیشرفت تا امروز</h2>
   <p class="text-body-sub text-secondary">هر مرحله یک commit روی <code>main</code> است؛ تازه‌ترین بالا. از کیت‌های فیگما تصویرسازی، پرچم، تصاویر لیگ و آثار دولینگو وارد نشده؛ همه‌ی عناصر به سبک فانگلیش (نارنجی برند، پیدا، راست‌به‌چپ، گوشه‌ی ۱۲، لبه‌ی عمق) و با آیکون‌های خودمان ساخته شده‌اند.</p>
   <div class="table-wrap"><table class="ttable"><thead><tr><th>مرحله</th><th>چه اضافه شد</th></tr></thead><tbody>
+    <tr><td>مرور مودبورد</td><td><a href="#answer-choice">گزینه‌های تمرین</a>، <a href="#match-pairs">جفت کردن</a>، <a href="#coach-note">پیام شخصیت</a>، <a href="#learning-milestone">دستاورد</a>، پخش آهسته، جمله‌ساز و پیش‌نمایش موبایل.</td></tr>
     <tr><td>کیت بخش ۲</td><td>سوییچ، چک‌باکس، ردیف فهرست، آکاردئون، متن چندخطی، منوی کشویی، آیکون و چشم در فیلد، پنجره‌ی تأیید، برگه‌ی پایین، تقویم زنجیره، گزینه‌ی صوتی، دکمه‌های رنگی و فقط‌آیکون؛ الگوهای تنظیمات و فرم‌های حساب؛ ۷ آیکون خطی تازه</td></tr>
     <tr><td>حرکت و وزن</td><td>فشار ۱۸۰ میلی‌ثانیه، پر شدن ۳۲۰ با ease-out، تپش گره‌ی فعال؛ تیترها و دکمه‌ها با وزن ۸۰۰</td></tr>
     <tr><td>رنگ درس‌ها</td><td>رنگ جدا برای هر نوع درس؛ پالت موضوع <code>color.lesson.*</code></td></tr>
@@ -1704,15 +2029,109 @@ python3 design-system/scripts/build-preview.py   # one-file copy of this page</d
   </div>
 </section>
 
+
+<section class="doc-page" data-page="mobile-section-2" data-group="الگوها" data-icon="▦" data-title="پیش‌نمایش موبایل — کیت بخش ۲">
+  <div class="doc-eyebrow">الگوها</div>
+  <h1 class="text-h1">پیش‌نمایش موبایل — کیت بخش ۲</h1>
+  <div class="mobile-preview">
+
+  <h2>سوییچ و چک‌باکس</h2>
+  <div class="stack">
+    <div class="preview-actions">
+      <label class="switch"><input type="checkbox" role="switch" aria-label="اعلان‌ها" checked  data-preview-notifications><span class="switch__track"></span></label>
+      <label class="switch"><input type="checkbox" role="switch" aria-label="خاموش، همسان"  disabled ><span class="switch__track"></span></label>
+      <label class="switch"><input type="checkbox" role="switch" aria-label="روشن، غیرفعال" checked disabled ><span class="switch__track"></span></label>
+    </div>
+    <label class="checkbox "><input type="checkbox" checked ><span class="checkbox__box"></span>مرا به خاطر بسپار</label>
+    <label class="checkbox is-error"><input type="checkbox"  ><span class="checkbox__box"></span>قوانین را می‌پذیرم</label>
+    <label class="checkbox "><input type="checkbox" checked disabled><span class="checkbox__box"></span>غیرفعال</label>
+  </div>
+  <h2>ردیف فهرست و پرسش‌ها</h2>
+  <div class="list">
+    <p class="list__title">عمومی</p>
+    <button class="list-row" type="button"><span class="list-row__lead"><img src="../assets/icons/profile.svg" alt="" width="28" height="28"></span><span class="list-row__body"><span class="list-row__title">پروفایل من</span></span><img class="list-row__end list-row__chevron" src="../assets/icons/chevron.svg" alt="" width="24" height="24"></button>
+    <button class="list-row" type="button"><span class="list-row__body"><span class="list-row__title">هدف روزانه</span></span><span class="list-row__value">۱۰ دقیقه</span><img class="list-row__end list-row__chevron" src="../assets/icons/chevron.svg" alt="" width="24" height="24"></button>
+    <button class="list-row is-selected" type="button"><span class="list-row__body"><span class="list-row__title">تم روشن</span></span><img class="list-row__end list-row__check" src="../assets/icons/tick.svg" alt="" width="24" height="24"></button>
+    <div class="list-row"><span class="list-row__body"><span class="list-row__title">اعلان‌ها</span><span class="list-row__desc">خبرهای تازه‌ی برنامه</span></span><label class="switch"><input type="checkbox" role="switch" aria-label="اعلان‌ها" checked  data-preview-notifications><span class="switch__track"></span></label></div>
+    <div class="list-row"><span class="list-row__body"><span class="list-row__title">جلوه‌های صوتی</span><span class="list-row__desc">صدای لمس و پاسخ</span></span><label class="switch"><input type="checkbox" role="switch" aria-label="جلوه‌های صوتی"   data-preview-sound><span class="switch__track"></span></label></div>
+    <div class="list-row"><span class="list-row__lead"><img src="../assets/icons/talk.svg" alt="" width="28" height="28"></span><span class="list-row__body"><span class="list-row__title">انگلیسی آمریکایی</span></span><button class="list-row__delete" type="button" aria-label="حذف انگلیسی آمریکایی"><img src="../assets/icons/trash.svg" alt="" width="22" height="22"></button></div>
+    <button class="list-row is-danger" type="button"><span class="list-row__body"><span class="list-row__title">خروج از حساب</span></span></button>
+  </div>
+  <div class="stack preview-faq">
+    <details class="accordion" open><summary><span>فانگلیش چیست؟</span><img src="../assets/icons/chevronDown.svg" alt="" width="22" height="22"></summary><p>برنامه‌ی یادگیری انگلیسی برای فارسی‌زبان‌ها؛ با درس‌های کوتاه و تمرین گفتار و شنیدار.</p></details>
+    <details class="accordion" ><summary><span>بدون اینترنت هم کار می‌کند؟</span><img src="../assets/icons/chevronDown.svg" alt="" width="22" height="22"></summary><p>درس‌های دانلودشده بدون اینترنت هم باز می‌شوند.</p></details>
+  </div>
+
+
+  <h2>متن چندخطی، منوی کشویی، فیلد با آیکون</h2>
+  <div class="stack">
+    <label class="field"><img src="../assets/icons/mail.svg" alt="" width="22" height="22"><input type="email" placeholder="ایمیل" aria-label="ایمیل" dir="ltr"></label>
+    <div>
+      <label class="field">
+        <input type="password" placeholder="رمز عبور" aria-label="رمز عبور" aria-describedby="preview-password-help">
+        <button class="field__toggle" type="button" aria-pressed="false" aria-label="نمایش رمز"><img src="../assets/icons/eyeOff.svg" alt="" width="22" height="22"></button>
+      </label>
+      <div class="field-msg field-msg--help" id="preview-password-help">دست‌کم ۸ نویسه، با عدد</div>
+    </div>
+    <div>
+      <label class="field-label" for="preview-message">پیام</label>
+      <div class="field field--area">
+        <textarea id="preview-message" rows="3" placeholder="برایمان بنویس…" maxlength="500"></textarea>
+        <span class="field__counter" aria-hidden="true">۰ / ۵۰۰</span>
+      </div>
+    </div>
+    <div>
+      <label class="field field--area is-error">
+        <textarea rows="3" placeholder="برایمان بنویس…" aria-label="پیام" aria-invalid="true" aria-describedby="preview-message-error"></textarea>
+      </label>
+      <div class="field-msg" id="preview-message-error">دست‌کم ۲۰ نویسه بنویس</div>
+    </div>
+    <label class="field field--select preview-select">
+      <img src="../assets/icons/timer.svg" alt="" width="22" height="22">
+      <select class="field__value" aria-label="هدف روزانه">
+        <option>۵ دقیقه در روز</option><option selected>۱۰ دقیقه در روز</option>
+        <option>۱۵ دقیقه در روز</option><option>۲۰ دقیقه در روز</option>
+      </select>
+      <img class="field__chevron" src="../assets/icons/chevronDown.svg" alt="" width="22" height="22">
+    </label>
+  </div>
+
+    <h2>پنجره و برگه‌ی پایین</h2>
+    <p class="text-secondary">روی دکمه‌ها بزنید.</p>
+    <div class="preview-actions">
+      <button class="btn btn--secondary" type="button" data-open-preview="preview-modal"><span class="btn__label">پنجره‌ی تأیید</span></button>
+      <button class="btn btn--secondary" type="button" data-open-preview="preview-sheet"><span class="btn__label">برگه‌ی پایین</span></button>
+    </div>
+    <div class="preview-calendar"><div class="calendar"><div class="calendar__head"><button class="calendar__nav calendar__nav--prev" aria-label="ماه قبل"><img src="../assets/icons/chevron.svg" alt="" width="20" height="20"></button><span class="calendar__title">آذر ۱۴۰۵</span><button class="calendar__nav calendar__nav--next" aria-label="ماه بعد"><img src="../assets/icons/chevron.svg" alt="" width="20" height="20"></button></div><div class="calendar__grid"><span class="calendar__wd">ش</span><span class="calendar__wd">ی</span><span class="calendar__wd">د</span><span class="calendar__wd">س</span><span class="calendar__wd">چ</span><span class="calendar__wd">پ</span><span class="calendar__wd">ج</span><span class="calendar__day is-blank"></span><span class="calendar__day is-blank"></span><span class="calendar__day is-blank"></span><span class="calendar__day">۱</span><span class="calendar__day">۲</span><span class="calendar__day">۳</span><span class="calendar__day is-streak" aria-label="روز ۴، زنجیره"><img src="../assets/icons/streak.svg" alt="" width="20" height="20"></span><span class="calendar__day is-streak" aria-label="روز ۵، زنجیره"><img src="../assets/icons/streak.svg" alt="" width="20" height="20"></span><span class="calendar__day is-streak" aria-label="روز ۶، زنجیره"><img src="../assets/icons/streak.svg" alt="" width="20" height="20"></span><span class="calendar__day is-streak" aria-label="روز ۷، زنجیره"><img src="../assets/icons/streak.svg" alt="" width="20" height="20"></span><span class="calendar__day is-streak" aria-label="روز ۸، زنجیره"><img src="../assets/icons/streak.svg" alt="" width="20" height="20"></span><span class="calendar__day is-streak" aria-label="روز ۹، زنجیره"><img src="../assets/icons/streak.svg" alt="" width="20" height="20"></span><span class="calendar__day is-streak" aria-label="روز ۱۰، زنجیره"><img src="../assets/icons/streak.svg" alt="" width="20" height="20"></span><span class="calendar__day is-streak" aria-label="روز ۱۱، زنجیره"><img src="../assets/icons/streak.svg" alt="" width="20" height="20"></span><span class="calendar__day is-streak" aria-label="روز ۱۲، زنجیره"><img src="../assets/icons/streak.svg" alt="" width="20" height="20"></span><span class="calendar__day is-streak" aria-label="روز ۱۳، زنجیره"><img src="../assets/icons/streak.svg" alt="" width="20" height="20"></span><span class="calendar__day is-streak" aria-label="روز ۱۴، زنجیره"><img src="../assets/icons/streak.svg" alt="" width="20" height="20"></span><span class="calendar__day is-streak" aria-label="روز ۱۵، زنجیره"><img src="../assets/icons/streak.svg" alt="" width="20" height="20"></span><span class="calendar__day is-today" aria-current="date">۱۶</span><span class="calendar__day is-future">۱۷</span><span class="calendar__day is-future">۱۸</span><span class="calendar__day is-future">۱۹</span><span class="calendar__day is-future">۲۰</span><span class="calendar__day is-future">۲۱</span><span class="calendar__day is-future">۲۲</span><span class="calendar__day is-future">۲۳</span><span class="calendar__day is-future">۲۴</span><span class="calendar__day is-future">۲۵</span><span class="calendar__day is-future">۲۶</span><span class="calendar__day is-future">۲۷</span><span class="calendar__day is-future">۲۸</span><span class="calendar__day is-future">۲۹</span><span class="calendar__day is-future">۳۰</span></div></div></div>
+    <dialog class="preview-overlay" id="preview-modal" aria-label="از درس خارج می‌شوی؟"><div class="modal"><h3 class="modal__title">از درس خارج می‌شوی؟</h3><p class="modal__body">پیشرفت این درس از دست می‌رود.</p><div class="modal__actions"><button class="btn btn--secondary btn--neutral" data-close-preview=""><span class="btn__label">ادامه</span></button><button class="btn btn--error" data-close-preview=""><span class="btn__label">خروج</span></button></div></div></dialog>
+    <dialog class="preview-overlay preview-overlay--sheet" id="preview-sheet" aria-labelledby="preview-sheet-title">
+      <div class="bottom-sheet">
+        <div class="bottom-sheet__handle" aria-hidden="true"></div>
+        <div class="bottom-sheet__head">
+          <h3 class="bottom-sheet__title" id="preview-sheet-title">زنجیره</h3>
+          <button class="icon-btn" type="button" aria-label="بستن" data-close-preview><img src="../assets/icons/cross.svg" alt="" width="22" height="22"></button>
+        </div>
+        <div class="calendar"><div class="calendar__head"><button class="calendar__nav calendar__nav--prev" aria-label="ماه قبل"><img src="../assets/icons/chevron.svg" alt="" width="20" height="20"></button><span class="calendar__title">آذر ۱۴۰۵</span><button class="calendar__nav calendar__nav--next" aria-label="ماه بعد"><img src="../assets/icons/chevron.svg" alt="" width="20" height="20"></button></div><div class="calendar__grid"><span class="calendar__wd">ش</span><span class="calendar__wd">ی</span><span class="calendar__wd">د</span><span class="calendar__wd">س</span><span class="calendar__wd">چ</span><span class="calendar__wd">پ</span><span class="calendar__wd">ج</span><span class="calendar__day is-blank"></span><span class="calendar__day is-blank"></span><span class="calendar__day is-blank"></span><span class="calendar__day">۱</span><span class="calendar__day">۲</span><span class="calendar__day">۳</span><span class="calendar__day is-streak" aria-label="روز ۴، زنجیره"><img src="../assets/icons/streak.svg" alt="" width="20" height="20"></span><span class="calendar__day is-streak" aria-label="روز ۵، زنجیره"><img src="../assets/icons/streak.svg" alt="" width="20" height="20"></span><span class="calendar__day is-streak" aria-label="روز ۶، زنجیره"><img src="../assets/icons/streak.svg" alt="" width="20" height="20"></span><span class="calendar__day is-streak" aria-label="روز ۷، زنجیره"><img src="../assets/icons/streak.svg" alt="" width="20" height="20"></span><span class="calendar__day is-streak" aria-label="روز ۸، زنجیره"><img src="../assets/icons/streak.svg" alt="" width="20" height="20"></span><span class="calendar__day is-streak" aria-label="روز ۹، زنجیره"><img src="../assets/icons/streak.svg" alt="" width="20" height="20"></span><span class="calendar__day is-streak" aria-label="روز ۱۰، زنجیره"><img src="../assets/icons/streak.svg" alt="" width="20" height="20"></span><span class="calendar__day is-streak" aria-label="روز ۱۱، زنجیره"><img src="../assets/icons/streak.svg" alt="" width="20" height="20"></span><span class="calendar__day is-streak" aria-label="روز ۱۲، زنجیره"><img src="../assets/icons/streak.svg" alt="" width="20" height="20"></span><span class="calendar__day is-streak" aria-label="روز ۱۳، زنجیره"><img src="../assets/icons/streak.svg" alt="" width="20" height="20"></span><span class="calendar__day is-streak" aria-label="روز ۱۴، زنجیره"><img src="../assets/icons/streak.svg" alt="" width="20" height="20"></span><span class="calendar__day is-streak" aria-label="روز ۱۵، زنجیره"><img src="../assets/icons/streak.svg" alt="" width="20" height="20"></span><span class="calendar__day is-today" aria-current="date">۱۶</span><span class="calendar__day is-future">۱۷</span><span class="calendar__day is-future">۱۸</span><span class="calendar__day is-future">۱۹</span><span class="calendar__day is-future">۲۰</span><span class="calendar__day is-future">۲۱</span><span class="calendar__day is-future">۲۲</span><span class="calendar__day is-future">۲۳</span><span class="calendar__day is-future">۲۴</span><span class="calendar__day is-future">۲۵</span><span class="calendar__day is-future">۲۶</span><span class="calendar__day is-future">۲۷</span><span class="calendar__day is-future">۲۸</span><span class="calendar__day is-future">۲۹</span><span class="calendar__day is-future">۳۰</span></div></div>
+        <button class="btn btn--block" type="button" data-close-preview><span class="btn__label">بستن</span></button>
+      </div>
+    </dialog>
+    <h2>گزینه‌ی صوتی</h2>
+    <div class="stack"><button class="option-card audio-option" aria-label="پخش صدا"><img src="../assets/icons/volume.svg" alt="" width="22" height="22"><span class="audio-option__wave" aria-hidden="true"><i style="height:6px"></i><i style="height:10px"></i><i style="height:14px"></i><i style="height:9px"></i><i style="height:18px"></i><i style="height:22px"></i><i style="height:12px"></i><i style="height:20px"></i><i style="height:24px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:14px"></i><i style="height:18px"></i><i style="height:10px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:8px"></i><i style="height:6px"></i></span></button><button class="option-card audio-option is-selected" aria-label="پخش صدا"><img src="../assets/icons/volume.svg" alt="" width="22" height="22"><span class="audio-option__wave" aria-hidden="true"><i style="height:6px"></i><i style="height:10px"></i><i style="height:14px"></i><i style="height:9px"></i><i style="height:18px"></i><i style="height:22px"></i><i style="height:12px"></i><i style="height:20px"></i><i style="height:24px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:14px"></i><i style="height:18px"></i><i style="height:10px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:8px"></i><i style="height:6px"></i></span></button><button class="option-card audio-option is-correct" aria-label="پخش صدا"><img src="../assets/icons/volume.svg" alt="" width="22" height="22"><span class="audio-option__wave" aria-hidden="true"><i style="height:6px"></i><i style="height:10px"></i><i style="height:14px"></i><i style="height:9px"></i><i style="height:18px"></i><i style="height:22px"></i><i style="height:12px"></i><i style="height:20px"></i><i style="height:24px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:14px"></i><i style="height:18px"></i><i style="height:10px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:8px"></i><i style="height:6px"></i></span></button><button class="option-card audio-option is-incorrect" aria-label="پخش صدا"><img src="../assets/icons/volume.svg" alt="" width="22" height="22"><span class="audio-option__wave" aria-hidden="true"><i style="height:6px"></i><i style="height:10px"></i><i style="height:14px"></i><i style="height:9px"></i><i style="height:18px"></i><i style="height:22px"></i><i style="height:12px"></i><i style="height:20px"></i><i style="height:24px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:14px"></i><i style="height:18px"></i><i style="height:10px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:8px"></i><i style="height:6px"></i></span></button><button class="option-card audio-option" aria-label="پخش صدا" disabled><img src="../assets/icons/volume.svg" alt="" width="22" height="22"><span class="audio-option__wave" aria-hidden="true"><i style="height:6px"></i><i style="height:10px"></i><i style="height:14px"></i><i style="height:9px"></i><i style="height:18px"></i><i style="height:22px"></i><i style="height:12px"></i><i style="height:20px"></i><i style="height:24px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:14px"></i><i style="height:18px"></i><i style="height:10px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:8px"></i><i style="height:6px"></i></span></button></div>
+    <h2>ضبط صدا</h2>
+    <button class="record-btn" data-toggle-rec><span class="record-btn__idle"><img src="../assets/icons/mic.svg" alt="" width="24" height="24"> برای صحبت بزن</span><span class="record-btn__wave"><i style="--h:11px;--i:0"></i><i style="--h:19px;--i:1"></i><i style="--h:32px;--i:2"></i><i style="--h:22px;--i:3"></i><i style="--h:29px;--i:4"></i><i style="--h:16px;--i:5"></i><i style="--h:24px;--i:6"></i><i style="--h:13px;--i:7"></i><i style="--h:8px;--i:8"></i></span></button>
+  </div>
+</section>
+
     <nav class="doc-pager" id="pager" aria-label="صفحه‌ی قبلی و بعدی"></nav>
   </main>
 </div>
-<template id="icon-src"><img data-name="check" src="../assets/icons/check.svg" alt=""><img data-name="cross" src="../assets/icons/cross.svg" alt=""><img data-name="streak" src="../assets/icons/streak.svg" alt=""><img data-name="celebrate" src="../assets/icons/celebrate.svg" alt=""><img data-name="volume" src="../assets/icons/volume.svg" alt=""><img data-name="volumeOff" src="../assets/icons/volumeOff.svg" alt=""><img data-name="smile" src="../assets/icons/smile.svg" alt=""><img data-name="grin" src="../assets/icons/grin.svg" alt=""><img data-name="love" src="../assets/icons/love.svg" alt=""><img data-name="starEyes" src="../assets/icons/starEyes.svg" alt=""><img data-name="home" src="../assets/icons/home.svg" alt=""><img data-name="family" src="../assets/icons/family.svg" alt=""><img data-name="suitcase" src="../assets/icons/suitcase.svg" alt=""><img data-name="coffee" src="../assets/icons/coffee.svg" alt=""><img data-name="tea" src="../assets/icons/tea.svg" alt=""><img data-name="moon" src="../assets/icons/moon.svg" alt=""><img data-name="bus" src="../assets/icons/bus.svg" alt=""><img data-name="train" src="../assets/icons/train.svg" alt=""><img data-name="plane" src="../assets/icons/plane.svg" alt=""><img data-name="woman" src="../assets/icons/woman.svg" alt=""><img data-name="man" src="../assets/icons/man.svg" alt=""><img data-name="girl" src="../assets/icons/girl.svg" alt=""><img data-name="notebook" src="../assets/icons/notebook.svg" alt=""><img data-name="bookOpen" src="../assets/icons/bookOpen.svg" alt=""><img data-name="books" src="../assets/icons/books.svg" alt=""><img data-name="phone" src="../assets/icons/phone.svg" alt=""><img data-name="mic" src="../assets/icons/mic.svg" alt=""><img data-name="alert" src="../assets/icons/alert.svg" alt=""></template>
+<template id="icon-src"><img data-name="check" src="../assets/icons/check.svg" alt=""><img data-name="cross" src="../assets/icons/cross.svg" alt=""><img data-name="streak" src="../assets/icons/streak.svg" alt=""><img data-name="celebrate" src="../assets/icons/celebrate.svg" alt=""><img data-name="volume" src="../assets/icons/volume.svg" alt=""><img data-name="volumeOff" src="../assets/icons/volumeOff.svg" alt=""><img data-name="smile" src="../assets/icons/smile.svg" alt=""><img data-name="grin" src="../assets/icons/grin.svg" alt=""><img data-name="love" src="../assets/icons/love.svg" alt=""><img data-name="starEyes" src="../assets/icons/starEyes.svg" alt=""><img data-name="home" src="../assets/icons/home.svg" alt=""><img data-name="family" src="../assets/icons/family.svg" alt=""><img data-name="suitcase" src="../assets/icons/suitcase.svg" alt=""><img data-name="coffee" src="../assets/icons/coffee.svg" alt=""><img data-name="tea" src="../assets/icons/tea.svg" alt=""><img data-name="moon" src="../assets/icons/moon.svg" alt=""><img data-name="bus" src="../assets/icons/bus.svg" alt=""><img data-name="train" src="../assets/icons/train.svg" alt=""><img data-name="plane" src="../assets/icons/plane.svg" alt=""><img data-name="woman" src="../assets/icons/woman.svg" alt=""><img data-name="man" src="../assets/icons/man.svg" alt=""><img data-name="girl" src="../assets/icons/girl.svg" alt=""><img data-name="notebook" src="../assets/icons/notebook.svg" alt=""><img data-name="bookOpen" src="../assets/icons/bookOpen.svg" alt=""><img data-name="books" src="../assets/icons/books.svg" alt=""><img data-name="phone" src="../assets/icons/phone.svg" alt=""><img data-name="mic" src="../assets/icons/mic.svg" alt=""><img data-name="alert" src="../assets/icons/alert.svg" alt=""><img data-name="eye" src="../assets/icons/eye.svg" alt=""><img data-name="letters" src="../assets/icons/letters.svg" alt=""><img data-name="puzzle" src="../assets/icons/puzzle.svg" alt=""><img data-name="talk" src="../assets/icons/talk.svg" alt=""></template>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script type="module">
 import { sounds, createAnswerFeedback } from './js/sounds.js';
 import { toPersianDigits, toLatinDigits, formatNumber, formatToman, formatPercent, formatTimer } from './js/persian.js';
+import { mountComponentDemos } from './js/component-demos.js';
 
 const T = window.FUNGLISH_TOKENS;
 const $ = (s, r = document) => r.querySelector(s);
@@ -1793,10 +2212,12 @@ document.addEventListener('click', (e) => { if (document.body.classList.contains
 const syncMute = () => { $('#mute-icon').replaceChildren(ico(sounds.muted ? 'volumeOff' : 'volume', 18)); $('#mute-label').textContent = sounds.muted ? 'بی‌صدا' : 'صدا روشن'; $('#mute-btn').setAttribute('aria-pressed', String(sounds.muted)); };
 $('#mute-btn').addEventListener('click', () => { sounds.setMuted(!sounds.muted); syncMute(); });
 syncMute();
+mountComponentDemos({ sounds, syncMute, toPersianDigits });
 
 // ── Persian numbers in static markup ──
 $$('[data-num]').forEach((n) => (n.textContent = formatNumber(Number(n.dataset.num))));
 $$('[data-num-text]').forEach((n) => (n.textContent = fa(n.dataset.numText)));
+
 
 // ── Token helpers ──
 const tokensWith = (prefixes) => Object.entries(T).filter(([p]) => prefixes.some((x) => p.startsWith(x)));
@@ -2023,7 +2444,19 @@ if (play) {
   };
   play.addEventListener('input', render); render();
 }
-$$('[data-toggle-rec]').forEach((b) => b.addEventListener('click', () => { const on = b.classList.toggle('is-recording'); b.setAttribute('aria-busy', on); }));
+for (const recordButton of $$('[data-toggle-rec]')) {
+  const syncRecord = () => {
+    const active = recordButton.classList.contains('is-recording');
+    recordButton.setAttribute('aria-pressed', String(active));
+    recordButton.setAttribute('aria-label', active ? 'توقف نمونه‌ی ضبط' : 'شروع نمونه‌ی ضبط');
+    recordButton.removeAttribute('aria-busy');
+  };
+  syncRecord();
+  recordButton.addEventListener('click', () => {
+    recordButton.classList.toggle('is-recording');
+    syncRecord();
+  });
+}
 
 $('#m-fill-btn')?.addEventListener('click', () => { const f = $('#m-fill'); const v = (parseInt(f.style.getPropertyValue('--value')) + 20) % 120; f.style.setProperty('--value', v + '%'); });
 </script>
