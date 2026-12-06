@@ -1,0 +1,152 @@
+/* Components — every value here comes from a component token (build/tokens.css, layer 3).
+   Change the look by editing tokens/components.tokens.json or tokens/semantic.tokens.json, not this file. */
+
+/* ── Button ─────────────────────────────────────────────
+   Chunky "3D" button: a darker bottom edge that collapses when pressed.
+   Variants: .btn--primary .btn--secondary .btn--ghost .btn--correct .btn--incorrect, [disabled] */
+.btn {
+  --_bg: var(--button-primary-bg);
+  --_bg-hover: var(--button-primary-bg-hover);
+  --_depth-color: var(--button-primary-depth-color);
+  --_text: var(--button-primary-text);
+  --_border: transparent;
+
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-8);
+  min-height: var(--button-height);
+  padding-inline: var(--button-padding-x);
+  border: var(--border-width-default) solid var(--_border);
+  border-radius: var(--button-radius);
+  background: var(--_bg);
+  color: var(--_text);
+  box-shadow: 0 var(--button-depth) 0 var(--_depth-color);
+  font-family: var(--button-typography-font-family);
+  font-size: var(--button-typography-font-size);
+  font-weight: var(--button-typography-font-weight);
+  line-height: var(--button-typography-line-height);
+  cursor: pointer;
+  transition: transform var(--duration-instant) var(--easing-standard),
+              box-shadow var(--duration-instant) var(--easing-standard),
+              background-color var(--duration-fast) var(--easing-standard);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+.btn:hover { background: var(--_bg-hover); }
+.btn:active { transform: translateY(var(--button-depth)); box-shadow: 0 0 0 var(--_depth-color); }
+.btn--block { width: 100%; }
+
+.btn--secondary {
+  --_bg: var(--button-secondary-bg); --_bg-hover: var(--button-secondary-bg-hover);
+  --_depth-color: var(--button-secondary-depth-color); --_text: var(--button-secondary-text);
+  --_border: var(--button-secondary-border);
+}
+.btn--ghost {
+  --_bg: transparent; --_bg-hover: transparent; --_depth-color: transparent; --_text: var(--button-ghost-text);
+}
+.btn--correct   { --_bg: var(--button-correct-bg);   --_bg-hover: var(--button-correct-bg);   --_depth-color: var(--button-correct-depth-color);   --_text: var(--button-correct-text); }
+.btn--incorrect { --_bg: var(--button-incorrect-bg); --_bg-hover: var(--button-incorrect-bg); --_depth-color: var(--button-incorrect-depth-color); --_text: var(--button-incorrect-text); }
+.btn:disabled, .btn[aria-disabled="true"] {
+  --_bg: var(--button-disabled-bg); --_bg-hover: var(--button-disabled-bg);
+  --_depth-color: var(--button-disabled-depth-color); --_text: var(--button-disabled-text);
+  cursor: not-allowed; transform: none;
+}
+
+/* ── Option card (answer choice / onboarding choice) ──────
+   States: default · .is-selected · .is-correct · .is-incorrect · [disabled] */
+.option-card {
+  --_bg: var(--option-card-bg);
+  --_border: var(--option-card-border);
+  --_text: var(--option-card-text);
+
+  display: flex; align-items: center; gap: var(--option-card-gap);
+  width: 100%;
+  padding: var(--option-card-padding);
+  border: var(--option-card-border-width) solid var(--_border);
+  border-radius: var(--option-card-radius);
+  background: var(--_bg);
+  color: var(--_text);
+  box-shadow: 0 var(--option-card-depth) 0 var(--_border);
+  font: inherit; font-weight: var(--font-weight-semibold);
+  text-align: start;
+  cursor: pointer;
+  transition: transform var(--duration-instant) var(--easing-standard), box-shadow var(--duration-instant) var(--easing-standard);
+}
+.option-card:active { transform: translateY(calc(var(--option-card-depth) / 2)); box-shadow: 0 calc(var(--option-card-depth) / 2) 0 var(--_border); }
+.option-card__icon { font-size: var(--font-size-26); line-height: 1; }
+.option-card__label { flex: 1; }
+.option-card__meta { color: var(--option-card-meta-text); font-weight: var(--font-weight-regular); font-size: var(--font-size-14); }
+.option-card.is-selected  { --_bg: var(--option-card-selected-bg);  --_border: var(--option-card-selected-border);  --_text: var(--option-card-selected-text); }
+.option-card.is-correct   { --_bg: var(--option-card-correct-bg);   --_border: var(--option-card-correct-border);   --_text: var(--option-card-correct-text);   animation: pop var(--duration-base) var(--easing-bounce); }
+.option-card.is-incorrect { --_bg: var(--option-card-incorrect-bg); --_border: var(--option-card-incorrect-border); --_text: var(--option-card-incorrect-text); animation: shake var(--duration-slow) var(--easing-standard); }
+.option-card.is-selected .option-card__meta,
+.option-card.is-correct .option-card__meta,
+.option-card.is-incorrect .option-card__meta { color: inherit; }
+.option-card:disabled { cursor: default; }
+
+/* ── Progress bar ── RTL: fills from the right */
+.progress {
+  height: var(--progress-bar-height);
+  border-radius: var(--progress-bar-radius);
+  background: var(--progress-bar-track);
+  overflow: hidden;
+}
+.progress__fill {
+  position: relative;
+  height: 100%;
+  width: var(--value, 0%);
+  border-radius: inherit;
+  background: var(--progress-bar-fill);
+  transition: width var(--duration-slow) var(--easing-bounce);
+}
+.progress__fill::after { /* highlight stripe */
+  content: ""; position: absolute; inset-inline: var(--space-8); top: 25%; height: 25%;
+  border-radius: inherit; background: var(--progress-bar-shine); opacity: .6;
+}
+
+/* ── Text input ── */
+.input {
+  width: 100%;
+  min-height: var(--input-height);
+  padding-inline: var(--input-padding-x);
+  border: var(--input-border-width) solid var(--input-border);
+  border-radius: var(--input-radius);
+  background: var(--input-bg);
+  color: var(--input-text);
+  font: inherit;
+  transition: border-color var(--duration-fast) var(--easing-standard);
+}
+.input::placeholder { color: var(--input-placeholder); }
+.input:focus { outline: none; border-color: var(--input-border-focus); }
+.input[aria-invalid="true"] { border-color: var(--input-error-border); }
+
+/* ── Feedback sheet (after "check") ── */
+.feedback-sheet {
+  padding: var(--feedback-sheet-padding);
+  border-radius: var(--feedback-sheet-radius) var(--feedback-sheet-radius) 0 0;
+  display: grid; gap: var(--space-12);
+  animation: slide-up var(--duration-base) var(--easing-bounce);
+}
+.feedback-sheet--correct   { background: var(--feedback-sheet-correct-bg);   color: var(--feedback-sheet-correct-text); }
+.feedback-sheet--incorrect { background: var(--feedback-sheet-incorrect-bg); color: var(--feedback-sheet-incorrect-text); }
+.feedback-sheet__title { font-size: var(--typography-h2-font-size); font-weight: var(--typography-h2-font-weight); line-height: var(--typography-h2-line-height); }
+
+/* ── Stat chip (streak / XP / hearts / gems in the top bar) ── */
+.stat-chip { display: inline-flex; align-items: center; gap: var(--stat-chip-gap); font-weight: var(--font-weight-bold); font-size: var(--font-size-18); }
+.stat-chip--streak { color: var(--stat-chip-streak); }
+.stat-chip--xp     { color: var(--stat-chip-xp); }
+.stat-chip--heart  { color: var(--stat-chip-heart); }
+.stat-chip--gem    { color: var(--stat-chip-gem); }
+.stat-chip.is-inactive { color: var(--stat-chip-inactive); }
+
+/* ── Badge ── */
+.badge {
+  display: inline-flex; align-items: center;
+  padding-inline: var(--badge-padding-x);
+  border-radius: var(--badge-radius);
+  background: var(--badge-bg); color: var(--badge-text);
+  font-size: var(--font-size-12); font-weight: var(--font-weight-bold); line-height: 2;
+}
+
+/* ── Motion ── */
+@keyframes pop   { 0% { transform: scale(1); } 50% { transform: scale(1.04); } 100% { transform: scale(1); } }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+@keyframes slide-up { from { transform: translateY(100%); } to { transform: translateY(0); } }

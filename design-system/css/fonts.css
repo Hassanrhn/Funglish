@@ -1,0 +1,82 @@
+/* Peyda (fontiran.com) — licensed font. WOFF2 for web; TTF copies in assets/fonts/peyda/ttf for iOS/Android. */
+@font-face {
+  font-family: "Peyda";
+  src: url("../../assets/fonts/peyda/woff2/Peyda-Thin.woff2") format("woff2"),
+       url("../../assets/fonts/peyda/ttf/Peyda-Thin.ttf") format("truetype");
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Peyda";
+  src: url("../../assets/fonts/peyda/woff2/Peyda-ExtraLight.woff2") format("woff2"),
+       url("../../assets/fonts/peyda/ttf/Peyda-ExtraLight.ttf") format("truetype");
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Peyda";
+  src: url("../../assets/fonts/peyda/woff2/Peyda-Light.woff2") format("woff2"),
+       url("../../assets/fonts/peyda/ttf/Peyda-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Peyda";
+  src: url("../../assets/fonts/peyda/woff2/Peyda-Regular.woff2") format("woff2"),
+       url("../../assets/fonts/peyda/ttf/Peyda-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Peyda";
+  src: url("../../assets/fonts/peyda/woff2/Peyda-Medium.woff2") format("woff2"),
+       url("../../assets/fonts/peyda/ttf/Peyda-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Peyda";
+  src: url("../../assets/fonts/peyda/woff2/Peyda-SemiBold.woff2") format("woff2"),
+       url("../../assets/fonts/peyda/ttf/Peyda-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Peyda";
+  src: url("../../assets/fonts/peyda/woff2/Peyda-Bold.woff2") format("woff2"),
+       url("../../assets/fonts/peyda/ttf/Peyda-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Peyda";
+  src: url("../../assets/fonts/peyda/woff2/Peyda-ExtraBold.woff2") format("woff2"),
+       url("../../assets/fonts/peyda/ttf/Peyda-ExtraBold.ttf") format("truetype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Peyda";
+  src: url("../../assets/fonts/peyda/woff2/Peyda-Black.woff2") format("woff2"),
+       url("../../assets/fonts/peyda/ttf/Peyda-Black.ttf") format("truetype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+/* ExtraBlack shares weight 900 with Black, so it gets its own family name for hero/display use. */
+@font-face {
+  font-family: "Peyda ExtraBlack";
+  src: url("../../assets/fonts/peyda/woff2/Peyda-ExtraBlack.woff2") format("woff2"),
+       url("../../assets/fonts/peyda/ttf/Peyda-ExtraBlack.ttf") format("truetype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}

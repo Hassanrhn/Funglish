@@ -1,0 +1,321 @@
+{
+  "$description": "Component tokens: one per styled property of each component. They reference semantic tokens only. css/components.css reads nothing else.",
+  "button": {
+    "height": {
+      "$type": "dimension",
+      "$value": "52px"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.lg}"
+    },
+    "padding-x": {
+      "$type": "dimension",
+      "$value": "{space.24}"
+    },
+    "depth": {
+      "$type": "dimension",
+      "$value": "{depth.md}"
+    },
+    "typography": {
+      "$type": "typography",
+      "$value": "{typography.button}"
+    },
+    "primary": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.brand.primary}"
+      },
+      "bg-hover": {
+        "$type": "color",
+        "$value": "{color.brand.primary-hover}"
+      },
+      "depth-color": {
+        "$type": "color",
+        "$value": "{color.brand.primary-depth}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.text.on-brand}"
+      }
+    },
+    "secondary": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.bg.surface}"
+      },
+      "bg-hover": {
+        "$type": "color",
+        "$value": "{color.bg.subtle}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.border.default}"
+      },
+      "depth-color": {
+        "$type": "color",
+        "$value": "{color.border.default}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.text.brand}"
+      }
+    },
+    "ghost": {
+      "text": {
+        "$type": "color",
+        "$value": "{color.text.brand}"
+      }
+    },
+    "correct": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.feedback.correct}"
+      },
+      "depth-color": {
+        "$type": "color",
+        "$value": "{color.feedback.correct-depth}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.text.on-brand}"
+      }
+    },
+    "incorrect": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.feedback.incorrect}"
+      },
+      "depth-color": {
+        "$type": "color",
+        "$value": "{color.feedback.incorrect-depth}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.text.on-brand}"
+      }
+    },
+    "disabled": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.bg.disabled}"
+      },
+      "depth-color": {
+        "$type": "color",
+        "$value": "{color.border.strong}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.text.disabled}"
+      }
+    }
+  },
+  "option-card": {
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.lg}"
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.16}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.12}"
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.default}"
+    },
+    "depth": {
+      "$type": "dimension",
+      "$value": "{depth.md}"
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "{color.bg.surface}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.border.default}"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{color.text.primary}"
+    },
+    "meta-text": {
+      "$type": "color",
+      "$value": "{color.text.tertiary}"
+    },
+    "selected-bg": {
+      "$type": "color",
+      "$value": "{color.brand.primary-subtle}"
+    },
+    "selected-border": {
+      "$type": "color",
+      "$value": "{color.border.brand}"
+    },
+    "selected-text": {
+      "$type": "color",
+      "$value": "{color.text.brand}"
+    },
+    "correct-bg": {
+      "$type": "color",
+      "$value": "{color.feedback.correct-subtle}"
+    },
+    "correct-border": {
+      "$type": "color",
+      "$value": "{color.feedback.correct}"
+    },
+    "correct-text": {
+      "$type": "color",
+      "$value": "{color.text.correct}"
+    },
+    "incorrect-bg": {
+      "$type": "color",
+      "$value": "{color.feedback.incorrect-subtle}"
+    },
+    "incorrect-border": {
+      "$type": "color",
+      "$value": "{color.feedback.incorrect}"
+    },
+    "incorrect-text": {
+      "$type": "color",
+      "$value": "{color.text.incorrect}"
+    }
+  },
+  "progress-bar": {
+    "height": {
+      "$type": "dimension",
+      "$value": "{space.16}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.full}"
+    },
+    "track": {
+      "$type": "color",
+      "$value": "{color.bg.muted}"
+    },
+    "fill": {
+      "$type": "color",
+      "$value": "{color.brand.primary}"
+    },
+    "shine": {
+      "$type": "color",
+      "$value": "{color.brand.primary-hover}"
+    }
+  },
+  "input": {
+    "height": {
+      "$type": "dimension",
+      "$value": "56px"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.lg}"
+    },
+    "padding-x": {
+      "$type": "dimension",
+      "$value": "{space.16}"
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.default}"
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "{color.bg.subtle}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.border.default}"
+    },
+    "border-focus": {
+      "$type": "color",
+      "$value": "{color.border.brand}"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{color.text.primary}"
+    },
+    "placeholder": {
+      "$type": "color",
+      "$value": "{color.text.disabled}"
+    },
+    "error-border": {
+      "$type": "color",
+      "$value": "{color.feedback.incorrect}"
+    }
+  },
+  "feedback-sheet": {
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.16}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.xl}"
+    },
+    "correct-bg": {
+      "$type": "color",
+      "$value": "{color.feedback.correct-subtle}"
+    },
+    "correct-text": {
+      "$type": "color",
+      "$value": "{color.text.correct}"
+    },
+    "incorrect-bg": {
+      "$type": "color",
+      "$value": "{color.feedback.incorrect-subtle}"
+    },
+    "incorrect-text": {
+      "$type": "color",
+      "$value": "{color.text.incorrect}"
+    }
+  },
+  "stat-chip": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.4}"
+    },
+    "streak": {
+      "$type": "color",
+      "$value": "{color.gamification.streak}"
+    },
+    "xp": {
+      "$type": "color",
+      "$value": "{color.gamification.xp}"
+    },
+    "heart": {
+      "$type": "color",
+      "$value": "{color.gamification.heart}"
+    },
+    "gem": {
+      "$type": "color",
+      "$value": "{color.gamification.gem}"
+    },
+    "inactive": {
+      "$type": "color",
+      "$value": "{color.gamification.locked}"
+    }
+  },
+  "badge": {
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.sm}"
+    },
+    "padding-x": {
+      "$type": "dimension",
+      "$value": "{space.8}"
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "{color.brand.primary-soft}"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{color.text.brand-strong}"
+    }
+  }
+}

@@ -1,0 +1,62 @@
+/* Base: RTL, Peyda everywhere, Persian digits everywhere.
+   Load order: fonts.css → ../build/tokens.css → base.css → grid.css → components.css */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  direction: rtl;
+  -webkit-text-size-adjust: 100%;
+}
+
+html, body, button, input, select, textarea {
+  font-family: var(--font-family-base);
+  /* Peyda's stylistic set 02 draws every Latin digit (0-9) as a Persian digit (۰-۹).
+     Applied globally so any number that slips through untranslated still shows in Persian.
+     For real text content also run numbers through js/persian.js (correct for screen readers & copy/paste). */
+  font-feature-settings: "ss02" 1;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg-page);
+  color: var(--color-text-primary);
+  font-size: var(--typography-body-font-size);
+  font-weight: var(--typography-body-font-weight);
+  line-height: var(--typography-body-line-height);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* English learning content (sentences to read, type or repeat): left-to-right, Latin digits. */
+[lang="en"], .ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-feature-settings: normal;
+}
+
+/* Text styles — one class per typography token */
+.text-display    { font-family: var(--typography-display-font-family);    font-size: var(--typography-display-font-size);    font-weight: var(--typography-display-font-weight);    line-height: var(--typography-display-line-height); }
+.text-h1         { font-family: var(--typography-h1-font-family);         font-size: var(--typography-h1-font-size);         font-weight: var(--typography-h1-font-weight);         line-height: var(--typography-h1-line-height); }
+.text-h2         { font-family: var(--typography-h2-font-family);         font-size: var(--typography-h2-font-size);         font-weight: var(--typography-h2-font-weight);         line-height: var(--typography-h2-line-height); }
+.text-h3         { font-family: var(--typography-h3-font-family);         font-size: var(--typography-h3-font-size);         font-weight: var(--typography-h3-font-weight);         line-height: var(--typography-h3-line-height); }
+.text-subheading { font-family: var(--typography-subheading-font-family); font-size: var(--typography-subheading-font-size); font-weight: var(--typography-subheading-font-weight); line-height: var(--typography-subheading-line-height); }
+.text-body       { font-family: var(--typography-body-font-family);       font-size: var(--typography-body-font-size);       font-weight: var(--typography-body-font-weight);       line-height: var(--typography-body-line-height); }
+.text-body-sub   { font-family: var(--typography-body-sub-font-family);   font-size: var(--typography-body-sub-font-size);   font-weight: var(--typography-body-sub-font-weight);   line-height: var(--typography-body-sub-line-height); }
+.text-caption-1  { font-family: var(--typography-caption-1-font-family);  font-size: var(--typography-caption-1-font-size);  font-weight: var(--typography-caption-1-font-weight);  line-height: var(--typography-caption-1-line-height); }
+.text-caption-2  { font-family: var(--typography-caption-2-font-family);  font-size: var(--typography-caption-2-font-size);  font-weight: var(--typography-caption-2-font-weight);  line-height: var(--typography-caption-2-line-height); }
+
+/* Weight modifiers — every style comes in Light / Regular / Medium / SemiBold / Bold (as in Figma) */
+.fw-light    { font-weight: var(--font-weight-light); }
+.fw-regular  { font-weight: var(--font-weight-regular); }
+.fw-medium   { font-weight: var(--font-weight-medium); }
+.fw-semibold { font-weight: var(--font-weight-semibold); }
+.fw-bold     { font-weight: var(--font-weight-bold); }
+.fw-black    { font-weight: var(--font-weight-black); }
+
+.text-secondary { color: var(--color-text-secondary); }
+.text-tertiary  { color: var(--color-text-tertiary); }
+.text-brand     { color: var(--color-text-brand); }
+
+:focus-visible { outline: 3px solid var(--color-border-focus); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+}

@@ -1,0 +1,77 @@
+/* Layout grid
+   Mobile  (< 600px):    4 columns · 16px side margin · 20px gutter
+   Tablet  (600–1023px): 8 columns · 32px side margin · 20px gutter
+   Desktop (≥ 1024px):  12 columns · 40px side margin · 20px gutter · 1200px max content width
+   Usage: <div class="grid"><div class="col-4">…</div></div>
+   .col-N spans N columns, clamped to the columns available at the current breakpoint. */
+.grid {
+  --grid-columns: var(--grid-mobile-columns);
+  --grid-margin:  var(--grid-mobile-margin);
+  --grid-gutter:  var(--grid-mobile-gutter);
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  column-gap: var(--grid-gutter);
+  padding-inline: var(--grid-margin);
+  width: 100%;
+  margin-inline: auto;
+}
+@media (min-width: 600px) {
+  .grid { --grid-columns: var(--grid-tablet-columns); --grid-margin: var(--grid-tablet-margin); --grid-gutter: var(--grid-tablet-gutter); }
+}
+@media (min-width: 1024px) {
+  .grid {
+    --grid-columns: var(--grid-desktop-columns); --grid-margin: var(--grid-desktop-margin); --grid-gutter: var(--grid-desktop-gutter);
+    max-width: calc(var(--grid-desktop-max-width) + 2 * var(--grid-margin));
+  }
+}
+
+.col-full { grid-column: 1 / -1; }
+.col-1 { grid-column: span min(1, var(--grid-columns)); }
+.col-2 { grid-column: span min(2, var(--grid-columns)); }
+.col-3 { grid-column: span min(3, var(--grid-columns)); }
+.col-4 { grid-column: span min(4, var(--grid-columns)); }
+.col-5 { grid-column: span min(5, var(--grid-columns)); }
+.col-6 { grid-column: span min(6, var(--grid-columns)); }
+.col-7 { grid-column: span min(7, var(--grid-columns)); }
+.col-8 { grid-column: span min(8, var(--grid-columns)); }
+.col-9 { grid-column: span min(9, var(--grid-columns)); }
+.col-10 { grid-column: span min(10, var(--grid-columns)); }
+.col-11 { grid-column: span min(11, var(--grid-columns)); }
+.col-12 { grid-column: span min(12, var(--grid-columns)); }
+
+/* Tablet / desktop overrides: .col-t-N and .col-d-N */
+@media (min-width: 600px) {
+  .col-t-1 { grid-column: span 1; }
+  .col-t-2 { grid-column: span 2; }
+  .col-t-3 { grid-column: span 3; }
+  .col-t-4 { grid-column: span 4; }
+  .col-t-5 { grid-column: span 5; }
+  .col-t-6 { grid-column: span 6; }
+  .col-t-7 { grid-column: span 7; }
+  .col-t-8 { grid-column: span 8; }
+}
+@media (min-width: 1024px) {
+  .col-d-1 { grid-column: span 1; }
+  .col-d-2 { grid-column: span 2; }
+  .col-d-3 { grid-column: span 3; }
+  .col-d-4 { grid-column: span 4; }
+  .col-d-5 { grid-column: span 5; }
+  .col-d-6 { grid-column: span 6; }
+  .col-d-7 { grid-column: span 7; }
+  .col-d-8 { grid-column: span 8; }
+  .col-d-9 { grid-column: span 9; }
+  .col-d-10 { grid-column: span 10; }
+  .col-d-11 { grid-column: span 11; }
+  .col-d-12 { grid-column: span 12; }
+}
+
+/* Debug overlay: add class "grid--show" to see the columns */
+.grid--show { position: relative; }
+.grid--show::before {
+  content: ""; position: absolute; inset: 0 var(--grid-margin); pointer-events: none; z-index: 999;
+  background: repeating-linear-gradient(to left,
+    var(--color-red-alpha-10) 0,
+    var(--color-red-alpha-10) calc((100% - (var(--grid-columns) - 1) * var(--grid-gutter)) / var(--grid-columns)),
+    transparent calc((100% - (var(--grid-columns) - 1) * var(--grid-gutter)) / var(--grid-columns)),
+    transparent calc((100% - (var(--grid-columns) - 1) * var(--grid-gutter)) / var(--grid-columns) + var(--grid-gutter)));
+}

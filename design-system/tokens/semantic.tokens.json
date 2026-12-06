@@ -1,0 +1,301 @@
+{
+  "$description": "Semantic tokens: name what a value is FOR. Every value is a reference to a primitive in primitives.tokens.json. Components must use these (or component tokens), never primitives.",
+  "color": {
+    "$type": "color",
+    "brand": {
+      "primary": {
+        "$value": "{color.orange.600}",
+        "$description": "Main brand orange, CTAs, active states"
+      },
+      "primary-hover": {
+        "$value": "{color.orange.500}"
+      },
+      "primary-pressed": {
+        "$value": "{color.orange.700}"
+      },
+      "primary-depth": {
+        "$value": "{color.orange.800}",
+        "$description": "3D bottom edge under orange buttons"
+      },
+      "primary-subtle": {
+        "$value": "{color.orange.alpha.10}",
+        "$description": "Selected card background"
+      },
+      "primary-soft": {
+        "$value": "{color.orange.100}"
+      },
+      "gradient-start": {
+        "$value": "{color.yellow.500}",
+        "$description": "Splash / celebration gradient top"
+      },
+      "gradient-end": {
+        "$value": "{color.orange.500}",
+        "$description": "Splash / celebration gradient bottom"
+      }
+    },
+    "text": {
+      "primary": {
+        "$value": "{color.neutral.1100}"
+      },
+      "secondary": {
+        "$value": "{color.neutral.800}"
+      },
+      "tertiary": {
+        "$value": "{color.neutral.600}"
+      },
+      "disabled": {
+        "$value": "{color.neutral.500}"
+      },
+      "on-brand": {
+        "$value": "{color.neutral.100}",
+        "$description": "Text on orange / coloured fills"
+      },
+      "brand": {
+        "$value": "{color.orange.600}"
+      },
+      "link": {
+        "$value": "{color.orange.700}"
+      },
+      "correct": {
+        "$value": "{color.green.700}"
+      },
+      "incorrect": {
+        "$value": "{color.red.700}"
+      },
+      "brand-strong": {
+        "$value": "{color.orange.800}",
+        "$description": "Brand text on soft orange fills (badges)"
+      }
+    },
+    "bg": {
+      "page": {
+        "$value": "{color.neutral.100}"
+      },
+      "surface": {
+        "$value": "{color.neutral.100}"
+      },
+      "subtle": {
+        "$value": "{color.neutral.50}"
+      },
+      "muted": {
+        "$value": "{color.neutral.200}"
+      },
+      "disabled": {
+        "$value": "{color.neutral.200}"
+      },
+      "inverse": {
+        "$value": "{color.neutral.1100}"
+      },
+      "overlay": {
+        "$value": "{color.neutral.alpha.50}"
+      }
+    },
+    "border": {
+      "default": {
+        "$value": "{color.neutral.200}"
+      },
+      "strong": {
+        "$value": "{color.neutral.300}"
+      },
+      "brand": {
+        "$value": "{color.orange.600}"
+      },
+      "focus": {
+        "$value": "{color.blue.500}"
+      }
+    },
+    "feedback": {
+      "correct": {
+        "$value": "{color.green.600}",
+        "$description": "Correct answer — green, the universal 'right' signal"
+      },
+      "correct-depth": {
+        "$value": "{color.green.800}"
+      },
+      "correct-subtle": {
+        "$value": "{color.green.100}"
+      },
+      "incorrect": {
+        "$value": "{color.red.400}"
+      },
+      "incorrect-depth": {
+        "$value": "{color.red.700}"
+      },
+      "incorrect-subtle": {
+        "$value": "{color.red.100}"
+      },
+      "info": {
+        "$value": "{color.blue.500}"
+      },
+      "info-subtle": {
+        "$value": "{color.blue.100}"
+      },
+      "warning": {
+        "$value": "{color.status.warning.100}"
+      },
+      "error": {
+        "$value": "{color.status.error.100}"
+      },
+      "success": {
+        "$value": "{color.status.success.200}"
+      }
+    },
+    "gamification": {
+      "streak": {
+        "$value": "{color.amber.600}",
+        "$description": "Streak flame"
+      },
+      "xp": {
+        "$value": "{color.yellow.600}",
+        "$description": "XP / trophy"
+      },
+      "heart": {
+        "$value": "{color.red.400}",
+        "$description": "Lives"
+      },
+      "gem": {
+        "$value": "{color.blue.500}",
+        "$description": "Currency"
+      },
+      "pro": {
+        "$value": "{color.purple.300}",
+        "$description": "Pro / premium accent"
+      },
+      "locked": {
+        "$value": "{color.neutral.300}"
+      }
+    }
+  },
+  "typography": {
+    "$type": "typography",
+    "display": {
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.32}",
+        "fontWeight": "{font.weight.black}",
+        "lineHeight": "{font.line-height.tight}"
+      },
+      "$description": "Added: celebration / hero numbers"
+    },
+    "h1": {
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.26}",
+        "fontWeight": "{font.weight.bold}",
+        "lineHeight": "{font.line-height.snug}"
+      }
+    },
+    "h2": {
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.22}",
+        "fontWeight": "{font.weight.bold}",
+        "lineHeight": "{font.line-height.snug}"
+      }
+    },
+    "h3": {
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.20}",
+        "fontWeight": "{font.weight.semibold}",
+        "lineHeight": "{font.line-height.snug}"
+      }
+    },
+    "subheading": {
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.18}",
+        "fontWeight": "{font.weight.semibold}",
+        "lineHeight": "{font.line-height.normal}"
+      }
+    },
+    "body": {
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.16}",
+        "fontWeight": "{font.weight.regular}",
+        "lineHeight": "{font.line-height.normal}"
+      }
+    },
+    "body-sub": {
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.14}",
+        "fontWeight": "{font.weight.regular}",
+        "lineHeight": "{font.line-height.normal}"
+      }
+    },
+    "caption-1": {
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.12}",
+        "fontWeight": "{font.weight.regular}",
+        "lineHeight": "{font.line-height.normal}"
+      }
+    },
+    "caption-2": {
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.11}",
+        "fontWeight": "{font.weight.regular}",
+        "lineHeight": "{font.line-height.normal}"
+      }
+    },
+    "button": {
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.18}",
+        "fontWeight": "{font.weight.bold}",
+        "lineHeight": "{font.line-height.tight}"
+      }
+    }
+  },
+  "grid": {
+    "mobile": {
+      "columns": {
+        "$type": "number",
+        "$value": 4
+      },
+      "margin": {
+        "$type": "dimension",
+        "$value": "{space.16}"
+      },
+      "gutter": {
+        "$type": "dimension",
+        "$value": "{space.20}"
+      }
+    },
+    "tablet": {
+      "columns": {
+        "$type": "number",
+        "$value": 8
+      },
+      "margin": {
+        "$type": "dimension",
+        "$value": "{space.32}"
+      },
+      "gutter": {
+        "$type": "dimension",
+        "$value": "{space.20}"
+      }
+    },
+    "desktop": {
+      "columns": {
+        "$type": "number",
+        "$value": 12
+      },
+      "margin": {
+        "$type": "dimension",
+        "$value": "{space.40}"
+      },
+      "gutter": {
+        "$type": "dimension",
+        "$value": "{space.20}"
+      },
+      "max-width": {
+        "$type": "dimension",
+        "$value": "1200px"
+      }
+    }
+  }
+}
