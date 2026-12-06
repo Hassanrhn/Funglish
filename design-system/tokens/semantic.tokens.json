@@ -485,7 +485,7 @@
       "$value": {
         "fontFamily": "{font.family.base}",
         "fontSize": "{font.size.26}",
-        "fontWeight": "{font.weight.bold}",
+        "fontWeight": "{font.weight.extrabold}",
         "lineHeight": "{font.line-height.snug}"
       }
     },
@@ -493,7 +493,7 @@
       "$value": {
         "fontFamily": "{font.family.base}",
         "fontSize": "{font.size.22}",
-        "fontWeight": "{font.weight.bold}",
+        "fontWeight": "{font.weight.extrabold}",
         "lineHeight": "{font.line-height.snug}"
       }
     },
@@ -501,7 +501,7 @@
       "$value": {
         "fontFamily": "{font.family.base}",
         "fontSize": "{font.size.20}",
-        "fontWeight": "{font.weight.semibold}",
+        "fontWeight": "{font.weight.bold}",
         "lineHeight": "{font.line-height.snug}"
       }
     },
@@ -549,7 +549,7 @@
       "$value": {
         "fontFamily": "{font.family.base}",
         "fontSize": "{font.size.18}",
-        "fontWeight": "{font.weight.bold}",
+        "fontWeight": "{font.weight.extrabold}",
         "lineHeight": "{font.line-height.tight}"
       }
     },

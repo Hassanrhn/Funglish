@@ -420,6 +420,17 @@ timerEl.textContent = formatTimer(119);      // ۰۱:۵۹</div>
     <div class="card stack" style="justify-items:center;text-align:center"><div class="motion-demo" id="m-shake" style="background:var(--color-feedback-incorrect)">✗</div><b>لرزش — جواب غلط</b><code>shake — duration.slow — easing.standard</code><button class="btn btn--secondary" data-replay="m-shake:is-shake">پخش</button></div>
     <div class="card stack" style="justify-items:center;text-align:center;overflow:hidden"><div class="motion-demo" id="m-slide" style="background:var(--color-feedback-correct)">↑</div><b>ورود از پایین — بازخورد</b><code>slide-up — duration.base — easing.bounce</code><button class="btn btn--secondary" data-replay="m-slide:is-slide">پخش</button></div>
   </div>
+  <h2>زمان‌بندی تعامل‌ها</h2>
+  <div class="cols-3">
+    <div class="card stack" style="justify-items:center;text-align:center"><button class="btn"><span class="btn__label">فشار بده</span></button><b>فشردن دکمه</b><code dir="ltr">duration.press · 180ms</code><p class="text-body-sub text-tertiary" style="margin:0">رویه روی لبه‌ی تیره پایین می‌رود.</p></div>
+    <div class="card stack" style="justify-items:center;text-align:center"><div class="progress" style="width:100%"><div class="progress__fill" id="m-fill" style="--value:30%"></div></div><b>پر شدن نوار پیشرفت</b><code dir="ltr">duration.unlock · 320ms · ease-out</code><button class="btn btn--secondary btn--sm" id="m-fill-btn"><span class="btn__label">۲۰٪ بیشتر</span></button></div>
+    <div class="card stack" style="justify-items:center;text-align:center"><button class="level-node kind-lesson is-active" aria-label="درس فعال"><img src="../assets/icons/book.svg" alt="" width="30" height="30"></button><b>تپش گره‌ی فعال</b><code dir="ltr">duration.pulse · 1600ms · scale 1 → 1.05</code><p class="text-body-sub text-tertiary" style="margin:0">یعنی «از اینجا شروع کن».</p></div>
+  </div>
+  <ol class="rules">
+    <li>حرکت بازیگوش فقط در لحظه‌های پیشرفت: جواب، باز شدن گره، زنجیره و پایان درس؛ نه روی هر کنترل.</li>
+    <li>باز شدن گره با <code>easing.bounce</code> (کمی رد شدن از مقصد و برگشت).</li>
+    <li>با «کاهش حرکت» تپش و موج‌ها خاموش می‌شوند.</li>
+  </ol>
   <h2>توکن‌ها</h2><p>مدت و منحنی حرکت.</p>
   <div class="table-wrap"><table class="ttable" data-tokens="duration.,easing."></table></div>
 </section>
@@ -865,10 +876,10 @@ feedback.complete();          // lesson-complete</div>
 <section class="doc-page" data-page="level-node" data-group="کامپوننت‌ها" data-icon="●" data-title="گره‌ی مسیر">
   <div class="doc-eyebrow">کامپوننت‌ها</div>
   <h1 class="text-h1">گره‌ی مسیر</h1>
-  <p class="doc-lead">هر ایستگاه مسیر یادگیری: قفل، فعال (با حلقه‌ی پیشرفت)، تمام‌شده و طلایی. شش نوع درس، هر کدام با رنگ خودش؛ رنگ موضوع درس از پالت؛ و چهار تم واحد.</p>
+  <p class="doc-lead">هر ایستگاه مسیر یادگیری: قفل، فعال (با حلقه‌ی پیشرفت و تپش آرام «از اینجا شروع کن»)، تمام‌شده و طلایی. شش نوع درس، هر کدام با رنگ خودش؛ رنگ موضوع درس از پالت؛ و چهار تم واحد.</p>
   <div class="stage row level-row">
     <div><div class="state-label">قفل <code>is-locked</code></div><button class="level-node is-locked" aria-label="قفل"><img src="../assets/icons/book.svg" alt="" width="30" height="30"></button></div>
-    <div><div class="state-label">فعال <code>level-ring</code></div><div class="level-ring kind-lesson" style="--value:40"><button class="level-node kind-lesson" aria-label="درس فعال"><img src="../assets/icons/book.svg" alt="" width="30" height="30"></button></div></div>
+    <div><div class="state-label">فعال <code>level-ring + is-active</code></div><div class="level-ring kind-lesson" style="--value:40"><button class="level-node kind-lesson is-active" aria-label="درس فعال"><img src="../assets/icons/book.svg" alt="" width="30" height="30"></button></div></div>
     <div><div class="state-label">تمام‌شده</div><button class="level-node kind-lesson" aria-label="تمام‌شده"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
     <div><div class="state-label">طلایی <code>is-gold</code></div><button class="level-node is-gold" aria-label="طلایی"><img src="../assets/icons/star.svg" alt="" width="30" height="30"></button></div>
   </div>
@@ -1634,6 +1645,8 @@ if (play) {
   play.addEventListener('input', render); render();
 }
 $$('[data-toggle-rec]').forEach((b) => b.addEventListener('click', () => { const on = b.classList.toggle('is-recording'); b.setAttribute('aria-busy', on); }));
+
+$('#m-fill-btn')?.addEventListener('click', () => { const f = $('#m-fill'); const v = (parseInt(f.style.getPropertyValue('--value')) + 20) % 120; f.style.setProperty('--value', v + '%'); });
 </script>
 </body>
 </html>

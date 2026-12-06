@@ -1,6 +1,6 @@
 import { memo, useEffect, useRef, useState } from 'react';
 import { Animated, Easing, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
-import { color as c, component, motion, typography } from '../theme';
+import { color as c, component, typography } from '../theme';
 import { formatFraction } from '../utils/persian';
 import { isRTL } from '../utils/rtl';
 import { Text } from './Text';
@@ -28,7 +28,7 @@ export const ProgressBar = memo(function ProgressBar({ value, max = 1, showLabel
   const anim = useRef(new Animated.Value(ratio)).current;
 
   useEffect(() => {
-    Animated.timing(anim, { toValue: ratio, duration: motion.duration.slow, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start();
+    Animated.timing(anim, { toValue: ratio, duration: p.fillDuration, easing: Easing.bezier(...(p.fillEasing as unknown as [number, number, number, number])), useNativeDriver: true }).start();
   }, [anim, ratio]);
 
   const hidden = (isRTL ? 1 : -1) * width;

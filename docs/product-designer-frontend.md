@@ -44,7 +44,7 @@ Three layers in `design-system/tokens/`:
 2. **semantic**: meaning (`color.brand.primary`, `color.text.secondary`, `color.feedback.correct`).
 3. **components**: one token per component property (`button.md.height`, `input.border-focus`).
 
-Rules: component tokens point at semantic tokens for colour and type, and only at radius/space/depth/border-width primitives otherwise (the build fails if not). No hard-coded values in CSS or RN styles.
+Rules: component tokens point at semantic tokens for colour and type, and only at radius/space/depth/border-width/duration/easing primitives otherwise (the build fails if not). No hard-coded values in CSS or RN styles.
 
 Naming: `component.part-state` in kebab-case in JSON and CSS (`--input-border-focus`), camelCase in RN (`component.input.borderFocus`).
 
@@ -75,6 +75,17 @@ Every other component (option card, progress, stats, tab bar, word chips, quests
 - Supplied artwork is used **byte-for-byte**: no redrawing, no re-colouring unless the designer asks for a brand-colour version.
 - Only original or properly licensed artwork goes in the repo. Assets copied from another product (for example Duolingo's icons, mascots or illustrations) are not used.
 - No emoji in the UI. If an icon is missing, draw it in the set's style (flat, two-tone, rounded, token colours).
+
+## 5b. Motion and weight
+
+| Interaction | Token | Value |
+|---|---|---|
+| Button / tile press (face drops onto the depth edge) | `button.press-duration` → `duration.press` | 180ms, `easing.standard` |
+| Progress bar fill, node unlock | `progress-bar.fill-duration`, `level-node.unlock-duration` → `duration.unlock` | 320ms, `easing.ease-out` |
+| Active path node pulse ("start here") | `level-node.pulse-duration`, `level-node.pulse-scale` | 1600ms loop, scale 1 → 1.05 |
+
+- Only the active node pulses; the pulse stops while pressed and when Reduce Motion is on (CSS `prefers-reduced-motion`, RN `AccessibilityInfo.isReduceMotionEnabled`).
+- Headings h1/h2 and button labels use weight 800 (ExtraBold); h3 uses 700.
 
 ## 6. Accessibility
 

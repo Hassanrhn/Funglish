@@ -426,7 +426,10 @@ export const tokens = {
     instant: 80,
     fast: 150,
     base: 250,
-    slow: 400
+    slow: 400,
+    press: 180,
+    unlock: 320,
+    pulse: 1600
   },
   easing: {
     standard: [
@@ -446,6 +449,12 @@ export const tokens = {
       0,
       1,
       1
+    ],
+    easeOut: [
+      0,
+      0,
+      0.2,
+      1
     ]
   },
   typography: {
@@ -455,17 +464,17 @@ export const tokens = {
       lineHeight: 42
     },
     h1: {
-      fontFamily: "Peyda-Bold",
+      fontFamily: "Peyda-ExtraBold",
       fontSize: 26,
       lineHeight: 38
     },
     h2: {
-      fontFamily: "Peyda-Bold",
+      fontFamily: "Peyda-ExtraBold",
       fontSize: 22,
       lineHeight: 32
     },
     h3: {
-      fontFamily: "Peyda-SemiBold",
+      fontFamily: "Peyda-Bold",
       fontSize: 20,
       lineHeight: 29
     },
@@ -495,7 +504,7 @@ export const tokens = {
       lineHeight: 18
     },
     button: {
-      fontFamily: "Peyda-Bold",
+      fontFamily: "Peyda-ExtraBold",
       fontSize: 18,
       lineHeight: 23
     },
@@ -531,7 +540,7 @@ export const tokens = {
       gap: 8,
       iconSize: 20,
       typography: {
-        fontFamily: "Peyda-Bold",
+        fontFamily: "Peyda-ExtraBold",
         fontSize: 18,
         lineHeight: 23
       }
@@ -542,7 +551,7 @@ export const tokens = {
       gap: 12,
       iconSize: 24,
       typography: {
-        fontFamily: "Peyda-Bold",
+        fontFamily: "Peyda-ExtraBold",
         fontSize: 18,
         lineHeight: 23
       }
@@ -582,7 +591,8 @@ export const tokens = {
       bg: "#FF6D00",
       depth: "#B24C00",
       text: "#FFFFFF"
-    }
+    },
+    pressDuration: 180
   },
   optionCard: {
     radius: 16,
@@ -609,7 +619,14 @@ export const tokens = {
     radius: 999,
     track: "#EBEBEB",
     fill: "#FF6D00",
-    shine: "#FF852A"
+    shine: "#FF852A",
+    fillDuration: 320,
+    fillEasing: [
+      0,
+      0,
+      0.2,
+      1
+    ]
   },
   input: {
     height: 48,
@@ -643,7 +660,7 @@ export const tokens = {
     otpCellSize: 52,
     otpGap: 8,
     otpTypography: {
-      fontFamily: "Peyda-Bold",
+      fontFamily: "Peyda-ExtraBold",
       fontSize: 22,
       lineHeight: 32
     }
@@ -745,7 +762,10 @@ export const tokens = {
         bg: "#4887D8",
         depth: "#255FAB"
       }
-    }
+    },
+    pulseScale: 1.05,
+    pulseDuration: 1600,
+    unlockDuration: 320
   },
   sectionHeader: {
     radius: 16,
@@ -843,7 +863,7 @@ export const tokens = {
   },
   screenHeader: {
     typography: {
-      fontFamily: "Peyda-Bold",
+      fontFamily: "Peyda-ExtraBold",
       fontSize: 22,
       lineHeight: 32
     },

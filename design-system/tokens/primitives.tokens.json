@@ -693,6 +693,18 @@
     },
     "slow": {
       "$value": "400ms"
+    },
+    "press": {
+      "$value": "180ms",
+      "$description": "Button / tile press-down (the chunky edge collapsing)."
+    },
+    "unlock": {
+      "$value": "320ms",
+      "$description": "Progress-bar fill and path-node unlock."
+    },
+    "pulse": {
+      "$value": "1600ms",
+      "$description": "One cycle of the active path-node pulse."
     }
   },
   "easing": {
@@ -720,6 +732,15 @@
         1,
         1
       ]
+    },
+    "ease-out": {
+      "$value": [
+        0,
+        0,
+        0.2,
+        1
+      ],
+      "$description": "Progress fill on increment."
     }
   },
   "breakpoint": {

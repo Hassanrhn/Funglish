@@ -203,6 +203,9 @@
   "duration.fast": "150ms",
   "duration.base": "250ms",
   "duration.slow": "400ms",
+  "duration.press": "180ms",
+  "duration.unlock": "320ms",
+  "duration.pulse": "1600ms",
   "easing.standard": [
     0.2,
     0,
@@ -219,6 +222,12 @@
     0.4,
     0,
     1,
+    1
+  ],
+  "easing.ease-out": [
+    0,
+    0,
+    0.2,
     1
   ],
   "breakpoint.tablet": "600px",
@@ -356,7 +365,7 @@
       "sans-serif"
     ],
     "fontSize": "26px",
-    "fontWeight": 700,
+    "fontWeight": 800,
     "lineHeight": 1.45
   },
   "typography.h2": {
@@ -367,7 +376,7 @@
       "sans-serif"
     ],
     "fontSize": "22px",
-    "fontWeight": 700,
+    "fontWeight": 800,
     "lineHeight": 1.45
   },
   "typography.h3": {
@@ -378,7 +387,7 @@
       "sans-serif"
     ],
     "fontSize": "20px",
-    "fontWeight": 600,
+    "fontWeight": 700,
     "lineHeight": 1.45
   },
   "typography.subheading": {
@@ -444,7 +453,7 @@
       "sans-serif"
     ],
     "fontSize": "18px",
-    "fontWeight": 700,
+    "fontWeight": 800,
     "lineHeight": 1.3
   },
   "typography.label": {
@@ -509,7 +518,7 @@
       "sans-serif"
     ],
     "fontSize": "18px",
-    "fontWeight": 700,
+    "fontWeight": 800,
     "lineHeight": 1.3
   },
   "button.lg.height": "56px",
@@ -524,7 +533,7 @@
       "sans-serif"
     ],
     "fontSize": "18px",
-    "fontWeight": 700,
+    "fontWeight": 800,
     "lineHeight": 1.3
   },
   "button.on-solid": "#FFFFFF",
@@ -549,6 +558,7 @@
   "button.active.bg": "#FF6D00",
   "button.active.depth": "#B24C00",
   "button.active.text": "#FFFFFF",
+  "button.press-duration": "180ms",
   "option-card.radius": "16px",
   "option-card.padding": "16px",
   "option-card.gap": "12px",
@@ -572,6 +582,13 @@
   "progress-bar.track": "#EBEBEB",
   "progress-bar.fill": "#FF6D00",
   "progress-bar.shine": "#FF852A",
+  "progress-bar.fill-duration": "320ms",
+  "progress-bar.fill-easing": [
+    0,
+    0,
+    0.2,
+    1
+  ],
   "input.height": "48px",
   "input.radius": "12px",
   "input.padding-x": "16px",
@@ -622,7 +639,7 @@
       "sans-serif"
     ],
     "fontSize": "22px",
-    "fontWeight": 700,
+    "fontWeight": 800,
     "lineHeight": 1.45
   },
   "feedback-sheet.padding": "16px",
@@ -698,6 +715,9 @@
   "level-node.kind.practice.depth": "#255501",
   "level-node.kind.review.bg": "#4887D8",
   "level-node.kind.review.depth": "#255FAB",
+  "level-node.pulse-scale": 1.05,
+  "level-node.pulse-duration": "1600ms",
+  "level-node.unlock-duration": "320ms",
   "section-header.radius": "16px",
   "section-header.padding": "16px",
   "section-header.depth": "4px",
@@ -788,7 +808,7 @@
       "sans-serif"
     ],
     "fontSize": "22px",
-    "fontWeight": 700,
+    "fontWeight": 800,
     "lineHeight": 1.45
   },
   "screen-header.subtitle-typography": {

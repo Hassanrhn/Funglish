@@ -201,9 +201,13 @@
   --duration-fast: 150ms;
   --duration-base: 250ms;
   --duration-slow: 400ms;
+  --duration-press: 180ms;
+  --duration-unlock: 320ms;
+  --duration-pulse: 1600ms;
   --easing-standard: cubic-bezier(0.2, 0, 0, 1);
   --easing-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
   --easing-exit: cubic-bezier(0.4, 0, 1, 1);
+  --easing-ease-out: cubic-bezier(0, 0, 0.2, 1);
   --breakpoint-tablet: 600px;
   --breakpoint-desktop: 1024px;
 
@@ -328,15 +332,15 @@
   --typography-display-line-height: var(--font-line-height-tight);
   --typography-h1-font-family: var(--font-family-base);
   --typography-h1-font-size: var(--font-size-26);
-  --typography-h1-font-weight: var(--font-weight-bold);
+  --typography-h1-font-weight: var(--font-weight-extrabold);
   --typography-h1-line-height: var(--font-line-height-snug);
   --typography-h2-font-family: var(--font-family-base);
   --typography-h2-font-size: var(--font-size-22);
-  --typography-h2-font-weight: var(--font-weight-bold);
+  --typography-h2-font-weight: var(--font-weight-extrabold);
   --typography-h2-line-height: var(--font-line-height-snug);
   --typography-h3-font-family: var(--font-family-base);
   --typography-h3-font-size: var(--font-size-20);
-  --typography-h3-font-weight: var(--font-weight-semibold);
+  --typography-h3-font-weight: var(--font-weight-bold);
   --typography-h3-line-height: var(--font-line-height-snug);
   --typography-subheading-font-family: var(--font-family-base);
   --typography-subheading-font-size: var(--font-size-18);
@@ -360,7 +364,7 @@
   --typography-caption-2-line-height: var(--font-line-height-normal);
   --typography-button-font-family: var(--font-family-base);
   --typography-button-font-size: var(--font-size-18);
-  --typography-button-font-weight: var(--font-weight-bold);
+  --typography-button-font-weight: var(--font-weight-extrabold);
   --typography-button-line-height: var(--font-line-height-tight);
   --typography-label-font-family: var(--font-family-base);
   --typography-label-font-size: var(--font-size-14);
@@ -431,6 +435,7 @@
   --button-active-bg: var(--color-brand-primary);
   --button-active-depth: var(--color-brand-primary-depth);
   --button-active-text: var(--color-text-on-brand);
+  --button-press-duration: var(--duration-press);
   --option-card-radius: var(--radius-lg);
   --option-card-padding: var(--space-16);
   --option-card-gap: var(--space-12);
@@ -454,6 +459,8 @@
   --progress-bar-track: var(--color-bg-muted);
   --progress-bar-fill: var(--color-brand-primary);
   --progress-bar-shine: var(--color-brand-primary-hover);
+  --progress-bar-fill-duration: var(--duration-unlock);
+  --progress-bar-fill-easing: var(--easing-ease-out);
   --input-height: 48px;
   --input-radius: var(--radius-md);
   --input-padding-x: var(--space-16);
@@ -552,6 +559,9 @@
   --level-node-kind-practice-depth: var(--color-lesson-green-depth);
   --level-node-kind-review-bg: var(--color-lesson-navy-base);
   --level-node-kind-review-depth: var(--color-lesson-navy-depth);
+  --level-node-pulse-scale: 1.05;
+  --level-node-pulse-duration: var(--duration-pulse);
+  --level-node-unlock-duration: var(--duration-unlock);
   --section-header-radius: var(--radius-lg);
   --section-header-padding: var(--space-16);
   --section-header-depth: var(--depth-md);

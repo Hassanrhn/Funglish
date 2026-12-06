@@ -1,5 +1,5 @@
-import { memo } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { memo, useEffect, useRef } from 'react';
+import { AccessibilityInfo, Animated, Easing, StyleSheet, View } from 'react-native';
 import { color, component, type UnitTheme } from '../theme';
 import { Icon, type IconName } from '../icons/Icon';
 import { DepthPressable } from './DepthPressable';
@@ -34,6 +34,23 @@ export const LevelNode = memo(function LevelNode({ kind = 'lesson', state, theme
     : state === 'gold' ? { bg: ln.goldBg, edge: ln.goldDepth }
     : { bg: t.base, edge: t.depth };
   const size = ln.size;
+  // Active node breathes (scale 1 → pulseScale) to say "start here"; off when Reduce Motion is on.
+  const pulse = useRef(new Animated.Value(1)).current;
+  useEffect(() => {
+    if (state !== 'active') return;
+    let loop: Animated.CompositeAnimation | undefined;
+    let cancelled = false;
+    AccessibilityInfo.isReduceMotionEnabled().then((reduce) => {
+      if (reduce || cancelled) return;
+      const half = { duration: ln.pulseDuration / 2, easing: Easing.inOut(Easing.ease), useNativeDriver: true };
+      loop = Animated.loop(Animated.sequence([
+        Animated.timing(pulse, { toValue: ln.pulseScale, ...half }),
+        Animated.timing(pulse, { toValue: 1, ...half }),
+      ]));
+      loop.start();
+    });
+    return () => { cancelled = true; loop?.stop(); pulse.setValue(1); };
+  }, [state, pulse]);
   const node = (
     <DepthPressable
       onPress={onPress}
@@ -52,10 +69,11 @@ export const LevelNode = memo(function LevelNode({ kind = 'lesson', state, theme
         muted={state === 'locked'} />
     </DepthPressable>
   );
-  if (state !== 'active' || !progress) return node;
+  const animated = <Animated.View style={{ transform: [{ scale: pulse }] }}>{node}</Animated.View>;
+  if (state !== 'active' || !progress) return animated;
   return (
     <ProgressRing value={progress.value} max={progress.max} size={size + 22} stroke={ln.ringWidth + 4} color={t.base}>
-      <View style={styles.ringInner}>{node}</View>
+      <View style={styles.ringInner}>{animated}</View>
     </ProgressRing>
   );
 });

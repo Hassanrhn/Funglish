@@ -46,7 +46,7 @@ npm run tokens       # after editing design-system/tokens/*.json
 | Icons, Volume | `Icon`, `IconButton`, `SoundToggle` | original artwork, 65 icons: the Figma-kit shapes, illustrations that replace emoji (faces, family, food, transport, books, celebrate …), `alert`, and the Google / Apple marks for social sign-in |
 | Header Counter | `StatChip` | streak, xp, heart, gem, inactive |
 | Context Bar (Map/Lesson/Prize/Popup/Headline) | `ContextBar` | one component, five arrangements |
-| Progress Bar (0–100%, with text) | `ProgressBar` | animated, highlight stripe, RTL fill |
+| Progress Bar (0–100%, with text) | `ProgressBar` | animated (320ms ease-out, `progressBar.fillDuration/fillEasing`), highlight stripe, RTL fill |
 | Progress Ring | `ProgressRing` | also wraps the active path node |
 | Bottom Nav, Bottom Nav Button, Menu | `TabBar`, `TabButton` | icon tabs with an active square |
 | Bottom Nav (Action, Unavailable, Success …) | `LessonFooter` | idle, ready, correct, warning (amber: accepted but pay attention), incorrect, detail text |
@@ -55,7 +55,7 @@ npm run tokens       # after editing design-system/tokens/*.json
 | (web) Option card | `OptionCard` | pop / shake feedback |
 | Record Audio | `RecordButton` | animated waveform |
 | Section Header | `SectionHeader` | unit themes: orange, green, blue, purple |
-| Level, Level Icon | `LevelNode` | locked, active (+ring), complete, gold; 6 kinds, each with its own colour (`component.levelNode.kind.*`); `theme` (unit) or `color` (subject, any `color.lesson.*`: orange, blue, purple, pink, green, navy, red, amber, lime) |
+| Level, Level Icon | `LevelNode` | locked, active (+ring, pulses 1 → 1.05 over 1.6s; off with Reduce Motion), complete, gold; 6 kinds, each with its own colour (`component.levelNode.kind.*`); `theme` (unit) or `color` (subject, any `color.lesson.*`: orange, blue, purple, pink, green, navy, red, amber, lime) |
 | Start Tooltip, Tooltip | `LessonTooltip`, `StartBubble`, `Arrow` | `arrow` up (default) · down · none; `locked` |
 | Chests | `Chest` | bronze, silver, gold × open |
 | Tasks, Special Task | `QuestCard`, `ChallengeCard` | grouped placement (top, middle, bottom) |

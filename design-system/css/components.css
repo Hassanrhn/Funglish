@@ -31,7 +31,7 @@
   font-size: var(--_fs); font-weight: var(--_fw); line-height: var(--_lh);
   white-space: nowrap;
   cursor: pointer;
-  transition: transform var(--duration-instant) var(--easing-standard), box-shadow var(--duration-instant) var(--easing-standard);
+  transition: transform var(--button-press-duration) var(--easing-standard), box-shadow var(--button-press-duration) var(--easing-standard);
   -webkit-tap-highlight-color: transparent;
   user-select: none;
 }
@@ -116,7 +116,7 @@
   width: var(--value, 0%);
   border-radius: inherit;
   background: var(--progress-bar-fill);
-  transition: width var(--duration-slow) var(--easing-bounce);
+  transition: width var(--progress-bar-fill-duration) var(--progress-bar-fill-easing);
 }
 .progress__fill::after { /* highlight stripe */
   content: ""; position: absolute; inset-inline: var(--space-8); top: 25%; height: 25%;
@@ -460,3 +460,10 @@
 :is(.level-node, .level-ring).lesson-red.lesson-red { --_base: var(--color-lesson-red-base); --_depth: var(--color-lesson-red-depth); }
 :is(.level-node, .level-ring).lesson-amber.lesson-amber { --_base: var(--color-lesson-amber-base); --_depth: var(--color-lesson-amber-depth); }
 :is(.level-node, .level-ring).lesson-lime.lesson-lime { --_base: var(--color-lesson-lime-base); --_depth: var(--color-lesson-lime-depth); }
+
+/* ── Motion: press timing for other pressables, active path-node pulse ── */
+.word-chip, .choice-tile, .level-node, .course-tile__face, .record-btn, .option-card { transition: transform var(--button-press-duration) var(--easing-standard), box-shadow var(--button-press-duration) var(--easing-standard); }
+.level-node.is-active { animation: node-pulse var(--level-node-pulse-duration) ease-in-out infinite; }
+.level-node.is-active:active { animation: none; }
+@keyframes node-pulse { 0%, 100% { scale: 1; } 50% { scale: var(--level-node-pulse-scale); } }
+@media (prefers-reduced-motion: reduce) { .level-node.is-active { animation: none; } }

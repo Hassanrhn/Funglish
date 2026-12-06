@@ -6,7 +6,7 @@ How to keep working on Funglish in any editor or AI assistant. Read this first, 
 
 - Persian, right-to-left UI. Every number shown to the user is in Persian digits (`toPersianDigits` on the web; the RN `<Text>` converts automatically). English learning content (answers, word chips, phone numbers, OTP) is left-to-right.
 - Font: Peyda only. Light mode only.
-- **No hard-coded values.** Colours, sizes, radii, spacing and type come from tokens. Component tokens may only point at semantic tokens (colour/type) or at radius, space, depth and border-width primitives; the build fails otherwise.
+- **No hard-coded values.** Colours, sizes, radii, spacing and type come from tokens. Component tokens may only point at semantic tokens (colour/type) or at radius, space, depth, border-width, duration and easing primitives; the build fails otherwise.
 - Brand orange `#FF6D00` = brand and the main action. Green = correct, red = wrong, amber `#FF9600` = warning / pay attention. Never use orange for "correct".
 - No emoji in the UI: use icons from `mobile/src/icons/Icon.tsx` (draw a new one in the same style if needed).
 - Every input has a placeholder. Focused inputs and active buttons use the brand orange. Buttons and inputs have 12px corners (never pill-shaped).

@@ -120,6 +120,6 @@ writeFileSync(join(root, '..', 'mobile', 'src', 'theme', 'tokens.ts'),
 // Guard the layering rule: components may only reference semantic (or other component) tokens.
 const leaks = Object.entries(tokens).filter(([, t]) => t.layer === 'components' && typeof t.value === 'string'
   && REF.test(t.value) && tokens[t.value.match(REF)[1]].layer === 'primitives'
-  && !/^(radius|space|depth|border-width)\./.test(t.value.match(REF)[1]));
+  && !/^(radius|space|depth|border-width|duration|easing)\./.test(t.value.match(REF)[1]));
 if (leaks.length) { console.error('Component tokens referencing colour/type primitives directly:', leaks.map(([p]) => p)); process.exit(1); }
 console.log(`Built ${Object.keys(tokens).length} tokens → build/tokens.css, tokens.resolved.json, tokens.js, mobile/src/theme/tokens.ts`);
