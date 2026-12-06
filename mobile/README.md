@@ -43,7 +43,7 @@ npm run tokens       # after editing design-system/tokens/*.json
 | Figma component | Code | Notes |
 |---|---|---|
 | Button (Primary/Secondary × Active × Icon) | `Button` | + accent (filled blue, Figma "Button-Secondary"), correct, incorrect, ghost ("Secondary-Text"), `size="sm"`, `tint` |
-| Icons, Volume | `Icon`, `IconButton`, `SoundToggle` | original artwork, 38 icons (incl. talk, mission, chest, face, calendar) |
+| Icons, Volume | `Icon`, `IconButton`, `SoundToggle` | original artwork, 38 icons in the shapes of the Figma kit (incl. talk, mission, chest, face, challenge) |
 | Header Counter | `StatChip` | streak, xp, heart, gem, inactive |
 | Context Bar (Map/Lesson/Prize/Popup/Headline) | `ContextBar` | one component, five arrangements |
 | Progress Bar (0–100%, with text) | `ProgressBar` | animated, highlight stripe, RTL fill |

@@ -21,7 +21,7 @@ export type ChallengeCardProps = {
 export const ChallengeCard = memo(function ChallengeCard({ title, value, max, timeLeft }: ChallengeCardProps) {
   return (
     <View style={styles.card} accessible accessibilityLabel={`${title}، ${formatFraction(value, max)}، ${timeLeft}`}>
-      <Icon name="target" size={48} color={cc.text} />
+      <Icon name="challenge" size={48} />
       <View style={styles.body}>
         <View style={styles.row}>
           <Text variant="subheading" weight="bold" color={cc.text} style={styles.flex}>{title}</Text>
@@ -31,7 +31,7 @@ export const ChallengeCard = memo(function ChallengeCard({ title, value, max, ti
           <Icon name="timer" size={16} color={cc.text} />
           <Text variant="caption1" color={cc.text}>{timeLeft}</Text>
         </View>
-        <ProgressBar value={value} max={max} fill={cc.border} height={12} />
+        <ProgressBar value={value} max={max} fill={cc.fill} height={12} />
       </View>
     </View>
   );

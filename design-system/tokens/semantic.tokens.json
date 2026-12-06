@@ -217,6 +217,19 @@
       "locked-depth": {
         "$type": "color",
         "$value": "{color.neutral.400}"
+      },
+      "challenge": {
+        "$value": "{color.pink.500}",
+        "$description": "Monthly challenge badge and card."
+      },
+      "challenge-light": {
+        "$value": "{color.pink.300}"
+      },
+      "challenge-depth": {
+        "$value": "{color.pink.700}"
+      },
+      "challenge-subtle": {
+        "$value": "{color.pink.100}"
       }
     },
     "reward": {

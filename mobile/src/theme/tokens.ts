@@ -129,6 +129,17 @@ export const tokens = {
         "50": "#CE82FF80"
       }
     },
+    pink: {
+      "100": "#FFE0F0",
+      "200": "#FFC2E2",
+      "300": "#F99BCB",
+      "400": "#F06AB0",
+      "500": "#E0409A",
+      "600": "#C82A85",
+      "700": "#A3166B",
+      "800": "#7E0D53",
+      "900": "#5A073B"
+    },
     navy: {
       "100": "#DAE7F7",
       "200": "#B6CFEF",
@@ -185,7 +196,8 @@ export const tokens = {
       red: "#FF5310",
       peach: "#FFCF7B",
       green: "#44C67F",
-      white: "#FFFFFF"
+      white: "#FFFFFF",
+      orange: "#FF6D00"
     },
     brand: {
       primary: "#FF6D00",
@@ -256,7 +268,11 @@ export const tokens = {
       freezeSubtle: "#D2EFFD",
       proSubtle: "#EFD5FF",
       proDepth: "#AF32FF",
-      lockedDepth: "#C3C3C3"
+      lockedDepth: "#C3C3C3",
+      challenge: "#E0409A",
+      challengeLight: "#F99BCB",
+      challengeDepth: "#A3166B",
+      challengeSubtle: "#FFE0F0"
     },
     reward: {
       bronze: "#D98000",
@@ -624,9 +640,10 @@ export const tokens = {
     doneTitle: "#1CB0F6"
   },
   challengeCard: {
-    bg: "#EFD5FF",
-    border: "#CE82FF",
-    text: "#AF32FF"
+    bg: "#FFE0F0",
+    border: "#F99BCB",
+    text: "#A3166B",
+    fill: "#E0409A"
   },
   statCard: {
     radius: 12,

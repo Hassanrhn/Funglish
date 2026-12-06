@@ -34,7 +34,7 @@ const TABS = [
   { key: 'pro', icon: 'pro', label: 'فانگلیش پرو' }, { key: 'more', icon: 'more', label: 'بیشتر' },
 ] as const;
 const GOALS = [
-  { key: 'work', icon: 'practice', label: 'کار و شغل' }, { key: 'study', icon: 'calendar', label: 'تحصیل و مهاجرت' },
+  { key: 'work', icon: 'practice', label: 'کار و شغل' }, { key: 'study', icon: 'mission', label: 'تحصیل و مهاجرت' },
   { key: 'travel', icon: 'talk', label: 'سفر' }, { key: 'fun', icon: 'volume', label: 'فیلم و موسیقی' },
   { key: 'brain', icon: 'target', label: 'تمرین ذهن' },
 ] as const;

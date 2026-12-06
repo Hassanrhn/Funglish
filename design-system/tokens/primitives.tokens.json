@@ -321,6 +321,35 @@
         }
       }
     },
+    "pink": {
+      "100": {
+        "$value": "#FFE0F0"
+      },
+      "200": {
+        "$value": "#FFC2E2"
+      },
+      "300": {
+        "$value": "#F99BCB"
+      },
+      "400": {
+        "$value": "#F06AB0"
+      },
+      "500": {
+        "$value": "#E0409A"
+      },
+      "600": {
+        "$value": "#C82A85"
+      },
+      "700": {
+        "$value": "#A3166B"
+      },
+      "800": {
+        "$value": "#7E0D53"
+      },
+      "900": {
+        "$value": "#5A073B"
+      }
+    },
     "navy": {
       "100": {
         "$value": "#DAE7F7"
@@ -466,6 +495,10 @@
       "white": {
         "$type": "color",
         "$value": "#FFFFFF"
+      },
+      "orange": {
+        "$value": "#FF6D00",
+        "$description": "Host only (Fan, the F mascot)."
       }
     }
   },

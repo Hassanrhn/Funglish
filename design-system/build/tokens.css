@@ -98,6 +98,15 @@
   --color-purple-1000: #400069;
   --color-purple-alpha-10: #CE82FF1A;
   --color-purple-alpha-50: #CE82FF80;
+  --color-pink-100: #FFE0F0;
+  --color-pink-200: #FFC2E2;
+  --color-pink-300: #F99BCB;
+  --color-pink-400: #F06AB0;
+  --color-pink-500: #E0409A;
+  --color-pink-600: #C82A85;
+  --color-pink-700: #A3166B;
+  --color-pink-800: #7E0D53;
+  --color-pink-900: #5A073B;
   --color-navy-100: #DAE7F7;
   --color-navy-200: #B6CFEF;
   --color-navy-300: #91B7E8;
@@ -138,6 +147,7 @@
   --color-character-peach: #FFCF7B;
   --color-character-green: #44C67F;
   --color-character-white: #FFFFFF;
+  --color-character-orange: #FF6D00;
   --font-family-base: Peyda, Tahoma, system-ui, sans-serif;
   --font-weight-thin: 100;
   --font-weight-extralight: 200;
@@ -257,6 +267,10 @@
   --color-gamification-pro-subtle: var(--color-purple-100);
   --color-gamification-pro-depth: var(--color-purple-500);
   --color-gamification-locked-depth: var(--color-neutral-400);
+  --color-gamification-challenge: var(--color-pink-500);
+  --color-gamification-challenge-light: var(--color-pink-300);
+  --color-gamification-challenge-depth: var(--color-pink-700);
+  --color-gamification-challenge-subtle: var(--color-pink-100);
   --color-reward-bronze: var(--color-amber-700);
   --color-reward-bronze-depth: var(--color-amber-900);
   --color-reward-silver: var(--color-neutral-400);
@@ -469,9 +483,10 @@
   --quest-card-done-border: var(--color-gamification-gem);
   --quest-card-title: var(--color-text-primary);
   --quest-card-done-title: var(--color-gamification-gem);
-  --challenge-card-bg: var(--color-gamification-pro-subtle);
-  --challenge-card-border: var(--color-gamification-pro);
-  --challenge-card-text: var(--color-gamification-pro-depth);
+  --challenge-card-bg: var(--color-gamification-challenge-subtle);
+  --challenge-card-border: var(--color-gamification-challenge-light);
+  --challenge-card-text: var(--color-gamification-challenge-depth);
+  --challenge-card-fill: var(--color-gamification-challenge);
   --stat-card-radius: var(--radius-md);
   --stat-card-padding: var(--space-12);
   --stat-card-border: var(--color-border-default);

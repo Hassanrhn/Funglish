@@ -553,15 +553,19 @@
   "challenge-card": {
     "bg": {
       "$type": "color",
-      "$value": "{color.gamification.pro-subtle}"
+      "$value": "{color.gamification.challenge-subtle}"
     },
     "border": {
       "$type": "color",
-      "$value": "{color.gamification.pro}"
+      "$value": "{color.gamification.challenge-light}"
     },
     "text": {
       "$type": "color",
-      "$value": "{color.gamification.pro-depth}"
+      "$value": "{color.gamification.challenge-depth}"
+    },
+    "fill": {
+      "$type": "color",
+      "$value": "{color.gamification.challenge}"
     }
   },
   "stat-card": {
