@@ -108,6 +108,10 @@
         "$type": "color",
         "$value": "{color.text.disabled}"
       }
+    },
+    "height-sm": {
+      "$type": "dimension",
+      "$value": "40px"
     }
   },
   "option-card": {
@@ -149,7 +153,7 @@
     },
     "selected-bg": {
       "$type": "color",
-      "$value": "{color.brand.primary-subtle}"
+      "$value": "{color.brand.primary-soft}"
     },
     "selected-border": {
       "$type": "color",
@@ -316,6 +320,360 @@
     "text": {
       "$type": "color",
       "$value": "{color.text.brand-strong}"
+    }
+  },
+  "icon-button": {
+    "size": {
+      "$type": "dimension",
+      "$value": "40px"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.full}"
+    },
+    "icon": {
+      "$type": "color",
+      "$value": "{color.text.tertiary}"
+    }
+  },
+  "word-chip": {
+    "height": {
+      "$type": "dimension",
+      "$value": "44px"
+    },
+    "padding-x": {
+      "$type": "dimension",
+      "$value": "{space.12}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.md}"
+    },
+    "depth": {
+      "$type": "dimension",
+      "$value": "{depth.sm}"
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "{color.bg.surface}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.border.default}"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{color.text.primary}"
+    },
+    "placeholder": {
+      "$type": "color",
+      "$value": "{color.bg.muted}"
+    },
+    "typography": {
+      "$type": "typography",
+      "$value": "{typography.body}"
+    }
+  },
+  "answer-line": {
+    "color": {
+      "$type": "color",
+      "$value": "{color.border.default}"
+    },
+    "row-height": {
+      "$type": "dimension",
+      "$value": "56px"
+    }
+  },
+  "context-bar": {
+    "height": {
+      "$type": "dimension",
+      "$value": "56px"
+    },
+    "padding-x": {
+      "$type": "dimension",
+      "$value": "{space.16}"
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "{color.bg.page}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.border.default}"
+    }
+  },
+  "tab-bar": {
+    "height": {
+      "$type": "dimension",
+      "$value": "64px"
+    },
+    "item-size": {
+      "$type": "dimension",
+      "$value": "48px"
+    },
+    "item-radius": {
+      "$type": "dimension",
+      "$value": "{radius.md}"
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "{color.bg.page}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.border.default}"
+    },
+    "active-bg": {
+      "$type": "color",
+      "$value": "{color.brand.primary-soft}"
+    },
+    "active-border": {
+      "$type": "color",
+      "$value": "{color.brand.primary}"
+    }
+  },
+  "level-node": {
+    "size": {
+      "$type": "dimension",
+      "$value": "72px"
+    },
+    "depth": {
+      "$type": "dimension",
+      "$value": "{depth.lg}"
+    },
+    "ring-width": {
+      "$type": "dimension",
+      "$value": "{border-width.thick}"
+    },
+    "locked-bg": {
+      "$type": "color",
+      "$value": "{color.gamification.locked}"
+    },
+    "locked-depth": {
+      "$type": "color",
+      "$value": "{color.gamification.locked-depth}"
+    },
+    "gold-bg": {
+      "$type": "color",
+      "$value": "{color.reward.gold}"
+    },
+    "gold-depth": {
+      "$type": "color",
+      "$value": "{color.reward.gold-depth}"
+    },
+    "icon": {
+      "$type": "color",
+      "$value": "{color.text.on-brand}"
+    }
+  },
+  "section-header": {
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.lg}"
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.16}"
+    },
+    "depth": {
+      "$type": "dimension",
+      "$value": "{depth.md}"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{color.text.on-brand}"
+    }
+  },
+  "tooltip": {
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.lg}"
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.16}"
+    },
+    "arrow": {
+      "$type": "dimension",
+      "$value": "10px"
+    }
+  },
+  "quest-card": {
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.lg}"
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.16}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.12}"
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "{color.bg.surface}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.border.default}"
+    },
+    "done-bg": {
+      "$type": "color",
+      "$value": "{color.gamification.gem-subtle}"
+    },
+    "done-border": {
+      "$type": "color",
+      "$value": "{color.gamification.gem}"
+    },
+    "title": {
+      "$type": "color",
+      "$value": "{color.text.primary}"
+    },
+    "done-title": {
+      "$type": "color",
+      "$value": "{color.gamification.gem}"
+    }
+  },
+  "challenge-card": {
+    "bg": {
+      "$type": "color",
+      "$value": "{color.gamification.pro-subtle}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.gamification.pro}"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{color.gamification.pro-depth}"
+    }
+  },
+  "stat-card": {
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.md}"
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.12}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.border.default}"
+    },
+    "value": {
+      "$type": "typography",
+      "$value": "{typography.number}"
+    },
+    "label": {
+      "$type": "color",
+      "$value": "{color.text.tertiary}"
+    }
+  },
+  "day-tracker": {
+    "dot": {
+      "$type": "dimension",
+      "$value": "28px"
+    },
+    "done": {
+      "$type": "color",
+      "$value": "{color.gamification.streak}"
+    },
+    "frozen": {
+      "$type": "color",
+      "$value": "{color.gamification.freeze}"
+    },
+    "empty": {
+      "$type": "color",
+      "$value": "{color.bg.muted}"
+    },
+    "today-text": {
+      "$type": "color",
+      "$value": "{color.gamification.streak}"
+    }
+  },
+  "progress-ring": {
+    "size": {
+      "$type": "dimension",
+      "$value": "80px"
+    },
+    "stroke": {
+      "$type": "dimension",
+      "$value": "6px"
+    },
+    "track": {
+      "$type": "color",
+      "$value": "{color.bg.muted}"
+    },
+    "fill": {
+      "$type": "color",
+      "$value": "{color.brand.primary}"
+    }
+  },
+  "speech-bubble": {
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.lg}"
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.12}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.border.default}"
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "{color.bg.surface}"
+    },
+    "underline": {
+      "$type": "color",
+      "$value": "{color.border.strong}"
+    }
+  },
+  "course-tile": {
+    "size": {
+      "$type": "dimension",
+      "$value": "72px"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.md}"
+    },
+    "selected-border": {
+      "$type": "color",
+      "$value": "{color.brand.primary}"
+    },
+    "selected-bg": {
+      "$type": "color",
+      "$value": "{color.brand.primary-soft}"
+    }
+  },
+  "avatar": {
+    "bg": {
+      "$type": "color",
+      "$value": "{color.brand.primary-soft}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.bg.surface}"
+    },
+    "empty-border": {
+      "$type": "color",
+      "$value": "{color.border.strong}"
+    }
+  },
+  "record-button": {
+    "height": {
+      "$type": "dimension",
+      "$value": "72px"
+    },
+    "wave": {
+      "$type": "color",
+      "$value": "{color.brand.primary}"
     }
   }
 }

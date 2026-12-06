@@ -1,0 +1,7 @@
+// Lets Metro read the shared fonts and sounds in ../assets (one copy for web and app).
+const path = require('path');
+const { getDefaultConfig } = require('expo/metro-config');
+
+const config = getDefaultConfig(__dirname);
+config.watchFolders = [path.resolve(__dirname, '../assets')];
+module.exports = config;

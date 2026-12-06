@@ -13,6 +13,7 @@ design-system/
 │   ├── tokens.css               CSS variables, each layer referencing the one below via var()
 │   ├── tokens.resolved.json     flat, fully resolved values for iOS/Android code generation
 │   └── tokens.js                token data the reference page uses for its tables
+│   (also writes ../mobile/src/theme/tokens.ts: the same tokens for React Native)
 ├── css/
 │   ├── fonts.css                Peyda @font-face (all weights)
 │   ├── base.css                 RTL, Peyda everywhere, Persian digits, text-style classes

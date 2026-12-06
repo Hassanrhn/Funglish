@@ -189,6 +189,12 @@ input[type="range"] { width: 100%; accent-color: var(--color-brand-primary); }
   .sound-card { grid-template-columns: 56px 1fr; }
   .sound-card code { display: none; }
 }
+
+.char-row { display:flex; flex-wrap:wrap; gap:var(--space-24); margin:var(--space-16) 0; }
+.char-card { margin:0; padding:var(--space-16); border:2px solid var(--color-border-default); border-radius:var(--radius-lg); display:grid; justify-items:center; gap:var(--space-8); min-width:160px; }
+.char-card figcaption { display:grid; justify-items:center; gap:2px; }
+.char-card code { color:var(--color-text-tertiary); font-size:12px; }
+.rules { padding-inline-start:1.2em; display:grid; gap:var(--space-8); }
 </style>
 </head>
 <body>
@@ -493,6 +499,40 @@ feedback.complete();          // lesson-complete</div>
 </section>
 
 <!-- ═════════ الگوها ═════════ -->
+<section class="doc-page" data-page="rn-components" data-group="کامپوننت‌ها" data-icon="⚛" data-title="کامپوننت‌های React Native">
+  <div class="doc-eyebrow">کامپوننت‌ها</div>
+  <h1 class="text-h1">کامپوننت‌های React Native</h1>
+  <p class="doc-lead">همه‌ی کامپوننت‌های فایل فیگما با توکن‌های فانگلیش در <code>mobile/src/components</code> ساخته شده‌اند. توکن‌ها از همین فایل‌های JSON تولید می‌شوند، پس وب و اپ یکی می‌مانند.</p>
+  <div class="table-wrap"><table class="ttable">
+    <thead><tr><th>فیگما</th><th>کد</th><th>حالت‌ها</th></tr></thead>
+    <tbody>
+      <tr><td>Button</td><td><code>Button</code></td><td>اصلی، ثانویه، درست، غلط، شبح، غیرفعال، با آیکون</td></tr>
+      <tr><td>Icons / Volume</td><td><code>Icon</code>، <code>IconButton</code>، <code>SoundToggle</code></td><td>۳۳ آیکون اختصاصی، حالت قفل</td></tr>
+      <tr><td>Header Counter</td><td><code>StatChip</code></td><td>زنجیره، امتیاز، جان، الماس، غیرفعال</td></tr>
+      <tr><td>Context Bar</td><td><code>ContextBar</code></td><td>خانه، درس، جایزه، پنجره، تیتر</td></tr>
+      <tr><td>Progress Bar / Ring</td><td><code>ProgressBar</code>، <code>ProgressRing</code></td><td>متحرک، با عدد، پر شدن از راست</td></tr>
+      <tr><td>Bottom Nav</td><td><code>TabBar</code>، <code>LessonFooter</code></td><td>تب‌ها؛ بررسی غیرفعال، فعال، درست، غلط</td></tr>
+      <tr><td>Word / Answer / Word Selection</td><td><code>WordChip</code>، <code>SentenceBuilder</code></td><td>جای خالی ثابت، جمله‌ی چپ‌به‌راست</td></tr>
+      <tr><td>Question / Question Word</td><td><code>QuestionPrompt</code>، <code>SpeechBubble</code>، <code>QuestionWord</code></td><td>کلمه‌ی جدید رنگی</td></tr>
+      <tr><td>Record Audio</td><td><code>RecordButton</code></td><td>آماده، در حال ضبط (موج)</td></tr>
+      <tr><td>Section Header / Level / Level Icon</td><td><code>SectionHeader</code>، <code>LevelNode</code></td><td>قفل، فعال با حلقه، تمام‌شده، طلایی؛ ۶ نوع درس؛ ۴ تم</td></tr>
+      <tr><td>Start Tooltip / Tooltip</td><td><code>LessonTooltip</code>، <code>StartBubble</code></td><td>باز، قفل</td></tr>
+      <tr><td>Chests</td><td><code>Chest</code></td><td>برنز، نقره، طلا × بسته، باز</td></tr>
+      <tr><td>Tasks / Special Task</td><td><code>QuestCard</code>، <code>ChallengeCard</code></td><td>تنها، بالا، وسط، پایین؛ انجام‌شده</td></tr>
+      <tr><td>Day Tracker / Check</td><td><code>DayTracker</code>، <code>DayDot</code></td><td>تمرین‌شده، یخ‌زده، خالی</td></tr>
+      <tr><td>Proficiency Bar</td><td><code>ProficiencyBars</code></td><td>سطح ۰ تا ۴</td></tr>
+      <tr><td>Component 1 / Friend Streaks</td><td><code>StatCard</code>، <code>FriendStreaks</code>، <code>Avatar</code></td><td>جای خالی دعوت</td></tr>
+      <tr><td>Flag / Flag Selection</td><td><code>CourseFlag</code>، <code>CourseTile</code></td><td>آمریکایی، بریتانیایی، دوره‌ی جدید</td></tr>
+    </tbody>
+  </table></div>
+  <div data-code="TSX">import { Button, LessonFooter, Text, SoundProvider, useSound } from './src';
+
+const { answer } = useSound();
+&lt;Text variant="h2"&gt;درس 3 از 5&lt;/Text&gt;            // digits become Persian automatically
+&lt;LessonFooter state="correct" onContinue={next} /&gt;</div>
+  <p class="text-body-sub text-secondary">کاتالوگ زنده: <code>cd mobile &amp;&amp; npm run web</code>. فهرست کامل props در <code>mobile/README.md</code>.</p>
+</section>
+
 <section class="doc-page" data-page="pattern-question" data-group="الگوها" data-icon="؟" data-title="صفحه‌ی سؤال">
   <div class="doc-eyebrow">الگوها</div>
   <h1 class="text-h1">صفحه‌ی سؤال</h1>
@@ -527,6 +567,47 @@ feedback.complete();          // lesson-complete</div>
 </section>
 
 <!-- ═════════ منابع ═════════ -->
+<section class="doc-page" data-page="characters" data-group="برند" data-icon="☺" data-title="شخصیت‌ها">
+  <div class="doc-eyebrow">برند</div>
+  <h1 class="text-h1">شخصیت‌ها</h1>
+  <p class="doc-lead">سه شخصیت فعلی از صفحه‌ی Character فیگما. در اپ با <code>&lt;Character name="bean" animated /&gt;</code> نمایش داده می‌شوند.</p>
+  <div class="char-row"><figure class="char-card"><img src="../assets/characters/bean.svg" alt="لوبیا (نام موقت)" height="120"><figcaption><b>لوبیا (نام موقت)</b><code>bean</code></figcaption></figure><figure class="char-card"><img src="../assets/characters/bloom.svg" alt="گُلی (نام موقت)" height="120"><figcaption><b>گُلی (نام موقت)</b><code>bloom</code></figcaption></figure><figure class="char-card"><img src="../assets/characters/peak.svg" alt="قله (نام موقت)" height="120"><figcaption><b>قله (نام موقت)</b><code>peak</code></figcaption></figure></div>
+  <h2>قواعد طراحی</h2>
+  <ol class="rules">
+    <li><b>بدن یک شکل هندسی ساده است</b> (حباب، گل، مثلث). سر و تنه از هم جدا نیستند.</li>
+    <li><b>رنگ تخت، بدون خط دور و سایه.</b> عمق فقط با دو گونه‌ی سفید با ۲۰٪ شفافیت.</li>
+    <li><b>دست و پای خطی</b> به رنگ جوهری <code>#343433</code>، سرگرد، به ضخامت حدود ۷٪ قد شخصیت.</li>
+    <li><b>کفش رنگی</b> با رنگی غیر از رنگ بدن، و <b>یک زائده‌ی بالای سر</b> (مو، پاپیون) با رنگ سوم.</li>
+    <li><b>صورت ساده:</b> چشم کمانی یا نقطه‌ای، لبخند کمانی، با ضخامت نصف خط دست‌ها.</li>
+    <li><b>پالت ثابت:</b> جوهری، سبز، نارنجی‌قرمز، هلویی و سفید (توکن‌های <code>color.character</code>).</li>
+    <li><b>همیشه در حرکت:</b> راه رفتن، شناور بودن، رقصیدن. هیچ‌کدام صاف نمی‌ایستند.</li>
+  </ol>
+  <h2>حالت‌هایی که باید بسازیم</h2>
+  <p>معمولی و حرف زدن، خوشحال (پاسخ درست)، اوه (پاسخ غلط)، جشن (۵ تایی، زنجیره)، خواب‌آلود (یادآوری)، در حال فکر (راهنما). جزئیات در <code>docs/characters.md</code>.</p>
+</section>
+
+<section class="doc-page" data-page="moodboard" data-group="برند" data-icon="✧" data-title="مودبورد">
+  <div class="doc-eyebrow">برند</div>
+  <h1 class="text-h1">مودبورد</h1>
+  <p class="doc-lead">آنچه از صفحه‌ی Inprations فیگما برمی‌داریم. این‌ها جهت‌اند، نه چیزی برای کپی.</p>
+  <div class="cols-2">
+    <div class="card"><b>مسیر یادگیری</b><p class="text-body-sub text-secondary">درس‌ها ایستگاه‌هایی روی یک مسیر پیچان، هر واحد یک رنگ، صندوقچه بین ایستگاه‌ها و برچسب «شروع» روی ایستگاه فعلی.</p></div>
+    <div class="card"><b>جشن با عدد بزرگ</b><p class="text-body-sub text-secondary">پایان درس با سه کاشی آمار، زنجیره با عدد درشت و ردیف تیک هفته.</p></div>
+    <div class="card"><b>صفحه‌ی تیره فقط برای جایزه</b><p class="text-body-sub text-secondary">پس‌زمینه‌ی سرمه‌ای یا بنفش با آیتم درخشان، فقط برای لحظه‌های خاص.</p></div>
+    <div class="card"><b>اشیای حجیم و براق</b><p class="text-body-sub text-secondary">سکه، الماس و جام با لبه‌ی تیره‌تر زیرشان، همان زبان «عمق» دکمه‌ها.</p></div>
+    <div class="card"><b>استیکر و احساس</b><p class="text-body-sub text-secondary">شخصیت در ده‌ها حالت با یک کلمه‌ی کوتاه؛ مناسب جایزه‌ی اشتراک‌گذاری.</p></div>
+    <div class="card"><b>نشان دستاورد</b><p class="text-body-sub text-secondary">شش‌ضلعی و مدال با عدد (۷، ۳۰، ۱۰۰ روز). کامپوننت بعدی.</p></div>
+  </div>
+  <h2>اصول</h2>
+  <ol class="rules">
+    <li>چیدمان آرام و سفید؛ رنگ، عمق و حرکت فقط برای لحظه‌های مهم.</li>
+    <li>هر چیز قابل لمس، فشردنی به نظر می‌رسد (لبه‌ی رنگی زیرش).</li>
+    <li>بازخورد هم‌زمان با رنگ، صدا و حرکت، همیشه یکسان برای یک رویداد.</li>
+    <li>عددها قهرمان‌اند: درشت، ضخیم و همیشه فارسی.</li>
+    <li>احساس را شخصیت‌ها منتقل می‌کنند تا متن کوتاه بماند.</li>
+  </ol>
+</section>
+
 <section class="doc-page" data-page="files" data-group="منابع" data-icon="⎘" data-title="فایل‌ها و ساخت">
   <div class="doc-eyebrow">منابع</div>
   <h1 class="text-h1">فایل‌ها و ساخت</h1>
@@ -548,13 +629,13 @@ python3 design-system/scripts/build-preview.py   # one-file copy of this page</d
 
 <section class="doc-page" data-page="native" data-group="منابع" data-icon="📱" data-title="iOS و اندروید">
   <div class="doc-eyebrow">منابع</div>
-  <h1 class="text-h1">iOS و اندروید</h1>
-  <p class="doc-lead">اپ‌های بومی همان توکن‌ها، فونت‌ها و صداها را استفاده می‌کنند.</p>
+  <h1 class="text-h1">iOS و اندروید (React Native)</h1>
+  <p class="doc-lead">اپ با React Native و Expo ساخته می‌شود و همان توکن‌ها، فونت‌ها، صداها و شخصیت‌ها را استفاده می‌کند.</p>
   <div class="cols-2">
-    <div class="card"><b>توکن‌ها</b><p class="text-body-sub text-secondary"><code>build/tokens.resolved.json</code> مقدار نهایی هر توکن را دارد. از آن برای ساخت رنگ‌ها و اندازه‌ها در Swift و Kotlin استفاده کنید.</p></div>
-    <div class="card"><b>فونت</b><p class="text-body-sub text-secondary">فایل‌های <code>ttf</code> در <code>assets/fonts/peyda/ttf</code>. در اپ بومی رقم‌ها را با تابع تبدیل فارسی کنید، چون <code>ss02</code> فقط در وب روشن است.</p></div>
-    <div class="card"><b>صدا</b><p class="text-body-sub text-secondary">فایل‌های <code>assets/sounds</code> با همان نام‌ها: AVAudioPlayer در iOS و SoundPool در اندروید.</p></div>
-    <div class="card"><b>فیگما</b><p class="text-body-sub text-secondary">فایل‌های توکن در قالب استاندارد W3C هستند و با افزونه‌هایی مثل Tokens Studio وارد فیگما می‌شوند.</p></div>
+    <div class="card"><b>توکن‌ها</b><p class="text-body-sub text-secondary"><code>build-tokens.mjs</code> فایل <code>mobile/src/theme/tokens.ts</code> را هم می‌سازد: همان مقادیر، با کلیدهای camelCase و عدد به‌جای px.</p></div>
+    <div class="card"><b>فونت</b><p class="text-body-sub text-secondary">هر وزن پیدا یک خانواده‌ی جدا (<code>Peyda-Bold</code>)، با <code>usePeydaFonts()</code>. چون <code>ss02</code> در iOS کار نمی‌کند، <code>&lt;Text&gt;</code> رقم‌ها را خودش فارسی می‌کند.</p></div>
+    <div class="card"><b>صدا</b><p class="text-body-sub text-secondary"><code>&lt;SoundProvider&gt;</code> و <code>useSound().answer(isCorrect)</code> با expo-audio؛ هر پنج پاسخ درست پیاپی صدای ویژه دارد.</p></div>
+    <div class="card"><b>راست‌به‌چپ</b><p class="text-body-sub text-secondary">با افزونه‌ی expo-localization اجباری است. محتوای انگلیسی با <code>latin</code> چپ‌به‌راست می‌ماند.</p></div>
   </div>
 </section>
 
@@ -729,7 +810,9 @@ const semGroups = [
   ['color.bg.', 'پس‌زمینه', 'صفحه، سطح‌ها و لایه‌ی روی صفحه.'],
   ['color.border.', 'خط و حاشیه', 'جداکننده‌ها، حاشیه‌ی کارت‌ها و حلقه‌ی فوکوس.'],
   ['color.feedback.', 'بازخورد', 'درست سبز، غلط قرمز، همراه با رنگ لبه‌ی دکمه و پس‌زمینه‌ی ملایم.'],
-  ['color.gamification.', 'گیمیفیکیشن', 'زنجیره‌ی روزها، امتیاز، جان، الماس و پرو.'],
+  ['color.gamification.', 'گیمیفیکیشن', 'زنجیره‌ی روزها، امتیاز، جان، الماس، یخ زنجیره و پرو.'],
+  ['color.reward.', 'جایزه', 'صندوقچه‌ها و لیگ‌ها: برنز، نقره، طلا و چوب صندوقچه.'],
+  ['color.unit.', 'تم واحدها', 'رنگ چرخشی واحدهای مسیر یادگیری: سربرگ، گره‌ها و راهنمای درس.'],
 ];
 for (const [prefix, title, desc] of semGroups) {
   $('#semantic-groups').append(el('h2', { textContent: title }), el('p', { textContent: desc }),

@@ -444,6 +444,29 @@
           "$value": "#1AD5711A"
         }
       }
+    },
+    "character": {
+      "$description": "Character art palette (from the Figma character sheet). Used only by the characters.",
+      "ink": {
+        "$type": "color",
+        "$value": "#343433"
+      },
+      "red": {
+        "$type": "color",
+        "$value": "#FF5310"
+      },
+      "peach": {
+        "$type": "color",
+        "$value": "#FFCF7B"
+      },
+      "green": {
+        "$type": "color",
+        "$value": "#44C67F"
+      },
+      "white": {
+        "$type": "color",
+        "$value": "#FFFFFF"
+      }
     }
   },
   "font": {

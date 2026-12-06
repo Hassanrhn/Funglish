@@ -65,6 +65,15 @@
       "brand-strong": {
         "$value": "{color.orange.800}",
         "$description": "Brand text on soft orange fills (badges)"
+      },
+      "on-dark": {
+        "$type": "color",
+        "$value": "{color.neutral.100}"
+      },
+      "highlight": {
+        "$type": "color",
+        "$value": "{color.purple.400}",
+        "$description": "New word in a question (dotted underline)"
       }
     },
     "bg": {
@@ -87,6 +96,10 @@
         "$value": "{color.neutral.1100}"
       },
       "overlay": {
+        "$value": "{color.neutral.alpha.50}"
+      },
+      "scrim": {
+        "$type": "color",
         "$value": "{color.neutral.alpha.50}"
       }
     },
@@ -163,7 +176,139 @@
       },
       "locked": {
         "$value": "{color.neutral.300}"
+      },
+      "streak-subtle": {
+        "$type": "color",
+        "$value": "{color.amber.100}"
+      },
+      "xp-subtle": {
+        "$type": "color",
+        "$value": "{color.yellow.100}"
+      },
+      "gem-subtle": {
+        "$type": "color",
+        "$value": "{color.blue.100}"
+      },
+      "heart-subtle": {
+        "$type": "color",
+        "$value": "{color.red.100}"
+      },
+      "freeze": {
+        "$type": "color",
+        "$value": "{color.blue.400}",
+        "$description": "Streak freeze (frozen day)"
+      },
+      "freeze-subtle": {
+        "$type": "color",
+        "$value": "{color.blue.100}"
+      },
+      "pro-subtle": {
+        "$type": "color",
+        "$value": "{color.purple.100}"
+      },
+      "pro-depth": {
+        "$type": "color",
+        "$value": "{color.purple.500}"
+      },
+      "locked-depth": {
+        "$type": "color",
+        "$value": "{color.neutral.400}"
       }
+    },
+    "reward": {
+      "bronze": {
+        "$type": "color",
+        "$value": "{color.amber.700}",
+        "$description": "Bronze chest / league"
+      },
+      "bronze-depth": {
+        "$type": "color",
+        "$value": "{color.amber.900}"
+      },
+      "silver": {
+        "$type": "color",
+        "$value": "{color.neutral.400}"
+      },
+      "silver-depth": {
+        "$type": "color",
+        "$value": "{color.neutral.700}"
+      },
+      "gold": {
+        "$type": "color",
+        "$value": "{color.yellow.600}"
+      },
+      "gold-depth": {
+        "$type": "color",
+        "$value": "{color.amber.700}"
+      },
+      "wood": {
+        "$type": "color",
+        "$value": "{color.orange.900}",
+        "$description": "Chest body"
+      },
+      "wood-depth": {
+        "$type": "color",
+        "$value": "{color.orange.1000}"
+      }
+    },
+    "unit": {
+      "orange": {
+        "base": {
+          "$type": "color",
+          "$value": "{color.orange.600}"
+        },
+        "depth": {
+          "$type": "color",
+          "$value": "{color.orange.800}"
+        },
+        "subtle": {
+          "$type": "color",
+          "$value": "{color.orange.100}"
+        }
+      },
+      "green": {
+        "base": {
+          "$type": "color",
+          "$value": "{color.green.600}"
+        },
+        "depth": {
+          "$type": "color",
+          "$value": "{color.green.800}"
+        },
+        "subtle": {
+          "$type": "color",
+          "$value": "{color.green.100}"
+        }
+      },
+      "blue": {
+        "base": {
+          "$type": "color",
+          "$value": "{color.blue.500}"
+        },
+        "depth": {
+          "$type": "color",
+          "$value": "{color.blue.700}"
+        },
+        "subtle": {
+          "$type": "color",
+          "$value": "{color.blue.100}"
+        }
+      },
+      "purple": {
+        "base": {
+          "$type": "color",
+          "$value": "{color.purple.300}"
+        },
+        "depth": {
+          "$type": "color",
+          "$value": "{color.purple.500}"
+        },
+        "subtle": {
+          "$type": "color",
+          "$value": "{color.purple.100}"
+        }
+      },
+      "$description": "Rotating unit themes for the learning path (section header, level nodes, tooltip)."
     }
   },
   "typography": {
@@ -245,6 +390,24 @@
       "$value": {
         "fontFamily": "{font.family.base}",
         "fontSize": "{font.size.18}",
+        "fontWeight": "{font.weight.bold}",
+        "lineHeight": "{font.line-height.tight}"
+      }
+    },
+    "label": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.14}",
+        "fontWeight": "{font.weight.bold}",
+        "lineHeight": "{font.line-height.snug}"
+      }
+    },
+    "number": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.base}",
+        "fontSize": "{font.size.16}",
         "fontWeight": "{font.weight.bold}",
         "lineHeight": "{font.line-height.tight}"
       }
