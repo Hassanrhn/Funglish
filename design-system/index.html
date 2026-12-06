@@ -9,229 +9,854 @@
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/grid.css">
 <link rel="stylesheet" href="css/components.css">
+<script src="build/tokens.js"></script>
 <style>
-  /* Page-only layout for this reference page (uses tokens too) */
-  .ds-header { background: linear-gradient(180deg, var(--color-brand-gradient-start), var(--color-brand-gradient-end)); color: var(--color-text-on-brand); padding-block: var(--space-48); }
-  .ds-logo { width: 56px; height: 56px; border-radius: var(--radius-lg); background: var(--color-bg-surface); display: grid; place-items: center; color: var(--color-brand-primary); font-weight: var(--font-weight-black); font-size: var(--font-size-32); margin-bottom: var(--space-16); }
-  section { padding-block: var(--space-40); border-bottom: var(--border-width-thin) solid var(--color-border-default); }
-  section > .grid > h2 { margin: 0 0 var(--space-8); }
-  .lead { margin: 0 0 var(--space-24); color: var(--color-text-secondary); }
-  .ramp { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); border-radius: var(--radius-md); overflow: hidden; margin-bottom: var(--space-16); border: var(--border-width-thin) solid var(--color-border-default); }
-  .ramp__name { font-weight: var(--font-weight-bold); margin-bottom: var(--space-4); }
-  .sw { min-height: 64px; padding: var(--space-4); display: flex; flex-direction: column; justify-content: flex-end; font-size: var(--font-size-11); line-height: 1.3; }
-  .sw code { font-family: ui-monospace, monospace; font-size: 10px; opacity: .85; }
-  .alpha-bg { background-image: conic-gradient(#eee 25%, #fff 0 50%, #eee 0 75%, #fff 0); background-size: 12px 12px; }
-  .sem-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-12); }
-  .sem span { font-size: var(--font-size-12); word-break: break-all; }
-  .sem { display: flex; align-items: center; gap: var(--space-12); padding: var(--space-8); border: var(--border-width-thin) solid var(--color-border-default); border-radius: var(--radius-md); }
-  .sem i { width: 36px; height: 36px; border-radius: var(--radius-sm); flex: none; border: var(--border-width-thin) solid var(--color-border-default); }
-  .sem small { display: block; color: var(--color-text-tertiary); font-size: var(--font-size-11); }
-  .type-row { display: grid; grid-template-columns: 140px 1fr; gap: var(--space-16); align-items: baseline; padding-block: var(--space-12); border-bottom: var(--border-width-thin) dashed var(--color-border-default); }
-  .type-row .weights { display: flex; flex-wrap: wrap; gap: var(--space-8) var(--space-24); }
-  .meta { color: var(--color-text-tertiary); font-size: var(--font-size-12); }
-  .grid-demo .cell { background: var(--color-brand-primary-subtle); border: var(--border-width-thin) dashed var(--color-border-brand); border-radius: var(--radius-sm); min-height: 56px; display: grid; place-items: center; color: var(--color-text-brand); font-weight: var(--font-weight-bold); margin-bottom: var(--space-12); }
-  .stack { display: grid; gap: var(--space-16); }
-  .row { display: flex; flex-wrap: wrap; gap: var(--space-16); align-items: center; }
-  .phone { max-width: 390px; border: var(--border-width-default) solid var(--color-border-default); border-radius: var(--radius-xl); overflow: hidden; background: var(--color-bg-surface); }
-  .phone__body { padding: var(--space-16); display: grid; gap: var(--space-12); }
-  .demo-label { font-size: var(--font-size-12); color: var(--color-text-tertiary); margin-bottom: var(--space-4); }
+/* ───── Reference-page shell (built from the same tokens) ───── */
+:root { --doc-topbar: 60px; --doc-sidebar: 264px; --doc-content: 860px; }
+.doc-skip { position: absolute; inset-inline-start: -9999px; }
+.doc-skip:focus { inset-inline-start: var(--space-16); top: var(--space-8); z-index: 100; background: var(--color-bg-surface); padding: var(--space-8) var(--space-12); border-radius: var(--radius-sm); }
+
+.doc-topbar {
+  position: sticky; top: 0; z-index: 50; height: var(--doc-topbar);
+  display: flex; align-items: center; gap: var(--space-12); padding-inline: var(--space-16);
+  background: var(--color-bg-surface); border-bottom: var(--border-width-thin) solid var(--color-border-default);
+}
+.doc-brand { display: flex; align-items: center; gap: var(--space-8); font-weight: var(--font-weight-black); font-size: var(--font-size-18); color: var(--color-text-primary); text-decoration: none; }
+.doc-mark { width: 32px; height: 32px; border-radius: var(--radius-sm); display: grid; place-items: center; color: var(--color-text-on-brand); background: linear-gradient(180deg, var(--color-brand-gradient-start), var(--color-brand-gradient-end)); font-size: var(--font-size-18); }
+.doc-sep { width: 1px; height: 24px; background: var(--color-border-default); }
+.doc-title { font-weight: var(--font-weight-semibold); color: var(--color-text-secondary); }
+.doc-version { font-size: var(--font-size-12); color: var(--color-text-tertiary); }
+.doc-topbar__end { margin-inline-start: auto; display: flex; align-items: center; gap: var(--space-8); }
+.doc-iconbtn { display: inline-flex; align-items: center; gap: var(--space-4); min-height: 36px; padding-inline: var(--space-12); border: var(--border-width-thin) solid var(--color-border-default); border-radius: var(--radius-full); background: var(--color-bg-surface); color: var(--color-text-secondary); font: inherit; font-size: var(--font-size-14); cursor: pointer; text-decoration: none; }
+.doc-iconbtn:hover { background: var(--color-bg-subtle); }
+.doc-menu { display: none; }
+
+.doc-layout { display: grid; grid-template-columns: var(--doc-sidebar) minmax(0, 1fr); }
+.doc-sidebar {
+  position: sticky; top: var(--doc-topbar); height: calc(100vh - var(--doc-topbar)); overflow-y: auto;
+  padding: var(--space-16) var(--space-12); background: var(--color-bg-subtle);
+  border-inline-end: var(--border-width-thin) solid var(--color-border-default);
+}
+.doc-filter { position: relative; margin-bottom: var(--space-16); }
+.doc-filter input { width: 100%; min-height: 40px; padding-inline: 36px var(--space-12); border: var(--border-width-thin) solid var(--color-border-default); border-radius: var(--radius-md); background: var(--color-bg-surface); font: inherit; font-size: var(--font-size-14); color: var(--color-text-primary); }
+.doc-filter input:focus { outline: none; border-color: var(--color-border-brand); }
+.doc-filter span { position: absolute; inset-inline-start: var(--space-12); top: 50%; transform: translateY(-50%); color: var(--color-text-tertiary); pointer-events: none; }
+.doc-group { margin-bottom: var(--space-16); }
+.doc-group__label { padding-inline: var(--space-8); margin-bottom: var(--space-4); font-size: var(--font-size-12); color: var(--color-text-tertiary); font-weight: var(--font-weight-medium); }
+.doc-link { display: flex; align-items: center; gap: var(--space-8); padding: var(--space-8); border-radius: var(--radius-sm); color: var(--color-text-secondary); text-decoration: none; font-size: var(--font-size-14); position: relative; }
+.doc-link:hover { background: var(--color-bg-muted); color: var(--color-text-primary); }
+.doc-link[aria-current="page"] { background: var(--color-brand-primary-subtle); color: var(--color-text-brand); font-weight: var(--font-weight-semibold); }
+.doc-link[aria-current="page"]::before { content: ""; position: absolute; inset-inline-start: 0; top: 8px; bottom: 8px; width: 3px; border-radius: var(--radius-full); background: var(--color-brand-primary); }
+.doc-link__icon { width: 22px; text-align: center; font-size: var(--font-size-14); }
+.doc-link[hidden], .doc-group[hidden], .doc-empty[hidden] { display: none; }
+.doc-empty { padding: var(--space-8); font-size: var(--font-size-14); color: var(--color-text-tertiary); }
+
+.doc-main { padding: var(--space-40) var(--space-24) var(--space-64); min-width: 0; }
+.doc-page { max-width: var(--doc-content); margin-inline: auto; }
+.doc-page[hidden] { display: none; }
+.doc-eyebrow { color: var(--color-text-brand); font-size: var(--font-size-14); font-weight: var(--font-weight-semibold); margin-bottom: var(--space-4); }
+.doc-page > h1 { margin: 0 0 var(--space-8); }
+.doc-lead { margin: 0 0 var(--space-32); color: var(--color-text-secondary); font-size: var(--font-size-18); }
+.doc-page h2 { margin: var(--space-40) 0 var(--space-8); font-size: var(--typography-h3-font-size); font-weight: var(--font-weight-bold); }
+.doc-page h2 + p { margin: 0 0 var(--space-16); color: var(--color-text-secondary); }
+.doc-pager { display: flex; justify-content: space-between; gap: var(--space-16); max-width: var(--doc-content); margin: var(--space-64) auto 0; padding-top: var(--space-24); border-top: var(--border-width-thin) solid var(--color-border-default); }
+.doc-pager a { flex: 1; max-width: 50%; padding: var(--space-12) var(--space-16); border: var(--border-width-thin) solid var(--color-border-default); border-radius: var(--radius-md); text-decoration: none; color: var(--color-text-primary); font-weight: var(--font-weight-semibold); }
+.doc-pager a:hover { border-color: var(--color-border-brand); }
+.doc-pager small { display: block; color: var(--color-text-tertiary); font-size: var(--font-size-12); font-weight: var(--font-weight-regular); }
+.doc-pager a.next { text-align: end; margin-inline-start: auto; }
+
+.card { border: var(--border-width-thin) solid var(--color-border-default); border-radius: var(--radius-lg); background: var(--color-bg-surface); padding: var(--space-20); }
+.card__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); margin-bottom: var(--space-12); font-weight: var(--font-weight-semibold); }
+.stage { border: var(--border-width-thin) solid var(--color-border-default); border-radius: var(--radius-lg); background: var(--color-bg-subtle); padding: var(--space-24); }
+.row { display: flex; flex-wrap: wrap; gap: var(--space-16); align-items: center; }
+.stack { display: grid; gap: var(--space-12); }
+.cols-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-16); }
+.cols-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-16); }
+.state-label { font-size: var(--font-size-12); color: var(--color-text-tertiary); margin-bottom: var(--space-8); }
+.stat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-12); }
+.stat { border: var(--border-width-thin) solid var(--color-border-default); border-radius: var(--radius-lg); padding: var(--space-16); background: var(--color-bg-surface); }
+.stat b { display: block; font-size: var(--font-size-26); font-weight: var(--font-weight-black); color: var(--color-text-brand); }
+.stat span { font-size: var(--font-size-14); color: var(--color-text-secondary); }
+
+/* Code panel */
+.code { border: var(--border-width-thin) solid var(--color-border-default); border-radius: var(--radius-lg); overflow: hidden; background: var(--color-bg-surface); margin-top: var(--space-16); }
+.code__head { display: flex; align-items: center; justify-content: space-between; padding: var(--space-4) var(--space-8) var(--space-4) var(--space-16); background: var(--color-bg-subtle); border-bottom: var(--border-width-thin) solid var(--color-border-default); font-size: var(--font-size-12); color: var(--color-text-tertiary); }
+.code pre { margin: 0; padding: var(--space-16); overflow-x: auto; direction: ltr; text-align: left; font: 13px/1.7 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--color-text-primary); font-feature-settings: normal; }
+.copy { display: inline-flex; align-items: center; gap: var(--space-4); border: 0; background: transparent; color: var(--color-text-secondary); font: inherit; font-size: var(--font-size-12); cursor: pointer; padding: var(--space-4) var(--space-8); border-radius: var(--radius-sm); }
+.copy:hover { background: var(--color-bg-muted); color: var(--color-text-primary); }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; direction: ltr; unicode-bidi: isolate; font-feature-settings: normal; }
+
+/* Swatches */
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--space-12); }
+.swatch { border: var(--border-width-thin) solid var(--color-border-default); border-radius: var(--radius-md); padding: var(--space-8); background: var(--color-bg-surface); cursor: pointer; text-align: start; font: inherit; color: inherit; }
+.swatch:hover { border-color: var(--color-border-strong); }
+.swatch__chip { height: 52px; border-radius: var(--radius-sm); border: var(--border-width-thin) solid var(--color-border-default); margin-bottom: var(--space-8); }
+.swatch__name { display: block; font-size: 12px; color: var(--color-text-primary); text-align: start; }
+.swatch__val { display: block; font-size: 11px; color: var(--color-text-tertiary); margin-top: 2px; text-align: start; }
+.swatch__desc { display: block; font-size: var(--font-size-12); color: var(--color-text-secondary); margin-top: var(--space-4); }
+.ramp { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); border-radius: var(--radius-md); overflow: hidden; border: var(--border-width-thin) solid var(--color-border-default); direction: ltr; }
+.ramp button { min-height: 76px; padding: var(--space-4) 6px; border: 0; display: flex; flex-direction: column; justify-content: flex-end; text-align: left; cursor: pointer; font-feature-settings: normal; }
+.ramp b { font: 600 11px/1.3 ui-monospace, monospace; }
+.ramp small { font: 10px/1.3 ui-monospace, monospace; opacity: .85; }
+.ramp-title { display: flex; justify-content: space-between; align-items: baseline; margin: var(--space-24) 0 var(--space-8); }
+.ramp-title b { font-size: var(--font-size-16); }
+
+/* Token table */
+.table-wrap { overflow-x: auto; margin-top: var(--space-16); border: var(--border-width-thin) solid var(--color-border-default); border-radius: var(--radius-lg); }
+.ttable { width: 100%; border-collapse: collapse; font-size: var(--font-size-14); }
+.ttable th { text-align: start; font-weight: var(--font-weight-medium); color: var(--color-text-tertiary); font-size: var(--font-size-12); background: var(--color-bg-subtle); padding: var(--space-8) var(--space-12); }
+.ttable td { padding: var(--space-8) var(--space-12); border-top: var(--border-width-thin) solid var(--color-border-default); vertical-align: middle; }
+.ttable .dot { display: inline-block; width: 14px; height: 14px; border-radius: 4px; vertical-align: middle; margin-inline-end: var(--space-8); border: var(--border-width-thin) solid var(--color-border-default); }
+.ttable .ref { color: var(--color-text-tertiary); }
+.ttable code[title] { cursor: pointer; }
+
+/* Foundations specimens */
+.type-spec { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: var(--space-16); padding: var(--space-16) 0; border-bottom: var(--border-width-thin) dashed var(--color-border-default); align-items: baseline; }
+.type-spec__meta b { display: block; }
+.type-spec__meta span { font-size: var(--font-size-12); color: var(--color-text-tertiary); }
+.weights { display: flex; flex-wrap: wrap; gap: var(--space-8) var(--space-24); }
+.weight-strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-12); }
+.weight-strip div { border: var(--border-width-thin) solid var(--color-border-default); border-radius: var(--radius-md); padding: var(--space-12); text-align: center; background: var(--color-bg-surface); }
+.weight-strip b { display: block; font-size: var(--font-size-32); line-height: 1.4; }
+.weight-strip span { font-size: var(--font-size-12); color: var(--color-text-tertiary); }
+.space-row { display: grid; grid-template-columns: 120px 60px minmax(0, 1fr); gap: var(--space-12); align-items: center; padding: var(--space-8) 0; border-bottom: var(--border-width-thin) dashed var(--color-border-default); }
+.space-row:last-child { border-bottom: 0; }
+.space-bar { height: 16px; background: var(--color-brand-primary); border-radius: 3px; min-width: 1px; }
+.radius-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-12); }
+.radius-box { aspect-ratio: 1; background: var(--color-brand-primary-subtle); border: var(--border-width-default) solid var(--color-border-brand); }
+.motion-demo { width: 64px; height: 64px; border-radius: var(--radius-lg); background: var(--color-brand-primary); display: grid; place-items: center; color: var(--color-text-on-brand); font-size: var(--font-size-26); }
+.is-pop { animation: pop var(--duration-base) var(--easing-bounce); }
+.is-shake { animation: shake var(--duration-slow) var(--easing-standard); }
+.is-slide { animation: slide-up var(--duration-base) var(--easing-bounce); }
+.do-dont { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-16); }
+.do-dont > div { border-radius: var(--radius-lg); padding: var(--space-16); background: var(--color-bg-surface); border: var(--border-width-thin) solid var(--color-border-default); border-top-width: 4px; }
+.do-dont .do { border-top-color: var(--color-feedback-correct); }
+.do-dont .dont { border-top-color: var(--color-feedback-incorrect); }
+.do-dont b { display: block; margin-bottom: var(--space-8); }
+.principle { display: grid; grid-template-columns: 44px 1fr; gap: var(--space-12); }
+.principle i { font-style: normal; width: 44px; height: 44px; border-radius: var(--radius-md); background: var(--color-brand-primary-subtle); display: grid; place-items: center; font-size: var(--font-size-22); }
+.principle b { display: block; margin-bottom: var(--space-4); }
+.principle p { margin: 0; color: var(--color-text-secondary); font-size: var(--font-size-14); }
+.seg { display: inline-flex; padding: 3px; gap: 3px; border-radius: var(--radius-full); background: var(--color-bg-muted); }
+.seg button { border: 0; background: transparent; padding: var(--space-4) var(--space-12); border-radius: var(--radius-full); font: inherit; font-size: var(--font-size-14); color: var(--color-text-secondary); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--color-bg-surface); color: var(--color-text-primary); font-weight: var(--font-weight-semibold); box-shadow: 0 1px 2px var(--color-neutral-alpha-10); }
+#grid-holder { overflow: hidden; }
+#grid-frame { border: 0; display: block; transform-origin: top right; }
+.sound-card { display: grid; grid-template-columns: 56px 1fr auto; gap: var(--space-16); align-items: center; }
+.sound-card .play { width: 56px; height: 56px; border-radius: var(--radius-full); border: 0; cursor: pointer; font-size: var(--font-size-22); color: var(--color-text-on-brand); box-shadow: 0 var(--depth-md) 0 var(--_d); }
+.sound-card .play:active { transform: translateY(var(--depth-md)); box-shadow: none; }
+.sound-card p { margin: var(--space-4) 0 0; color: var(--color-text-secondary); font-size: var(--font-size-14); }
+
+/* Playground */
+.pg-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-20); margin-bottom: var(--space-20); }
+.pg-controls label { display: block; font-size: var(--font-size-14); font-weight: var(--font-weight-medium); margin-bottom: var(--space-8); }
+.pg-controls label code { color: var(--color-text-tertiary); }
+.pg-swatches { display: flex; gap: var(--space-8); }
+.pg-swatches button { width: 32px; height: 32px; border-radius: var(--radius-full); border: 3px solid var(--color-bg-surface); outline: var(--border-width-default) solid transparent; cursor: pointer; }
+.pg-swatches button[aria-pressed="true"] { outline-color: var(--color-text-primary); }
+input[type="range"] { width: 100%; accent-color: var(--color-brand-primary); }
+.pg-preview { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: var(--space-12); align-items: center; }
+
+/* Phone frame for patterns */
+.phone { width: 100%; max-width: 380px; margin-inline: auto; border: 8px solid var(--color-neutral-1100); border-radius: 36px; overflow: hidden; background: var(--color-bg-surface); min-height: 680px; display: flex; flex-direction: column; }
+.phone__status { height: 28px; display: flex; justify-content: space-between; align-items: center; padding-inline: var(--space-20); font-size: var(--font-size-12); font-weight: var(--font-weight-semibold); }
+.phone__body { padding: var(--space-16); display: flex; flex-direction: column; gap: var(--space-12); flex: 1; }
+.phone__foot { padding: var(--space-16); }
+.phone__foot[hidden] { display: none; }
+.quiz-top { display: flex; align-items: center; gap: var(--space-12); }
+.quiz-top button { border: 0; background: none; font-size: var(--font-size-22); color: var(--color-text-tertiary); cursor: pointer; padding: 0; }
+.toast { position: fixed; bottom: var(--space-24); inset-inline: 0; margin-inline: auto; width: max-content; max-width: 90vw; background: var(--color-bg-inverse); color: var(--color-text-on-brand); padding: var(--space-8) var(--space-16); border-radius: var(--radius-full); font-size: var(--font-size-14); z-index: 200; opacity: 0; transform: translateY(8px); transition: opacity var(--duration-fast) var(--easing-standard), transform var(--duration-fast) var(--easing-standard); pointer-events: none; }
+.toast.is-on { opacity: 1; transform: none; }
+
+@media (max-width: 900px) {
+  .doc-layout { grid-template-columns: minmax(0, 1fr); }
+  .doc-sidebar { position: fixed; top: var(--doc-topbar); bottom: 0; height: auto; inset-inline-start: 0; width: min(300px, 85vw); z-index: 40; transform: translateX(100%); visibility: hidden; transition: transform var(--duration-base) var(--easing-standard), visibility var(--duration-base); }
+  body.nav-open .doc-sidebar { transform: none; visibility: visible; box-shadow: 0 0 0 100vmax var(--color-bg-overlay); }
+  .doc-menu { display: inline-flex; }
+  .doc-title, .doc-sep, .doc-version { display: none; }
+  .doc-main { padding: var(--space-24) var(--space-16) var(--space-48); }
+  .cols-3, .pg-controls { grid-template-columns: minmax(0, 1fr); }
+  .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .radius-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .weight-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .type-spec { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
+  .pg-preview { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .cols-2, .do-dont { grid-template-columns: minmax(0, 1fr); }
+  .ramp { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .doc-iconbtn .label { display: none; }
+  .sound-card { grid-template-columns: 56px 1fr; }
+  .sound-card code { display: none; }
+}
 </style>
 </head>
 <body>
+<a class="doc-skip" href="#doc-main">پرش به محتوا</a>
 
-<header class="ds-header">
-  <div class="grid">
-    <div class="col-full">
-      <div class="ds-logo">F</div>
-      <h1 class="text-display" style="margin:0">سیستم طراحی فانگلیش</h1>
-      <p class="text-subheading fw-regular" style="margin:var(--space-8) 0 0">نسخه ۰.۱ — رنگ، تایپوگرافی، گرید، کامپوننت‌ها و صدا. همه‌چیز از توکن‌ها می‌آید.</p>
-    </div>
+<header class="doc-topbar">
+  <button class="doc-iconbtn doc-menu" id="menu-btn" aria-label="فهرست" aria-expanded="false" aria-controls="sidebar">☰</button>
+  <a class="doc-brand" href="#intro"><span class="doc-mark">F</span>فانگلیش</a>
+  <span class="doc-sep"></span>
+  <span class="doc-title">سیستم طراحی</span>
+  <span class="doc-version" data-num-text="نسخه 0.2"></span>
+  <div class="doc-topbar__end">
+    <button class="doc-iconbtn" id="mute-btn" aria-pressed="false"><span id="mute-icon">🔊</span><span class="label" id="mute-label">صدا روشن</span></button>
+    <a class="doc-iconbtn" href="https://github.com/Hassanrhn/funglish" target="_blank" rel="noopener"><span>↗</span><span class="label">گیت‌هاب</span></a>
   </div>
 </header>
 
-<!-- ───────── Colors ───────── -->
-<section id="colors">
-  <div class="grid">
-    <h2 class="text-h2 col-full">رنگ‌ها</h2>
-    <p class="lead col-full">رنگ اصلی برند نارنجی <span class="ltr">#FF6D00</span> است (پله‌ی ۶۰۰). بقیه‌ی طیف‌ها از پالت فیگما آمده‌اند و برای بازخورد، گیمیفیکیشن و تأکید استفاده می‌شوند.</p>
-    <div class="col-full" id="ramps"></div>
-    <h3 class="text-h3 col-full">توکن‌های معنایی</h3>
-    <p class="lead col-full">کامپوننت‌ها فقط از این‌ها استفاده می‌کنند، نه از رنگ خام.</p>
-    <div class="col-full sem-list" id="semantic"></div>
-  </div>
-</section>
+<div class="doc-layout">
+  <aside class="doc-sidebar" id="sidebar" aria-label="فهرست سیستم طراحی">
+    <div class="doc-filter"><span>⌕</span><input id="filter" type="search" placeholder="جستجو در صفحه‌ها" aria-label="جستجو در صفحه‌ها"></div>
+    <nav id="nav"></nav>
+  </aside>
 
-<!-- ───────── Typography ───────── -->
-<section id="type">
-  <div class="grid">
-    <h2 class="text-h2 col-full">تایپوگرافی — پیدا</h2>
-    <p class="lead col-full">همه‌ی متن‌ها با فونت پیدا. هر سبک در پنج وزن (نازک، معمولی، متوسط، نیمه‌ضخیم، ضخیم). اعداد همیشه فارسی: 0123456789 ← با فونت هم فارسی نمایش داده می‌شود.</p>
-    <div class="col-full" id="type-scale"></div>
-  </div>
-</section>
+  <main class="doc-main" id="doc-main" tabindex="-1">
 
-<!-- ───────── Grid ───────── -->
-<section id="grid">
-  <div class="grid">
-    <h2 class="text-h2 col-full">گرید</h2>
-    <p class="lead col-full">موبایل: ۴ ستون، حاشیه‌ی ۱۶، فاصله‌ی ۲۰، تبلت (از ۶۰۰): ۸ ستون، حاشیه‌ی ۳۲، دسکتاپ (از ۱۰۲۴): ۱۲ ستون، حاشیه‌ی ۴۰، حداکثر عرض ۱۲۰۰. فاصله‌ی ستون‌ها همه‌جا ۲۰.<br>الان: <b id="bp"></b></p>
-  </div>
-  <div class="grid grid--show grid-demo" id="grid-demo"></div>
-</section>
+<!-- ═════════ شروع ═════════ -->
+<section class="doc-page" data-page="intro" data-group="شروع" data-icon="✦" data-title="معرفی">
+  <div class="doc-eyebrow">شروع</div>
+  <h1 class="text-h1">سیستم طراحی فانگلیش</h1>
+  <p class="doc-lead">مرجع یکپارچه‌ی رنگ، تایپوگرافی، گرید، حرکت، صدا و کامپوننت‌های فانگلیش برای iOS، اندروید و وب. همه‌چیز از توکن‌ها ساخته شده؛ یک مقدار را عوض کنید، همه‌جا عوض می‌شود.</p>
+  <div class="stat-grid" id="token-stats"></div>
 
-<!-- ───────── Components ───────── -->
-<section id="components">
-  <div class="grid">
-    <h2 class="text-h2 col-full">کامپوننت‌ها</h2>
-    <p class="lead col-full">دکمه‌ها لبه‌ی سه‌بعدی دارند و با فشار پایین می‌روند. روی گزینه‌ها بزنید تا حالت درست و غلط را با صدا ببینید.</p>
-
-    <div class="col-4 col-t-4 col-d-6 stack">
-      <div><div class="demo-label">دکمه‌ها</div>
-        <div class="stack">
-          <button class="btn btn--block">ادامه</button>
-          <button class="btn btn--secondary btn--block">از قبل عضوم</button>
-          <button class="btn btn--correct btn--block">ادامه</button>
-          <button class="btn btn--incorrect btn--block">متوجه شدم</button>
-          <button class="btn btn--block" disabled>بررسی</button>
-          <button class="btn btn--ghost">فعلاً نمی‌تونم صحبت کنم</button>
-        </div>
+  <h2>یک توکن را عوض کنید</h2>
+  <p>تغییرها فقط روی همین صفحه اعمال می‌شوند. هر کامپوننتی که به آن توکن وصل است همراهش تغییر می‌کند، حتی در صفحه‌های دیگر این راهنما.</p>
+  <div class="card">
+    <div class="card__head"><span>زمین بازی توکن</span><button class="copy" id="pg-reset">بازنشانی</button></div>
+    <div class="pg-controls">
+      <div>
+        <label>رنگ برند <code>color.brand.primary</code></label>
+        <div class="pg-swatches" id="pg-brand"></div>
       </div>
-      <div><div class="demo-label">ورودی</div>
-        <div class="stack">
-          <input class="input" placeholder="شماره موبایل یا ایمیل">
-          <input class="input" aria-invalid="true" value="09">
-        </div>
+      <div>
+        <label>گردی گوشه <code>radius.lg</code> <span id="pg-radius-val"></span></label>
+        <input type="range" id="pg-radius" min="0" max="28" step="2" value="16" aria-label="گردی گوشه">
       </div>
-      <div><div class="demo-label">نشان و آمار</div>
-        <div class="row">
-          <span class="badge">بالارزش‌ترین</span>
-          <span class="stat-chip stat-chip--streak">🔥 <span data-num="12"></span></span>
-          <span class="stat-chip stat-chip--xp">🏆 <span data-num="340"></span></span>
-          <span class="stat-chip stat-chip--gem">💎 <span data-num="1250"></span></span>
-          <span class="stat-chip stat-chip--heart">❤️ <span data-num="5"></span></span>
-          <span class="stat-chip stat-chip--streak is-inactive">🔥 <span data-num="0"></span></span>
-        </div>
+      <div>
+        <label>عمق دکمه <code>depth.md</code> <span id="pg-depth-val"></span></label>
+        <input type="range" id="pg-depth" min="0" max="8" step="1" value="4" aria-label="عمق دکمه">
       </div>
     </div>
-
-    <div class="col-4 col-t-4 col-d-6">
-      <div class="demo-label">نمونه‌ی صفحه‌ی سؤال (تعاملی)</div>
-      <div class="phone" id="quiz">
-        <div class="phone__body">
-          <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100"><div class="progress__fill" id="quiz-progress" style="--value: 20%"></div></div>
-          <h3 class="text-h3" style="margin:var(--space-8) 0 0">ترجمه‌ی درست رو انتخاب کن</h3>
-          <p class="text-subheading" lang="en" style="margin:0">Do you live with your parents?</p>
-          <div class="stack" id="quiz-options"></div>
-          <button class="btn btn--block" id="quiz-check" disabled>بررسی</button>
-        </div>
-        <div id="quiz-feedback"></div>
+    <div class="pg-preview">
+      <button class="btn">شروع درس</button>
+      <button class="btn btn--secondary">از قبل عضوم</button>
+      <div class="stack">
+        <div class="progress"><div class="progress__fill" style="--value: 60%"></div></div>
+        <button class="option-card is-selected"><span class="option-card__icon">😍</span><span class="option-card__label">۱۵ دقیقه در روز</span><span class="option-card__meta">جدی</span></button>
       </div>
     </div>
   </div>
+
+  <h2>توکن‌ها چطور به هم وصل‌اند</h2>
+  <p>سه لایه. هر لایه به لایه‌ی بالایی ارجاع می‌دهد، پس یک تغییر در زمان اجرا تا آخر می‌رود.</p>
+  <div data-code="زنجیره‌ی توکن">primitives.tokens.json   color.orange.600       = #FF6D00
+semantic.tokens.json     color.brand.primary    = {color.orange.600}
+components.tokens.json   button.primary.bg      = {color.brand.primary}
+components.css           .btn { background: var(--button-primary-bg) }</div>
+
+  <h2>استفاده در صفحه</h2>
+  <p>این پنج فایل را به همین ترتیب بارگذاری کنید.</p>
+  <div data-code="HTML">&lt;link rel="stylesheet" href="design-system/css/fonts.css"&gt;
+&lt;link rel="stylesheet" href="design-system/build/tokens.css"&gt;
+&lt;link rel="stylesheet" href="design-system/css/base.css"&gt;
+&lt;link rel="stylesheet" href="design-system/css/grid.css"&gt;
+&lt;link rel="stylesheet" href="design-system/css/components.css"&gt;</div>
 </section>
 
-<!-- ───────── Sound ───────── -->
-<section id="sound">
-  <div class="grid">
-    <h2 class="text-h2 col-full">صدا</h2>
-    <p class="lead col-full">صداهای اختصاصی فانگلیش برای بخش سؤال‌ها.</p>
-    <div class="col-full row">
-      <button class="btn btn--correct" data-sound="correct">✓ جواب درست</button>
-      <button class="btn btn--incorrect" data-sound="incorrect">✗ جواب غلط</button>
-      <button class="btn" data-sound="streak-5">🔥 <span data-num="5"></span> جواب درست پشت سر هم</button>
-      <button class="btn btn--secondary" data-sound="lesson-complete">🎉 پایان درس</button>
-    </div>
+<section class="doc-page" data-page="principles" data-group="شروع" data-icon="◎" data-title="اصول طراحی">
+  <div class="doc-eyebrow">شروع</div>
+  <h1 class="text-h1">اصول طراحی</h1>
+  <p class="doc-lead">چهار قاعده که هر صفحه‌ی فانگلیش باید رعایت کند.</p>
+  <div class="cols-2">
+    <div class="card principle"><i>🔤</i><div><b>فارسی، از راست به چپ</b><p>رابط کاربری کاملاً راست‌به‌چپ است و همه‌ی اعداد فارسی نمایش داده می‌شوند. فقط محتوای آموزشی انگلیسی چپ‌به‌راست است.</p></div></div>
+    <div class="card principle"><i>🎮</i><div><b>بازی‌گونه و زنده</b><p>دکمه‌های سه‌بعدی که فشرده می‌شوند، صدا برای هر جواب، و حرکت‌های کوتاه و فنری. یادگیری باید حس بازی بدهد.</p></div></div>
+    <div class="card principle"><i>🚦</i><div><b>هر رنگ یک معنا</b><p>نارنجی یعنی برند و اقدام اصلی. سبز یعنی درست، قرمز یعنی غلط. هیچ‌وقت نارنجی را برای درست یا غلط به کار نبرید.</p></div></div>
+    <div class="card principle"><i>🧩</i><div><b>همه‌چیز از توکن</b><p>هیچ رنگ، اندازه یا فاصله‌ای در کامپوننت‌ها مستقیم نوشته نمی‌شود. کامپوننت‌ها فقط توکن‌های خودشان را می‌خوانند.</p></div></div>
+  </div>
+  <h2>بایدها و نبایدها</h2>
+  <p>اشتباه‌های رایج در رابط کاربری فارسی.</p>
+  <div class="do-dont">
+    <div class="do"><b>✓ درست</b>سطح ۱۲ — ۳ از ۴ درس<br><span class="text-body-sub text-tertiary">از «،» یا «—» برای جدا کردن استفاده کنید.</span></div>
+    <div class="dont"><b>✗ نادرست</b>سطح ۱۲ · ۳ از ۴ درس<br><span class="text-body-sub text-tertiary">نقطه‌ی وسط «·» شبیه صفر فارسی «۰» است.</span></div>
+    <div class="do"><b>✓ درست</b>۱٬۴۹۹٬۰۰۰ تومان<br><span class="text-body-sub text-tertiary">رقم و جداکننده‌ی هزارگان فارسی.</span></div>
+    <div class="dont"><b>✗ نادرست</b><span style="font-feature-settings:normal">1,499,000</span> تومان<br><span class="text-body-sub text-tertiary">رقم و ویرگول لاتین در متن فارسی.</span></div>
+    <div class="do"><b>✓ درست</b>جواب درست با رنگ سبز<br><span class="text-body-sub text-tertiary">سبز و قرمز برای درست و غلط.</span></div>
+    <div class="dont"><b>✗ نادرست</b>جواب درست با رنگ نارنجی<br><span class="text-body-sub text-tertiary">نارنجی فقط برای برند و انتخاب است.</span></div>
   </div>
 </section>
+
+<!-- ═════════ پایه‌ها ═════════ -->
+<section class="doc-page" data-page="palette" data-group="پایه‌ها" data-icon="◐" data-title="پالت رنگ">
+  <div class="doc-eyebrow">پایه‌ها</div>
+  <h1 class="text-h1">پالت رنگ</h1>
+  <p class="doc-lead">رنگ‌های خام (لایه‌ی اول). رنگ اصلی برند نارنجی <code>#FF6D00</code> روی پله‌ی ۶۰۰ است. روی هر رنگ بزنید تا متغیرش کپی شود.</p>
+  <div id="ramps"></div>
+  <h2>رنگ‌های وضعیت</h2>
+  <p>برای پیام‌های سیستمی: خطا، هشدار، موفقیت.</p>
+  <div class="swatches" id="status-swatches"></div>
+</section>
+
+<section class="doc-page" data-page="colors" data-group="پایه‌ها" data-icon="◑" data-title="رنگ‌های معنایی">
+  <div class="doc-eyebrow">پایه‌ها</div>
+  <h1 class="text-h1">رنگ‌های معنایی</h1>
+  <p class="doc-lead">نام هر رنگ می‌گوید برای چیست، نه چه رنگی است. کامپوننت‌ها فقط از این‌ها استفاده می‌کنند. روی هر کارت بزنید تا متغیرش کپی شود.</p>
+  <div id="semantic-groups"></div>
+</section>
+
+<section class="doc-page" data-page="typography" data-group="پایه‌ها" data-icon="Aa" data-title="تایپوگرافی">
+  <div class="doc-eyebrow">پایه‌ها</div>
+  <h1 class="text-h1">تایپوگرافی</h1>
+  <p class="doc-lead">همه‌ی متن‌ها با فونت «پیدا». هر سبک را می‌توان در پنج وزن به کار برد. ارتفاع خط برای خط فارسی بلندتر از لاتین تنظیم شده است.</p>
+  <h2>خانواده‌ی پیدا</h2>
+  <p>وزن‌هایی که در رابط کاربری استفاده می‌شوند.</p>
+  <div class="weight-strip" id="weight-strip"></div>
+  <h2>مقیاس متن</h2>
+  <p>کلاس سبک + کلاس وزن، مثلاً <code>.text-h2 .fw-medium</code></p>
+  <div id="type-scale"></div>
+  <div data-code="HTML">&lt;h1 class="text-h1"&gt;درس اول&lt;/h1&gt;
+&lt;p class="text-body fw-medium"&gt;…&lt;/p&gt;
+&lt;p lang="en"&gt;Do you live with your parents?&lt;/p&gt;   &lt;!-- English content: LTR, Latin digits --&gt;</div>
+</section>
+
+<section class="doc-page" data-page="numbers" data-group="پایه‌ها" data-icon="۱۲" data-title="اعداد فارسی">
+  <div class="doc-eyebrow">پایه‌ها</div>
+  <h1 class="text-h1">اعداد و نویسه‌های فارسی</h1>
+  <p class="doc-lead">دو لایه تا هیچ عددی لاتین نماند: فونت رقم‌های لاتین را فارسی می‌کشد، و توابع <code>persian.js</code> رقم فارسی واقعی در متن می‌گذارند تا صفحه‌خوان و کپی هم فارسی بگیرند.</p>
+  <h2>لایه‌ی فونت</h2>
+  <p>مجموعه‌ی سبکی <code>ss02</code> فونت پیدا: رقم‌های لاتین کنار متن فارسی، فارسی دیده می‌شوند. کنار کلمه‌های لاتین لاتین می‌مانند؛ آنجا از <code>toPersianDigits</code> استفاده کنید.</p>
+  <div class="card"><input class="input" id="ss02-input" value="سطح 12 — 3/4 — 2026" aria-label="آزمایش رقم"><p class="text-body-sub text-tertiary" style="margin:var(--space-8) 0 0">در متن واقعی هنوز رقم لاتین است: <code id="ss02-raw"></code></p></div>
+  <h2>توابع</h2>
+  <p>نتیجه‌ها همین حالا با کد واقعی محاسبه شده‌اند.</p>
+  <div class="table-wrap"><table class="ttable" id="fn-table"><thead><tr><th>تابع</th><th>ورودی</th><th>خروجی</th></tr></thead><tbody></tbody></table></div>
+  <div data-code="JavaScript">import { toPersianDigits, formatToman, formatTimer } from './design-system/js/persian.js';
+
+priceEl.textContent = formatToman(124000);   // ۱۲۴٬۰۰۰ تومان
+timerEl.textContent = formatTimer(119);      // ۰۱:۵۹</div>
+</section>
+
+<section class="doc-page" data-page="spacing" data-group="پایه‌ها" data-icon="↔" data-title="فاصله‌گذاری">
+  <div class="doc-eyebrow">پایه‌ها</div>
+  <h1 class="text-h1">فاصله‌گذاری</h1>
+  <p class="doc-lead">مقیاس بر پایه‌ی ۴. برای padding، gap و فاصله‌ی بین بخش‌ها فقط از این مقادیر استفاده کنید.</p>
+  <div class="card" id="space-scale"></div>
+</section>
+
+<section class="doc-page" data-page="radius" data-group="پایه‌ها" data-icon="◜" data-title="گوشه و عمق">
+  <div class="doc-eyebrow">پایه‌ها</div>
+  <h1 class="text-h1">گوشه و عمق</h1>
+  <p class="doc-lead">گوشه‌های گرد و لبه‌ی سه‌بعدی زیر دکمه‌ها و کارت‌ها حس لمس‌پذیر و بازی‌گونه می‌دهند. فانگلیش به‌جای سایه‌ی محو از لبه‌ی توپر استفاده می‌کند.</p>
+  <h2>گردی گوشه</h2>
+  <p><code>lg</code> برای دکمه و کارت، <code>xl</code> برای برگه‌های پایین صفحه، <code>full</code> برای نوار پیشرفت و چیپ.</p>
+  <div class="radius-grid" id="radius-grid"></div>
+  <h2>عمق</h2>
+  <p>ارتفاع لبه‌ی زیرین. دکمه را فشار دهید تا لبه جمع شود.</p>
+  <div class="stage row" id="depth-row"></div>
+</section>
+
+<section class="doc-page" data-page="motion" data-group="پایه‌ها" data-icon="↻" data-title="حرکت">
+  <div class="doc-eyebrow">پایه‌ها</div>
+  <h1 class="text-h1">حرکت</h1>
+  <p class="doc-lead">حرکت‌ها کوتاه و فنری‌اند و همیشه معنا دارند: درست می‌پرد، غلط می‌لرزد، بازخورد از پایین بالا می‌آید. اگر کاربر «کاهش حرکت» را روشن کرده باشد، حرکت‌ها حذف می‌شوند.</p>
+  <div class="cols-3">
+    <div class="card stack" style="justify-items:center;text-align:center"><div class="motion-demo" id="m-pop">✓</div><b>پرش — جواب درست</b><code>pop — duration.base — easing.bounce</code><button class="btn btn--secondary" data-replay="m-pop:is-pop">پخش</button></div>
+    <div class="card stack" style="justify-items:center;text-align:center"><div class="motion-demo" id="m-shake" style="background:var(--color-feedback-incorrect)">✗</div><b>لرزش — جواب غلط</b><code>shake — duration.slow — easing.standard</code><button class="btn btn--secondary" data-replay="m-shake:is-shake">پخش</button></div>
+    <div class="card stack" style="justify-items:center;text-align:center;overflow:hidden"><div class="motion-demo" id="m-slide" style="background:var(--color-feedback-correct)">↑</div><b>ورود از پایین — بازخورد</b><code>slide-up — duration.base — easing.bounce</code><button class="btn btn--secondary" data-replay="m-slide:is-slide">پخش</button></div>
+  </div>
+  <h2>توکن‌ها</h2><p>مدت و منحنی حرکت.</p>
+  <div class="table-wrap"><table class="ttable" data-tokens="duration.,easing."></table></div>
+</section>
+
+<section class="doc-page" data-page="grid" data-group="پایه‌ها" data-icon="▦" data-title="گرید">
+  <div class="doc-eyebrow">پایه‌ها</div>
+  <h1 class="text-h1">گرید</h1>
+  <p class="doc-lead">موبایل ۴ ستون با حاشیه‌ی ۱۶ و فاصله‌ی ۲۰. همین منطق در تبلت به ۸ و در دسکتاپ به ۱۲ ستون می‌رسد.</p>
+  <div class="row" style="margin-bottom:var(--space-16)"><div class="seg" id="grid-seg"><button data-w="390" aria-pressed="true">موبایل</button><button data-w="768" aria-pressed="false">تبلت</button><button data-w="1280" aria-pressed="false">دسکتاپ</button></div><span class="text-body-sub text-tertiary" id="grid-info"></span></div>
+  <div id="grid-holder"><iframe id="grid-frame" title="نمونه‌ی گرید"></iframe></div>
+  <div class="table-wrap"><table class="ttable"><thead><tr><th>دستگاه</th><th>ستون</th><th>حاشیه‌ی کناری</th><th>فاصله‌ی ستون‌ها</th><th>عرض صفحه</th></tr></thead><tbody id="grid-table"></tbody></table></div>
+  <div data-code="HTML">&lt;div class="grid"&gt;
+  &lt;div class="col-4 col-t-4 col-d-6"&gt;mobile: full width — tablet and desktop: half&lt;/div&gt;
+  &lt;div class="col-full"&gt;always full width&lt;/div&gt;
+&lt;/div&gt;
+&lt;!-- add class "grid--show" to overlay the columns --&gt;</div>
+</section>
+
+<section class="doc-page" data-page="sound" data-group="پایه‌ها" data-icon="♪" data-title="صدا">
+  <div class="doc-eyebrow">پایه‌ها</div>
+  <h1 class="text-h1">صدا</h1>
+  <p class="doc-lead">صداهای اختصاصی فانگلیش، از صفر ساخته شده. هر صدا فقط یک معنا دارد. همیشه به تنظیم «بی‌صدا»ی کاربر احترام بگذارید (دکمه‌ی بالای صفحه).</p>
+  <div class="stack" id="sound-list"></div>
+  <div data-code="JavaScript">import { createAnswerFeedback } from './design-system/js/sounds.js';
+
+const feedback = createAnswerFeedback();
+feedback.answer(isCorrect);   // correct / incorrect, and streak-5 on every 5th in a row
+feedback.complete();          // lesson-complete</div>
+</section>
+
+<!-- ═════════ کامپوننت‌ها ═════════ -->
+<section class="doc-page" data-page="button" data-group="کامپوننت‌ها" data-icon="▭" data-title="دکمه">
+  <div class="doc-eyebrow">کامپوننت‌ها</div>
+  <h1 class="text-h1">دکمه</h1>
+  <p class="doc-lead">دکمه‌ی سه‌بعدی با لبه‌ی تیره که با فشار پایین می‌رود. در هر صفحه فقط یک دکمه‌ی اصلی.</p>
+  <div class="stage">
+    <div class="cols-2">
+      <div><div class="state-label">اصلی <code>.btn</code></div><button class="btn btn--block">ادامه</button></div>
+      <div><div class="state-label">ثانویه <code>.btn--secondary</code></div><button class="btn btn--secondary btn--block">از قبل عضوم</button></div>
+      <div><div class="state-label">درست <code>.btn--correct</code></div><button class="btn btn--correct btn--block">ادامه</button></div>
+      <div><div class="state-label">غلط <code>.btn--incorrect</code></div><button class="btn btn--incorrect btn--block">متوجه شدم</button></div>
+      <div><div class="state-label">غیرفعال <code>[disabled]</code></div><button class="btn btn--block" disabled>بررسی</button></div>
+      <div><div class="state-label">متنی <code>.btn--ghost</code></div><button class="btn btn--ghost btn--block">فعلاً نمی‌تونم صحبت کنم</button></div>
+    </div>
+  </div>
+  <h2>توکن‌ها</h2>
+  <p>هر ویژگی دکمه یک توکن دارد که به یک توکن معنایی وصل است. روی نام توکن بزنید تا کپی شود.</p>
+  <div class="table-wrap"><table class="ttable" data-tokens="button."></table></div>
+  <div data-code="HTML">&lt;button class="btn btn--block"&gt;ادامه&lt;/button&gt;
+&lt;button class="btn btn--secondary"&gt;از قبل عضوم&lt;/button&gt;
+&lt;button class="btn" disabled&gt;بررسی&lt;/button&gt;</div>
+</section>
+
+<section class="doc-page" data-page="option-card" data-group="کامپوننت‌ها" data-icon="☰" data-title="کارت گزینه">
+  <div class="doc-eyebrow">کامپوننت‌ها</div>
+  <h1 class="text-h1">کارت گزینه</h1>
+  <p class="doc-lead">برای جواب سؤال‌ها و انتخاب‌های ثبت‌نام. حالت درست با پرش و حالت غلط با لرزش ظاهر می‌شود.</p>
+  <div class="stage stack">
+    <div><div class="state-label">پیش‌فرض</div><button class="option-card"><span class="option-card__icon">🙂</span><span class="option-card__label">۵ دقیقه در روز</span><span class="option-card__meta">هر از گاهی</span></button></div>
+    <div><div class="state-label">انتخاب‌شده <code>.is-selected</code></div><button class="option-card is-selected"><span class="option-card__icon">😍</span><span class="option-card__label">۱۵ دقیقه در روز</span><span class="option-card__meta">جدی</span></button></div>
+    <div><div class="state-label">درست <code>.is-correct</code></div><button class="option-card is-correct"><span class="option-card__icon">🏠</span><span class="option-card__label">آیا تو با والدینت زندگی می‌کنی؟</span><span class="option-card__meta">۱</span></button></div>
+    <div><div class="state-label">غلط <code>.is-incorrect</code></div><button class="option-card is-incorrect"><span class="option-card__icon">🧳</span><span class="option-card__label">تو با دوستانت سفر می‌کنی؟</span><span class="option-card__meta">۲</span></button></div>
+  </div>
+  <h2>توکن‌ها</h2><p>رنگ‌های هر حالت جداگانه توکن دارند.</p>
+  <div class="table-wrap"><table class="ttable" data-tokens="option-card."></table></div>
+  <div data-code="HTML">&lt;button class="option-card is-selected"&gt;
+  &lt;span class="option-card__icon"&gt;😍&lt;/span&gt;
+  &lt;span class="option-card__label"&gt;۱۵ دقیقه در روز&lt;/span&gt;
+  &lt;span class="option-card__meta"&gt;جدی&lt;/span&gt;
+&lt;/button&gt;</div>
+</section>
+
+<section class="doc-page" data-page="progress" data-group="کامپوننت‌ها" data-icon="▬" data-title="نوار پیشرفت">
+  <div class="doc-eyebrow">کامپوننت‌ها</div>
+  <h1 class="text-h1">نوار پیشرفت</h1>
+  <p class="doc-lead">از راست پر می‌شود و با حرکت فنری جلو می‌رود. بالای هر درس و هر مرحله‌ی ثبت‌نام.</p>
+  <div class="stage stack"><div class="progress" role="progressbar" aria-label="پیشرفت نمونه"><div class="progress__fill" id="prog-demo" style="--value: 40%"></div></div>
+  <input type="range" id="prog-range" min="0" max="100" value="40" aria-label="مقدار پیشرفت"><span class="text-body-sub text-tertiary" id="prog-val"></span></div>
+  <h2>توکن‌ها</h2><p>ارتفاع، گردی، رنگ مسیر و رنگ پرشدگی.</p>
+  <div class="table-wrap"><table class="ttable" data-tokens="progress-bar."></table></div>
+  <div data-code="HTML">&lt;div class="progress" role="progressbar" aria-valuenow="40"&gt;
+  &lt;div class="progress__fill" style="--value: 40%"&gt;&lt;/div&gt;
+&lt;/div&gt;</div>
+</section>
+
+<section class="doc-page" data-page="input" data-group="کامپوننت‌ها" data-icon="⌨" data-title="ورودی متن">
+  <div class="doc-eyebrow">کامپوننت‌ها</div>
+  <h1 class="text-h1">ورودی متن</h1>
+  <p class="doc-lead">برای نام، شماره‌ی موبایل، ایمیل و کد یک‌بار مصرف. شماره و کد را پیش از ارسال با <code>toLatinDigits</code> تبدیل کنید.</p>
+  <div class="stage cols-2">
+    <div><div class="state-label">پیش‌فرض</div><input class="input" placeholder="شماره موبایل یا ایمیل"></div>
+    <div><div class="state-label">پرشده</div><input class="input" value="سارا"></div>
+    <div><div class="state-label">خطا <code>aria-invalid</code></div><input class="input" aria-invalid="true" value="۰۹۱۲"></div>
+    <div><div class="state-label">کد یک‌بار مصرف</div><input class="input" inputmode="numeric" placeholder="رمز یک بار مصرف" style="text-align:center"></div>
+  </div>
+  <h2>توکن‌ها</h2><p>حالت فوکوس با رنگ برند مشخص می‌شود.</p>
+  <div class="table-wrap"><table class="ttable" data-tokens="input."></table></div>
+</section>
+
+<section class="doc-page" data-page="feedback" data-group="کامپوننت‌ها" data-icon="▤" data-title="برگه‌ی بازخورد">
+  <div class="doc-eyebrow">کامپوننت‌ها</div>
+  <h1 class="text-h1">برگه‌ی بازخورد</h1>
+  <p class="doc-lead">بعد از زدن «بررسی» از پایین صفحه بالا می‌آید، همراه با صدای درست یا غلط.</p>
+  <div class="stage cols-2" style="align-items:end">
+    <div class="feedback-sheet feedback-sheet--correct"><div class="feedback-sheet__title">آفرین! 👏</div><button class="btn btn--correct btn--block">ادامه</button></div>
+    <div class="feedback-sheet feedback-sheet--incorrect"><div class="feedback-sheet__title">جواب درست:</div><div>آیا تو با والدینت زندگی می‌کنی؟</div><button class="btn btn--incorrect btn--block">متوجه شدم</button></div>
+  </div>
+  <h2>توکن‌ها</h2><p>پس‌زمینه و متن برای هر دو حالت.</p>
+  <div class="table-wrap"><table class="ttable" data-tokens="feedback-sheet."></table></div>
+</section>
+
+<section class="doc-page" data-page="stats" data-group="کامپوننت‌ها" data-icon="🔥" data-title="آمار و نشان">
+  <div class="doc-eyebrow">کامپوننت‌ها</div>
+  <h1 class="text-h1">آمار و نشان</h1>
+  <p class="doc-lead">نوار بالای صفحه‌ی خانه: زنجیره‌ی روزها، امتیاز، الماس و جان. وقتی مقدار صفر است، خاکستری می‌شود.</p>
+  <div class="stage row">
+    <span class="stat-chip stat-chip--streak">🔥 <span data-num="12"></span></span>
+    <span class="stat-chip stat-chip--xp">🏆 <span data-num="340"></span></span>
+    <span class="stat-chip stat-chip--gem">💎 <span data-num="1250"></span></span>
+    <span class="stat-chip stat-chip--heart">❤️ <span data-num="5"></span></span>
+    <span class="stat-chip stat-chip--streak is-inactive">🔥 <span data-num="0"></span></span>
+    <span class="badge">بالارزش‌ترین</span>
+    <span class="badge">جدید</span>
+  </div>
+  <h2>توکن‌ها</h2><p>هر آمار رنگ گیمیفیکیشن خودش را دارد.</p>
+  <div class="table-wrap"><table class="ttable" data-tokens="stat-chip.,badge."></table></div>
+</section>
+
+<!-- ═════════ الگوها ═════════ -->
+<section class="doc-page" data-page="pattern-question" data-group="الگوها" data-icon="؟" data-title="صفحه‌ی سؤال">
+  <div class="doc-eyebrow">الگوها</div>
+  <h1 class="text-h1">صفحه‌ی سؤال</h1>
+  <p class="doc-lead">کامپوننت‌ها کنار هم، با صدا. یک گزینه انتخاب کنید و «بررسی» را بزنید. پنج جواب درست پشت سر هم صدای ویژه دارد و پر شدن نوار، صدای پایان درس.</p>
+  <div class="phone" id="quiz">
+    <div class="phone__status"><span data-num-text="9:41"></span><span>●●●</span></div>
+    <div class="phone__body">
+      <div class="quiz-top"><button aria-label="بستن">✕</button><div class="progress" style="flex:1"><div class="progress__fill" id="quiz-progress" style="--value: 0%"></div></div><span class="stat-chip stat-chip--heart">❤️ <span id="quiz-hearts"></span></span></div>
+      <h3 class="text-h3" style="margin:var(--space-8) 0 0">ترجمه‌ی درست رو انتخاب کن</h3>
+      <p class="text-subheading" lang="en" id="quiz-q" style="margin:0"></p>
+      <div class="stack" id="quiz-options"></div>
+    </div>
+    <div id="quiz-feedback"></div>
+    <div class="phone__foot" id="quiz-foot"><button class="btn btn--block" id="quiz-check" disabled>بررسی</button></div>
+  </div>
+</section>
+
+<section class="doc-page" data-page="pattern-goal" data-group="الگوها" data-icon="◷" data-title="انتخاب هدف روزانه">
+  <div class="doc-eyebrow">الگوها</div>
+  <h1 class="text-h1">انتخاب هدف روزانه</h1>
+  <p class="doc-lead">نمونه‌ی یک مرحله‌ی ثبت‌نام: نوار پیشرفت، سؤال، کارت‌های گزینه و دکمه‌ی اصلی که تا انتخاب نشود غیرفعال است.</p>
+  <div class="phone">
+    <div class="phone__status"><span data-num-text="9:41"></span><span>●●●</span></div>
+    <div class="phone__body">
+      <div class="quiz-top"><button aria-label="بازگشت">→</button><div class="progress" style="flex:1"><div class="progress__fill" style="--value: 50%"></div></div></div>
+      <h3 class="text-h2" style="margin:var(--space-16) 0 var(--space-8)">روزی چقدر می‌تونی واسه یادگیری وقت بذاری؟</h3>
+      <div class="stack" id="goal-options"></div>
+      <p class="text-caption-1 text-tertiary" style="text-align:center;margin-top:auto">همیشه می‌تونی توی تنظیمات تغییرش بدی</p>
+    </div>
+    <div class="phone__foot"><button class="btn btn--block" id="goal-btn" disabled>ادامه</button></div>
+  </div>
+</section>
+
+<!-- ═════════ منابع ═════════ -->
+<section class="doc-page" data-page="files" data-group="منابع" data-icon="⎘" data-title="فایل‌ها و ساخت">
+  <div class="doc-eyebrow">منابع</div>
+  <h1 class="text-h1">فایل‌ها و ساخت</h1>
+  <p class="doc-lead">فایل‌های توکن تنها منبع حقیقت‌اند. بقیه از روی آن‌ها ساخته می‌شوند.</p>
+  <div data-code="ساختار پوشه‌ها">design-system/
+├── tokens/     primitives, semantic, components   ← edit these
+├── build/      tokens.css, tokens.resolved.json, tokens.js   ← generated
+├── css/        fonts, base, grid, components
+├── js/         persian.js, sounds.js
+├── scripts/    build-tokens.mjs, make-sounds.py, build-preview.py
+└── index.html  this page
+assets/fonts/peyda/   woff2 (web), ttf (iOS, Android)
+assets/sounds/        correct, incorrect, streak-5, lesson-complete (.wav, .mp3)</div>
+  <h2>بعد از تغییر توکن</h2>
+  <p>این دستورها را از ریشه‌ی مخزن اجرا کنید.</p>
+  <div data-code="Terminal">node design-system/scripts/build-tokens.mjs      # tokens → build/
+python3 design-system/scripts/build-preview.py   # one-file copy of this page</div>
+</section>
+
+<section class="doc-page" data-page="native" data-group="منابع" data-icon="📱" data-title="iOS و اندروید">
+  <div class="doc-eyebrow">منابع</div>
+  <h1 class="text-h1">iOS و اندروید</h1>
+  <p class="doc-lead">اپ‌های بومی همان توکن‌ها، فونت‌ها و صداها را استفاده می‌کنند.</p>
+  <div class="cols-2">
+    <div class="card"><b>توکن‌ها</b><p class="text-body-sub text-secondary"><code>build/tokens.resolved.json</code> مقدار نهایی هر توکن را دارد. از آن برای ساخت رنگ‌ها و اندازه‌ها در Swift و Kotlin استفاده کنید.</p></div>
+    <div class="card"><b>فونت</b><p class="text-body-sub text-secondary">فایل‌های <code>ttf</code> در <code>assets/fonts/peyda/ttf</code>. در اپ بومی رقم‌ها را با تابع تبدیل فارسی کنید، چون <code>ss02</code> فقط در وب روشن است.</p></div>
+    <div class="card"><b>صدا</b><p class="text-body-sub text-secondary">فایل‌های <code>assets/sounds</code> با همان نام‌ها: AVAudioPlayer در iOS و SoundPool در اندروید.</p></div>
+    <div class="card"><b>فیگما</b><p class="text-body-sub text-secondary">فایل‌های توکن در قالب استاندارد W3C هستند و با افزونه‌هایی مثل Tokens Studio وارد فیگما می‌شوند.</p></div>
+  </div>
+</section>
+
+    <nav class="doc-pager" id="pager" aria-label="صفحه‌ی قبلی و بعدی"></nav>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script type="module">
 import { sounds, createAnswerFeedback } from './js/sounds.js';
-import { toPersianDigits, formatNumber } from './js/persian.js';
+import { toPersianDigits, toLatinDigits, formatNumber, formatToman, formatPercent, formatTimer } from './js/persian.js';
 
-const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-const el = (tag, attrs = {}, ...kids) => { const e = Object.assign(document.createElement(tag), attrs); e.append(...kids); return e; };
-
-// Colour ramps — read straight from the CSS variables so this page can never drift from the tokens
-const ramps = { orange: 'نارنجی (برند)', green: 'سبز', lime: 'لیمویی', blue: 'آبی', red: 'قرمز', yellow: 'زرد', amber: 'کهربایی', purple: 'بنفش', navy: 'سرمه‌ای', neutral: 'خنثی' };
-const steps = ['100','200','300','400','500','600','700','800','900','1000'];
-for (const [key, label] of Object.entries(ramps)) {
-  const ramp = el('div', { className: 'ramp ltr' });
-  [...steps.map((s) => [s, `--color-${key}-${s}`]), ['α10', `--color-${key}-alpha-10`], ['α50', `--color-${key}-alpha-50`]].forEach(([s, v], i) => {
-    const val = css(v), dark = i >= 5 && i < 10 && key !== 'yellow';
-    const sw = el('div', { className: 'sw' + (s.startsWith('α') ? ' alpha-bg' : '') }, el('b', { textContent: s }), el('code', { textContent: val }));
-    sw.style.background = s.startsWith('α') ? `linear-gradient(${val}, ${val}), conic-gradient(#eee 25%, #fff 0 50%, #eee 0 75%, #fff 0) 0 0 / 12px 12px` : val;
-    sw.style.color = dark ? '#fff' : '#1F1F1F';
-    sw.title = v;
-    ramp.append(sw);
-  });
-  document.getElementById('ramps').append(el('div', { className: 'ramp__name', textContent: `${label} — ${key}` }), ramp);
-}
-
-// Semantic colours
-const semantic = [...document.styleSheets].flatMap((s) => { try { return [...s.cssRules]; } catch { return []; } })
-  .filter((r) => r.selectorText === ':root').flatMap((r) => [...r.style]).filter((p) => /^--color-(brand|text|bg|border|feedback-(correct|incorrect|info|warning|error|success)|gamification)/.test(p));
-for (const p of semantic) {
-  const sw = el('i'); sw.style.background = `var(${p})`;
-  const raw = [...document.styleSheets].flatMap((s) => { try { return [...s.cssRules]; } catch { return []; } }).find((r) => r.selectorText === ':root')?.style.getPropertyValue(p).trim();
-  document.getElementById('semantic').append(el('div', { className: 'sem' }, sw, el('div', {}, el('span', { className: 'ltr', textContent: p }), el('small', { className: 'ltr', textContent: `${raw} → ${css(p)}` }))));
-}
-
-// Type scale
-const styles = [['display','نمایش'],['h1','تیتر ۱'],['h2','تیتر ۲'],['h3','تیتر ۳'],['subheading','زیرتیتر'],['body','متن'],['body-sub','متن فرعی'],['caption-1','کپشن ۱'],['caption-2','کپشن ۲']];
-const weights = [['light','نازک'],['regular','معمولی'],['medium','متوسط'],['semibold','نیمه‌ضخیم'],['bold','ضخیم']];
-for (const [key, label] of styles) {
-  const size = css(`--typography-${key}-font-size`) || css(css(`--typography-${key}-font-size`));
-  const row = el('div', { className: 'type-row' },
-    el('div', {}, el('div', { className: 'fw-bold', textContent: label }), el('div', { className: 'meta', textContent: toPersianDigits(`${parseInt(getComputedStyle(Object.assign(document.body.appendChild(el('span', { className: `text-${key}` })), {})).fontSize)}px`) })),
-    el('div', { className: 'weights' }, ...weights.map(([w, wl]) => el('span', { className: `text-${key} fw-${w}`, textContent: `فانگلیش ${wl} ۱۲۳` }))));
-  document.getElementById('type-scale').append(row);
-}
-document.querySelectorAll('body > span[class^="text-"]').forEach((s) => s.remove());
-
-// Grid demo
-const demo = document.getElementById('grid-demo');
-const bp = document.getElementById('bp');
-const renderGrid = () => {
-  const cols = parseInt(getComputedStyle(demo).getPropertyValue('--grid-columns'));
-  demo.replaceChildren(...Array.from({ length: cols }, (_, i) => el('div', { className: 'col-1 cell', textContent: toPersianDigits(i + 1) })),
-    el('div', { className: 'col-full cell', textContent: 'تمام‌عرض' }));
-  bp.textContent = toPersianDigits(cols === 4 ? `موبایل، ${cols} ستون` : cols === 8 ? `تبلت، ${cols} ستون` : `دسکتاپ، ${cols} ستون`);
+const T = window.FUNGLISH_TOKENS;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const el = (tag, attrs = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === 'style') e.style.cssText = v;
+    else if (k.startsWith('on') || ['className', 'textContent', 'href', 'title', 'hidden', 'disabled', 'value'].includes(k)) e[k] = v;
+    else e.setAttribute(k, v);
+  }
+  e.append(...kids.filter((k) => k !== null && k !== undefined && k !== false));
+  return e;
 };
-renderGrid(); addEventListener('resize', renderGrid);
+const fa = toPersianDigits;
 
-// Numbers
-document.querySelectorAll('[data-num]').forEach((n) => (n.textContent = formatNumber(Number(n.dataset.num))));
+// ── Toast + copy ──
+let toastTimer;
+const toast = (msg) => { const t = $('#toast'); t.textContent = msg; t.classList.add('is-on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('is-on'), 1600); };
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); }
+  catch { const ta = el('textarea', { value: text }); document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+  toast('کپی شد: ' + text);
+}
 
-// Sounds
-document.querySelectorAll('[data-sound]').forEach((b) => b.addEventListener('click', () => sounds.play(b.dataset.sound)));
+// ── Code panels ──
+for (const block of $$('[data-code]')) {
+  const code = block.textContent.replace(/^\n/, '');
+  block.replaceWith(el('div', { className: 'code' },
+    el('div', { className: 'code__head' }, el('span', { textContent: block.dataset.code }), el('button', { className: 'copy', textContent: '⧉ کپی', onclick: () => copy(code) })),
+    el('pre', { textContent: code })));
+}
 
-// Interactive question
-const feedback = createAnswerFeedback();
-const options = [['🏠', 'آیا تو با والدینت زندگی می‌کنی؟', true], ['👨‍👩‍👧', 'والدینت کجا زندگی می‌کنن؟', false], ['🧳', 'تو با دوستانت سفر می‌کنی؟', false]];
-const box = document.getElementById('quiz-options'), check = document.getElementById('quiz-check'), fb = document.getElementById('quiz-feedback');
-let picked = null, progress = 20;
-const reset = () => {
-  picked = null; check.disabled = true; check.textContent = 'بررسی'; check.className = 'btn btn--block'; fb.replaceChildren();
-  box.replaceChildren(...options.map(([icon, label, ok], i) => {
-    const b = el('button', { className: 'option-card' }, el('span', { className: 'option-card__icon', textContent: icon }), el('span', { className: 'option-card__label', textContent: label }), el('span', { className: 'option-card__meta', textContent: toPersianDigits(i + 1) }));
-    b.onclick = () => { box.querySelectorAll('.option-card').forEach((o) => o.classList.remove('is-selected')); b.classList.add('is-selected'); picked = { b, ok }; check.disabled = false; };
+// ── Navigation: sidebar, filter, hash routing, pager ──
+const pages = $$('.doc-page');
+const nav = $('#nav');
+for (const g of [...new Set(pages.map((p) => p.dataset.group))]) {
+  nav.append(el('div', { className: 'doc-group' }, el('div', { className: 'doc-group__label', textContent: g }),
+    ...pages.filter((p) => p.dataset.group === g).map((p) => el('a', { className: 'doc-link', href: '#' + p.dataset.page, 'data-page': p.dataset.page },
+      el('span', { className: 'doc-link__icon', textContent: p.dataset.icon, 'aria-hidden': 'true' }), el('span', { textContent: p.dataset.title })))));
+}
+const emptyMsg = el('div', { className: 'doc-empty', textContent: 'صفحه‌ای پیدا نشد', hidden: true });
+nav.append(emptyMsg);
+$('#filter').addEventListener('input', (e) => {
+  const q = e.target.value.trim().toLowerCase(); let any = false;
+  $$('.doc-group', nav).forEach((g) => {
+    let shown = 0;
+    $$('.doc-link', g).forEach((a) => {
+      const page = $(`.doc-page[data-page="${a.dataset.page}"]`);
+      const hit = !q || (a.textContent + ' ' + page.textContent).toLowerCase().includes(q);
+      a.hidden = !hit; shown += hit;
+    });
+    g.hidden = !shown; any ||= shown > 0;
+  });
+  emptyMsg.hidden = any;
+});
+function route() {
+  const id = location.hash.slice(1) || 'intro';
+  const page = pages.find((p) => p.dataset.page === id) || pages[0];
+  pages.forEach((p) => (p.hidden = p !== page));
+  $$('.doc-link').forEach((a) => (a.dataset.page === page.dataset.page ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+  const i = pages.indexOf(page), prev = pages[i - 1], next = pages[i + 1];
+  $('#pager').replaceChildren(
+    prev ? el('a', { href: '#' + prev.dataset.page }, el('small', { textContent: 'قبلی' }), prev.dataset.title) : el('span'),
+    next ? el('a', { href: '#' + next.dataset.page, className: 'next' }, el('small', { textContent: 'بعدی' }), next.dataset.title) : el('span'));
+  document.title = `${page.dataset.title} — سیستم طراحی فانگلیش`;
+  document.body.classList.remove('nav-open'); $('#menu-btn').setAttribute('aria-expanded', 'false');
+  if (page.dataset.page === 'grid') renderGridFrame();
+  window.scrollTo({ top: 0 });
+}
+addEventListener('hashchange', route);
+$('#menu-btn').addEventListener('click', (e) => { e.stopPropagation(); const open = document.body.classList.toggle('nav-open'); $('#menu-btn').setAttribute('aria-expanded', String(open)); });
+document.addEventListener('click', (e) => { if (document.body.classList.contains('nav-open') && !e.target.closest('#sidebar')) document.body.classList.remove('nav-open'); });
+
+// ── Mute ──
+const syncMute = () => { $('#mute-icon').textContent = sounds.muted ? '🔇' : '🔊'; $('#mute-label').textContent = sounds.muted ? 'بی‌صدا' : 'صدا روشن'; $('#mute-btn').setAttribute('aria-pressed', String(sounds.muted)); };
+$('#mute-btn').addEventListener('click', () => { sounds.setMuted(!sounds.muted); syncMute(); });
+syncMute();
+
+// ── Persian numbers in static markup ──
+$$('[data-num]').forEach((n) => (n.textContent = formatNumber(Number(n.dataset.num))));
+$$('[data-num-text]').forEach((n) => (n.textContent = fa(n.dataset.numText)));
+
+// ── Token helpers ──
+const tokensWith = (prefixes) => Object.entries(T).filter(([p]) => prefixes.some((x) => p.startsWith(x)));
+const show = (v) => Array.isArray(v) ? (typeof v[0] === 'number' ? `cubic-bezier(${v.join(', ')})` : v.join(', '))
+  : typeof v === 'object' ? `${v.fontSize} / ${v.fontWeight} / ${v.lineHeight}` : String(v);
+const hasAlpha = (hex) => typeof hex === 'string' && hex.length === 9;
+const chipBg = (t) => hasAlpha(t.value) ? `background:linear-gradient(var(${t.css}),var(${t.css})),conic-gradient(#eee 25%,#fff 0 50%,#eee 0 75%,#fff 0) 0 0/12px 12px` : `background:var(${t.css})`;
+function swatch(path) {
+  const t = T[path];
+  return el('button', { className: 'swatch', title: `کپی var(${t.css})`, onclick: () => copy(`var(${t.css})`) },
+    el('div', { className: 'swatch__chip', style: chipBg(t) }),
+    el('code', { className: 'swatch__name', textContent: path }),
+    el('code', { className: 'swatch__val', textContent: (t.ref ? t.ref + ' → ' : '') + t.value }),
+    t.description ? el('span', { className: 'swatch__desc', textContent: t.description }) : null);
+}
+function tokenTable(table) {
+  const rows = tokensWith(table.dataset.tokens.split(','));
+  table.replaceChildren(
+    el('thead', {}, el('tr', {}, el('th', { textContent: 'توکن' }), el('th', { textContent: 'ارجاع به' }), el('th', { textContent: 'مقدار' }))),
+    el('tbody', {}, ...rows.map(([p, t]) => el('tr', {},
+      el('td', {}, el('code', { textContent: t.css, title: 'کپی', onclick: () => copy(`var(${t.css})`) })),
+      el('td', {}, t.ref ? el('code', { className: 'ref', textContent: t.ref }) : el('span', { className: 'ref', textContent: '—' })),
+      el('td', {}, t.type === 'color' ? el('span', { className: 'dot', style: chipBg(t) }) : null, el('code', { textContent: show(t.value) }))))));
+}
+
+// ── Intro stats ──
+const layerCount = (l) => Object.values(T).filter((t) => t.layer === l).length;
+$('#token-stats').append(...[['کل توکن‌ها', Object.keys(T).length], ['پایه', layerCount('primitives')], ['معنایی', layerCount('semantic')], ['کامپوننت', layerCount('components')]]
+  .map(([label, n]) => el('div', { className: 'stat' }, el('b', { textContent: formatNumber(n) }), el('span', { textContent: label }))));
+
+// ── Playground: overrides written on <html>, so every bound component follows ──
+const root = document.documentElement.style;
+const brandProps = ['--color-brand-primary', '--color-brand-primary-hover', '--color-brand-primary-depth', '--color-brand-primary-subtle', '--color-text-brand', '--color-border-brand'];
+const brands = [['orange', 'نارنجی برند'], ['orange-dark', 'نارنجی تیره (دسترس‌پذیرتر)'], ['blue', 'آبی'], ['purple', 'بنفش']];
+const brandBox = $('#pg-brand');
+brands.forEach(([fam, label], i) => brandBox.append(el('button', {
+  'aria-label': label, title: label, 'aria-pressed': String(i === 0), style: `background:var(--color-${fam === 'orange-dark' ? 'orange-700' : fam + '-600'})`,
+  onclick: (e) => {
+    $$('button', brandBox).forEach((b) => b.setAttribute('aria-pressed', String(b === e.currentTarget)));
+    brandProps.forEach((p) => root.removeProperty(p));
+    if (fam === 'orange') return;
+    const f = fam === 'orange-dark' ? 'orange' : fam, base = fam === 'orange-dark' ? 700 : 600;
+    root.setProperty('--color-brand-primary', `var(--color-${f}-${base})`);
+    root.setProperty('--color-brand-primary-hover', `var(--color-${f}-${base - 100})`);
+    root.setProperty('--color-brand-primary-depth', `var(--color-${f}-${base + 200})`);
+    root.setProperty('--color-brand-primary-subtle', `var(--color-${f}-alpha-10)`);
+    root.setProperty('--color-text-brand', `var(--color-${f}-${base})`);
+    root.setProperty('--color-border-brand', `var(--color-${f}-${base})`);
+  },
+})));
+const bindRange = (id, prop, label) => {
+  const r = $(id), out = $(label);
+  const sync = () => { root.setProperty(prop, r.value + 'px'); out.textContent = fa(r.value + 'px'); };
+  r.addEventListener('input', sync); out.textContent = fa(r.value + 'px');
+  return () => { root.removeProperty(prop); r.value = r.defaultValue; out.textContent = fa(r.value + 'px'); };
+};
+const resetRadius = bindRange('#pg-radius', '--radius-lg', '#pg-radius-val');
+const resetDepth = bindRange('#pg-depth', '--depth-md', '#pg-depth-val');
+$('#pg-reset').addEventListener('click', () => { resetRadius(); resetDepth(); $$('button', brandBox)[0].click(); });
+
+// ── Palette ──
+const ramps = { orange: 'نارنجی — برند', green: 'سبز — جواب درست', lime: 'لیمویی', blue: 'آبی — اطلاعات، الماس', red: 'قرمز — جواب غلط، جان', yellow: 'زرد — امتیاز', amber: 'کهربایی — زنجیره‌ی روزها', purple: 'بنفش — پرو', navy: 'سرمه‌ای', neutral: 'خنثی — متن، سطح، خط' };
+const steps = ['100', '200', '300', '400', '500', '600', '700', '800', '900', '1000'];
+for (const [key, label] of Object.entries(ramps)) {
+  const ramp = el('div', { className: 'ramp' });
+  [...steps.map((s) => [s, `color.${key}.${s}`]), ['α10', `color.${key}.alpha.10`], ['α50', `color.${key}.alpha.50`]].forEach(([s, path], i) => {
+    const t = T[path]; const dark = i >= 5 && i < 10 && key !== 'yellow';
+    ramp.append(el('button', { title: `کپی var(${t.css})`, onclick: () => copy(`var(${t.css})`), style: `color:${dark ? '#fff' : '#1F1F1F'};${chipBg(t)}` },
+      el('b', { textContent: s }), el('small', { textContent: t.value })));
+  });
+  $('#ramps').append(el('div', { className: 'ramp-title' }, el('b', { textContent: label }), el('code', { className: 'text-tertiary', textContent: `color.${key}` })), ramp);
+}
+$('#status-swatches').append(...Object.keys(T).filter((p) => p.startsWith('color.status.')).map(swatch));
+
+// ── Semantic groups ──
+const semGroups = [
+  ['color.brand.', 'برند', 'نارنجی فانگلیش در حالت‌های مختلف، و گرادیان صفحه‌ی آغاز.'],
+  ['color.text.', 'متن', 'اصلی برای محتوا، ثانویه برای برچسب، سوم برای راهنما.'],
+  ['color.bg.', 'پس‌زمینه', 'صفحه، سطح‌ها و لایه‌ی روی صفحه.'],
+  ['color.border.', 'خط و حاشیه', 'جداکننده‌ها، حاشیه‌ی کارت‌ها و حلقه‌ی فوکوس.'],
+  ['color.feedback.', 'بازخورد', 'درست سبز، غلط قرمز، همراه با رنگ لبه‌ی دکمه و پس‌زمینه‌ی ملایم.'],
+  ['color.gamification.', 'گیمیفیکیشن', 'زنجیره‌ی روزها، امتیاز، جان، الماس و پرو.'],
+];
+for (const [prefix, title, desc] of semGroups) {
+  $('#semantic-groups').append(el('h2', { textContent: title }), el('p', { textContent: desc }),
+    el('div', { className: 'swatches' }, ...Object.keys(T).filter((p) => p.startsWith(prefix) && T[p].layer === 'semantic').map(swatch)));
+}
+
+// ── Typography ──
+const weightNames = [['light', 'نازک'], ['regular', 'معمولی'], ['medium', 'متوسط'], ['semibold', 'نیمه‌ضخیم'], ['bold', 'ضخیم']];
+$('#weight-strip').append(...weightNames.map(([w, n]) => el('div', {}, el('b', { className: `fw-${w}`, textContent: 'پیدا' }), el('span', { textContent: `${n} — ${fa(T['font.weight.' + w].value)}` }))));
+const styles = [['display', 'نمایش'], ['h1', 'تیتر ۱'], ['h2', 'تیتر ۲'], ['h3', 'تیتر ۳'], ['subheading', 'زیرتیتر'], ['body', 'متن'], ['body-sub', 'متن فرعی'], ['caption-1', 'کپشن ۱'], ['caption-2', 'کپشن ۲']];
+for (const [key, label] of styles) {
+  const v = T['typography.' + key].value;
+  $('#type-scale').append(el('div', { className: 'type-spec' },
+    el('div', { className: 'type-spec__meta' }, el('b', { textContent: label }), el('span', { textContent: fa(`${v.fontSize} — ارتفاع خط ${v.lineHeight}`) }), el('br'), el('code', { className: 'text-tertiary', textContent: `.text-${key}` })),
+    el('div', { className: 'weights' }, ...weightNames.map(([w, n]) => el('span', { className: `text-${key} fw-${w}`, textContent: `${n} ۱۲۳` })))));
+}
+
+// ── Numbers ──
+const ss = $('#ss02-input'); const syncSS = () => ($('#ss02-raw').textContent = ss.value); ss.addEventListener('input', syncSS); syncSS();
+const fns = [['toPersianDigits', 'Level 12 — 3/4', toPersianDigits], ['formatNumber', 1499000, formatNumber], ['formatToman', 124000, formatToman], ['formatPercent', 0.75, formatPercent], ['formatTimer', 119, formatTimer], ['toLatinDigits', '۰۹۱۲۳۴۵۶۷۸۹', toLatinDigits]];
+$('#fn-table tbody').append(...fns.map(([name, input, fn]) => el('tr', {},
+  el('td', {}, el('code', { textContent: name })), el('td', {}, el('code', { textContent: JSON.stringify(input) })),
+  el('td', { className: 'fw-semibold', textContent: fn(input), style: name === 'toLatinDigits' ? 'font-feature-settings:normal' : '' }))));
+
+// ── Spacing / radius / depth ──
+$('#space-scale').append(...Object.keys(T).filter((p) => p.startsWith('space.')).map((p) => el('div', { className: 'space-row' },
+  el('code', { textContent: T[p].css }), el('span', { textContent: fa(T[p].value) }), el('div', {}, el('div', { className: 'space-bar', style: `width:var(${T[p].css})` })))));
+$('#radius-grid').append(...Object.keys(T).filter((p) => p.startsWith('radius.')).map((p) => el('div', { className: 'stack', style: 'gap:var(--space-4);text-align:center' },
+  el('div', { className: 'radius-box', style: `border-radius:min(var(${T[p].css}), 50%)` }), el('code', { textContent: p }), el('span', { className: 'text-caption-1 text-tertiary', textContent: fa(T[p].value) }))));
+$('#depth-row').append(...Object.keys(T).filter((p) => p.startsWith('depth.')).map((p) => el('div', { className: 'stack', style: 'justify-items:center' },
+  el('button', { className: 'btn', style: `--button-depth:var(${T[p].css})`, textContent: 'فشار بده' }), el('code', { textContent: `${p} — ${T[p].value}` }))));
+
+// ── Motion ──
+$$('[data-replay]').forEach((b) => b.addEventListener('click', () => { const [id, cls] = b.dataset.replay.split(':'); const n = $('#' + id); n.classList.remove(cls); void n.offsetWidth; n.classList.add(cls); }));
+
+// ── Token tables ──
+$$('table[data-tokens]').forEach(tokenTable);
+
+// ── Grid: drawn inside an iframe set to the device width, so the real grid.css media queries apply ──
+$('#grid-table').append(...[['موبایل', 'mobile', '< 600px'], ['تبلت', 'tablet', '600–1023px'], ['دسکتاپ', 'desktop', '≥ 1024px']].map(([n, k, w]) => el('tr', {},
+  el('td', { textContent: n }), el('td', { textContent: fa(T[`grid.${k}.columns`].value) }), el('td', { textContent: fa(T[`grid.${k}.margin`].value) }), el('td', { textContent: fa(T[`grid.${k}.gutter`].value) }), el('td', {}, el('code', { textContent: w })))));
+let gridW = 390;
+const FRAME_H = 200;
+function renderGridFrame() {
+  const frame = $('#grid-frame'), holder = $('#grid-holder');
+  const scale = Math.min(1, holder.clientWidth / gridW);
+  frame.style.width = gridW + 'px'; frame.style.height = FRAME_H + 'px'; frame.style.transform = `scale(${scale})`;
+  holder.style.height = Math.ceil(FRAME_H * scale) + 'px';
+  const styles = $$('link[rel="stylesheet"], style').map((n) => n.outerHTML).join('');
+  frame.srcdoc = `<!DOCTYPE html><html lang="fa" dir="rtl"><head><base href="${document.baseURI}">${styles}
+<style>html,body{margin:0;background:transparent;overflow:hidden}.wrap{border:1px solid var(--color-border-default);border-radius:16px;background:var(--color-bg-surface);padding-block:16px 4px;min-height:${FRAME_H - 2}px;box-sizing:border-box}</style></head>
+<body><div class="wrap"><div class="grid grid--show grid-demo" id="g"></div></div><script>
+const g=document.getElementById('g');const fa=s=>String(s).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const n=parseInt(getComputedStyle(g).getPropertyValue('--grid-columns'));const half=n===4?'col-full':n===8?'col-4':'col-6';
+g.innerHTML=Array.from({length:n},(_,i)=>'<div class="col-1 cell">'+fa(i+1)+'</div>').join('')+'<div class="col-full cell">تمام‌عرض</div><div class="'+half+' cell">نیمه</div><div class="'+half+' cell">نیمه</div>';
+<\/script></body></html>`;
+  const k = gridW < 600 ? 'mobile' : gridW < 1024 ? 'tablet' : 'desktop';
+  $('#grid-info').textContent = fa(`عرض ${gridW}px — ${T[`grid.${k}.columns`].value} ستون، حاشیه‌ی ${T[`grid.${k}.margin`].value}، فاصله‌ی ${T[`grid.${k}.gutter`].value}`);
+}
+$$('#grid-seg button').forEach((b) => b.addEventListener('click', () => { $$('#grid-seg button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); gridW = Number(b.dataset.w); renderGridFrame(); }));
+addEventListener('resize', () => { if (!$('[data-page="grid"]').hidden) renderGridFrame(); });
+
+// ── Sounds page ──
+const soundInfo = [
+  ['correct', '✓', 'جواب درست', 'هر بار که کاربر درست جواب می‌دهد.', '--button-correct-bg', '--button-correct-depth-color'],
+  ['incorrect', '✗', 'جواب غلط', 'هر بار که کاربر غلط جواب می‌دهد. ملایم، نه آزارنده.', '--button-incorrect-bg', '--button-incorrect-depth-color'],
+  ['streak-5', '🔥', 'پنج جواب درست پشت سر هم', 'به‌جای صدای درست، در هر پنجمین جواب درست پیاپی.', '--color-gamification-streak', '--color-amber-800'],
+  ['lesson-complete', '🎉', 'پایان درس', 'وقتی نوار پیشرفت درس پر می‌شود.', '--color-brand-primary', '--color-brand-primary-depth'],
+];
+$('#sound-list').append(...soundInfo.map(([name, icon, title, when, bg, d]) => el('div', { className: 'card sound-card' },
+  el('button', { className: 'play', 'aria-label': 'پخش ' + title, style: `background:var(${bg});--_d:var(${d})`, textContent: icon, onclick: () => { if (sounds.muted) toast('صدا خاموش است'); sounds.play(name); } }),
+  el('div', {}, el('b', { textContent: title }), el('p', { textContent: when })),
+  el('code', { className: 'text-tertiary', textContent: `${name}.mp3` }))));
+
+// ── Progress demo ──
+const pr = $('#prog-range'); const syncProg = () => { $('#prog-demo').style.setProperty('--value', pr.value + '%'); $('#prog-val').textContent = formatPercent(pr.value / 100); };
+pr.addEventListener('input', syncProg); syncProg();
+
+// ── Pattern: question screen ──
+const questions = [
+  ['Do you live with your parents?', [['🏠', 'آیا تو با والدینت زندگی می‌کنی؟', true], ['👨‍👩‍👧', 'والدینت کجا زندگی می‌کنن؟', false], ['🧳', 'تو با دوستانت سفر می‌کنی؟', false]]],
+  ['I drink tea every morning.', [['☕', 'من هر صبح چای می‌نوشم.', true], ['🍵', 'من صبح‌ها قهوه دوست دارم.', false], ['🌙', 'من هر شب چای می‌نوشم.', false]]],
+  ['Where is the train station?', [['🚌', 'ایستگاه اتوبوس کجاست؟', false], ['🚉', 'ایستگاه قطار کجاست؟', true], ['✈️', 'فرودگاه کجاست؟', false]]],
+  ['She is my sister.', [['👩', 'او خواهر من است.', true], ['👨', 'او برادر من است.', false], ['👧', 'او دختر من است.', false]]],
+  ['How much is this book?', [['📕', 'این کتاب چند است؟', true], ['📖', 'این کتاب مال کیست؟', false], ['📚', 'کتاب‌ها کجا هستند؟', false]]],
+];
+const quiz = { i: 0, done: 0, hearts: 5, picked: null, fb: createAnswerFeedback() };
+const qOpts = $('#quiz-options'), qCheck = $('#quiz-check'), qFb = $('#quiz-feedback'), qFoot = $('#quiz-foot');
+const setQuizProgress = () => { $('#quiz-progress').style.setProperty('--value', `${(quiz.done / questions.length) * 100}%`); $('#quiz-hearts').textContent = formatNumber(quiz.hearts); };
+function renderQuestion() {
+  const [q, opts] = questions[quiz.i % questions.length];
+  quiz.picked = null; qCheck.disabled = true; qFb.replaceChildren(); qFoot.hidden = false;
+  $('#quiz-q').textContent = q; setQuizProgress();
+  qOpts.replaceChildren(...opts.map(([icon, label, ok], i) => {
+    const b = el('button', { className: 'option-card' }, el('span', { className: 'option-card__icon', textContent: icon }), el('span', { className: 'option-card__label', textContent: label }), el('span', { className: 'option-card__meta', textContent: fa(i + 1) }));
+    b.onclick = () => { $$('.option-card', qOpts).forEach((o) => o.classList.remove('is-selected')); b.classList.add('is-selected'); quiz.picked = { b, ok }; qCheck.disabled = false; };
     return b;
   }));
-};
-check.onclick = () => {
-  if (check.textContent !== 'بررسی') return reset();
-  const { b, ok } = picked;
-  box.querySelectorAll('.option-card').forEach((o) => (o.disabled = true));
+}
+qCheck.addEventListener('click', () => {
+  const { b, ok } = quiz.picked;
+  $$('.option-card', qOpts).forEach((o) => (o.disabled = true));
   b.classList.remove('is-selected'); b.classList.add(ok ? 'is-correct' : 'is-incorrect');
-  if (ok) { progress = Math.min(100, progress + 20); document.getElementById('quiz-progress').style.setProperty('--value', `${progress}%`); }
-  progress >= 100 && ok ? feedback.complete() : feedback.answer(ok);
-  fb.replaceChildren(el('div', { className: `feedback-sheet feedback-sheet--${ok ? 'correct' : 'incorrect'}` },
-    el('div', { className: 'feedback-sheet__title', textContent: ok ? (progress >= 100 ? 'درس تموم شد! 🎉' : 'آفرین! 👏') : 'جواب درست:' }),
-    ok ? '' : el('div', { textContent: options.find((o) => o[2])[1] })));
-  check.textContent = ok ? 'ادامه' : 'متوجه شدم'; check.className = `btn btn--block btn--${ok ? 'correct' : 'incorrect'}`;
-  if (progress >= 100) progress = 0;
-};
-reset();
+  if (ok) quiz.done++; else quiz.hearts = Math.max(0, quiz.hearts - 1);
+  setQuizProgress();
+  const finished = quiz.done >= questions.length;
+  if (finished) quiz.fb.complete(); else quiz.fb.answer(ok);
+  const streak = ok && !finished && quiz.fb.run > 0 && quiz.fb.run % 5 === 0;
+  const answer = questions[quiz.i % questions.length][1].find((o) => o[2])[1];
+  qFoot.hidden = true;
+  qFb.replaceChildren(el('div', { className: `feedback-sheet feedback-sheet--${ok ? 'correct' : 'incorrect'}` },
+    el('div', { className: 'feedback-sheet__title', textContent: finished ? 'درس تموم شد! 🎉' : streak ? `${fa(5)} تا پشت سر هم! 🔥` : ok ? 'آفرین! 👏' : 'جواب درست:' }),
+    ok ? null : el('div', { textContent: answer }),
+    el('button', { className: `btn btn--block btn--${ok ? 'correct' : 'incorrect'}`, textContent: finished ? 'از اول' : ok ? 'ادامه' : 'متوجه شدم',
+      onclick: () => { if (finished) { quiz.done = 0; quiz.hearts = 5; } if (ok || finished) quiz.i++; renderQuestion(); } })));
+});
+renderQuestion();
+
+// ── Pattern: daily goal ──
+const goals = [['🙂', '۵ دقیقه در روز', 'هر از گاهی'], ['😃', '۱۰ دقیقه در روز', 'معمولی'], ['😍', '۱۵ دقیقه در روز', 'جدی'], ['🤩', '۲۰ دقیقه در روز یا بیشتر', 'متمرکز']];
+$('#goal-options').append(...goals.map(([i, l, m]) => {
+  const b = el('button', { className: 'option-card' }, el('span', { className: 'option-card__icon', textContent: i }), el('span', { className: 'option-card__label', textContent: l }), el('span', { className: 'option-card__meta', textContent: m }));
+  b.onclick = () => { $$('#goal-options .option-card').forEach((o) => o.classList.remove('is-selected')); b.classList.add('is-selected'); $('#goal-btn').disabled = false; };
+  return b;
+}));
+
+route();
 </script>
 </body>
 </html>

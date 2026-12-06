@@ -11,7 +11,8 @@ design-system/
 │   └── components.tokens.json   3. one token per component property (button, option card, input …)
 ├── build/                       ← GENERATED, don't edit
 │   ├── tokens.css               CSS variables, each layer referencing the one below via var()
-│   └── tokens.resolved.json     flat, fully resolved values for iOS/Android code generation
+│   ├── tokens.resolved.json     flat, fully resolved values for iOS/Android code generation
+│   └── tokens.js                token data the reference page uses for its tables
 ├── css/
 │   ├── fonts.css                Peyda @font-face (all weights)
 │   ├── base.css                 RTL, Peyda everywhere, Persian digits, text-style classes
@@ -22,8 +23,10 @@ design-system/
 │   └── sounds.js                answer-feedback sounds
 ├── scripts/
 │   ├── build-tokens.mjs         tokens/*.json → build/  (node, no dependencies)
+│   ├── build-preview.py         index.html → design-system-preview.html (one file, everything inlined)
 │   └── make-sounds.py           regenerates assets/sounds/
-└── index.html                   live reference page
+├── index.html                   the design system on one page (sidebar, categories, playground)
+└── design-system-preview.html   GENERATED single-file copy: opens with a double-click
 ```
 
 Fonts live in `assets/fonts/peyda/` (`woff2/` for web, `ttf/` for iOS/Android). Sounds live in `assets/sounds/`.
@@ -96,7 +99,7 @@ explicit values because Persian script needs more vertical room than Latin.
 
 Two layers, so nothing slips through:
 
-1. **Font level**: `base.css` turns on Peyda's stylistic set `ss02`, which draws every Latin digit `0–9` as a Persian digit `۰–۹`.
+1. **Font level**: `base.css` turns on Peyda's stylistic set `ss02`, which draws Latin digits `0–9` as Persian digits `۰–۹` inside Persian text. Digits in a Latin run (e.g. "Level 12") stay Latin, so use `toPersianDigits` there.
 2. **Text level**: put real Persian characters in the text with `js/persian.js`:
    `toPersianDigits('12')` → `۱۲`, `formatNumber(1499000)` → `۱٬۴۹۹٬۰۰۰`, `formatToman(124000)` → `۱۲۴٬۰۰۰ تومان`,
    `formatTimer(119)` → `۰۱:۵۹`, `toLatinDigits('۱۲۳۴')` → `1234` (for parsing OTP codes and phone numbers).
