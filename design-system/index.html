@@ -137,6 +137,9 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1
 .principle i { font-style: normal; width: 44px; height: 44px; border-radius: var(--radius-md); background: var(--color-brand-primary-subtle); display: grid; place-items: center; font-size: var(--font-size-22); }
 .principle b { display: block; margin-bottom: var(--space-4); }
 .play__icon { filter: brightness(0) invert(1); pointer-events: none; }
+.swatch-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: middle; border: 1px solid var(--color-border-default); }
+.checklist { padding-inline-start: 0; list-style: none; display: grid; gap: var(--space-8); }
+.checklist li::before { content: "☐"; margin-inline-end: var(--space-8); color: var(--color-text-tertiary); }
 .fb-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-16); align-items: end; }
 .doc-link__icon img { display: block; }
 #mute-icon img { display: block; }
@@ -545,7 +548,7 @@ feedback.complete();          // lesson-complete</div>
 <section class="doc-page" data-page="input" data-group="کامپوننت‌ها" data-icon="⌨" data-title="ورودی متن">
   <div class="doc-eyebrow">کامپوننت‌ها</div>
   <h1 class="text-h1">ورودی متن</h1>
-  <p class="doc-lead">فیلد متن به سبک صفحه‌ی ورود دولینگو: زمینه‌ی خاکستری، حاشیه‌ی ۲ پیکسلی و گوشه‌ی ۱۶. همه‌ی حالت‌ها: پیش‌فرض، فوکوس، پرشده، با دکمه‌ی داخلی، خطا و غیرفعال؛ به‌علاوه‌ی فیلد با پیش‌شماره و کد یک‌بار مصرف.</p>
+  <p class="doc-lead">فیلد متن به سبک صفحه‌ی ورود دولینگو: زمینه‌ی خاکستری، حاشیه‌ی ۲ پیکسلی و گوشه‌ی ۱۲. همه‌ی حالت‌ها: پیش‌فرض، فوکوس، پرشده، با دکمه‌ی داخلی، خطا و غیرفعال؛ به‌علاوه‌ی فیلد با پیش‌شماره و کد یک‌بار مصرف.</p>
   <div class="stage cols-2 input-demo">
     <div><div class="state-label">پیش‌فرض</div><label class="field"><input placeholder="شماره موبایل یا ایمیل" aria-label="شماره موبایل یا ایمیل"></label></div>
     <div><div class="state-label">فوکوس <code>is-focus / :focus-within</code></div><label class="field is-focus"><input placeholder="شماره موبایل یا ایمیل" aria-label="نمونه‌ی فوکوس"></label></div>
@@ -567,7 +570,7 @@ feedback.complete();          // lesson-complete</div>
     <div><div class="state-label">غیرفعال</div><label class="field field--prefix is-disabled"><span class="field__prefix">+98</span><input type="tel" placeholder="912 345 6789" disabled aria-label="شماره موبایل"></label></div>
   </div>
   <h2>کد یک‌بار مصرف (OTP)</h2>
-  <p class="text-body-sub text-secondary">ردیفی از خانه‌های مربعی، همیشه چپ‌به‌راست. هر خانه یک رقم؛ خانه‌ی فعلی حاشیه‌ی آبی دارد. با چسباندن کد یا پر شدن خودکار از پیامک، همه‌ی خانه‌ها پر می‌شوند.</p>
+  <p class="text-body-sub text-secondary">ردیفی از خانه‌های مربعی، همیشه چپ‌به‌راست. هر خانه یک رقم؛ خانه‌ی فعلی حاشیه‌ی نارنجی دارد. با چسباندن کد یا پر شدن خودکار از پیامک، همه‌ی خانه‌ها پر می‌شوند.</p>
   <div class="stage stack otp-demo">
     <div class="state-label">خالی</div><div class="otp " role="group" aria-label="رمز یک بار مصرف"><input inputmode="numeric" maxlength="1" placeholder="–" aria-label="رقم 1"><input inputmode="numeric" maxlength="1" placeholder="–" aria-label="رقم 2"><input inputmode="numeric" maxlength="1" placeholder="–" aria-label="رقم 3"><input inputmode="numeric" maxlength="1" placeholder="–" aria-label="رقم 4"><input inputmode="numeric" maxlength="1" placeholder="–" aria-label="رقم 5"><input inputmode="numeric" maxlength="1" placeholder="–" aria-label="رقم 6"></div>
     <div class="state-label">در حال تایپ <code>is-focus</code></div><div class="otp " role="group" aria-label="رمز یک بار مصرف"><input inputmode="numeric" maxlength="1" placeholder="–" aria-label="رقم 1" value="4"><input inputmode="numeric" maxlength="1" placeholder="–" aria-label="رقم 2" value="8"><input inputmode="numeric" maxlength="1" placeholder="–" aria-label="رقم 3" class="is-focus"><input inputmode="numeric" maxlength="1" placeholder="–" aria-label="رقم 4"><input inputmode="numeric" maxlength="1" placeholder="–" aria-label="رقم 5"><input inputmode="numeric" maxlength="1" placeholder="–" aria-label="رقم 6"></div>
@@ -576,7 +579,7 @@ feedback.complete();          // lesson-complete</div>
     <div class="state-label">غیرفعال <code>is-disabled</code></div><div class="otp is-disabled" role="group" aria-label="رمز یک بار مصرف"><input inputmode="numeric" maxlength="1" placeholder="–" aria-label="رقم 1" disabled><input inputmode="numeric" maxlength="1" placeholder="–" aria-label="رقم 2" disabled><input inputmode="numeric" maxlength="1" placeholder="–" aria-label="رقم 3" disabled><input inputmode="numeric" maxlength="1" placeholder="–" aria-label="رقم 4" disabled><input inputmode="numeric" maxlength="1" placeholder="–" aria-label="رقم 5" disabled></div>
   </div>
   <ol class="rules">
-    <li>زمینه‌ی خاکستری روشن و حاشیه‌ی ۲ پیکسلی؛ فوکوس فقط رنگ حاشیه را آبی می‌کند.</li>
+    <li>زمینه‌ی خاکستری روشن و حاشیه‌ی ۲ پیکسلی؛ فوکوس (فیلد فعال) فقط رنگ حاشیه را نارنجیِ برند می‌کند.</li>
     <li>دکمه‌ی داخلی (مثل «فراموش کردی؟») در انتهای فیلد، با حروف خاکستری و توپر.</li>
     <li>پیام خطا زیر فیلد، قرمز، و با <code>role="alert"</code> خوانده می‌شود.</li>
     <li>همه‌ی فیلدها placeholder دارند، حتی وقتی پر شده‌اند (برای وقتی که کاربر متن را پاک می‌کند).</li>
@@ -1173,6 +1176,97 @@ feedback.complete();          // lesson-complete</div>
     <li>عددها قهرمان‌اند: درشت، ضخیم و همیشه فارسی.</li>
     <li>احساس را شخصیت‌ها منتقل می‌کنند تا متن کوتاه بماند.</li>
   </ol>
+</section>
+
+<section class="doc-page" data-page="pd-fe-docs" data-group="منابع" data-icon="❏" data-title="Product Designer &amp; Front-end Documentation">
+  <div class="doc-eyebrow">منابع</div>
+  <h1 class="text-h1">Product Designer &amp; Front-end Documentation</h1>
+  <p class="doc-lead">راهنمای کار برای طراحان محصول و توسعه‌دهندگان فرانت‌اند: جریان کار، قواعد پایه، توکن‌ها، حالت‌های کامپوننت‌ها، دارایی‌ها، دسترس‌پذیری و چک‌لیست تحویل. نسخه‌ی متنی: <code>docs/product-designer-frontend.md</code></p>
+
+  <h2>۱. جریان کار</h2>
+  <div data-code="Design → code">Figma  →  tokens/*.tokens.json  →  build-tokens  →  web CSS variables + React Native theme
+                                                →  components (web: css/components.css · app: mobile/src/components)
+                                                →  this design system (one sidebar page per component)</div>
+  <ol class="rules">
+    <li><b>طراح محصول</b> مالک فایل فیگما و تصمیم‌های معنایی است: هر رنگ چه معنایی دارد و هر کامپوننت چه حالت‌هایی.</li>
+    <li><b>فرانت‌اند</b> مالک توکن‌ها، کامپوننت‌ها و این صفحه است و وب و اپ را هم‌گام نگه می‌دارد.</li>
+    <li>کار وقتی تمام است که توکن، کامپوننت وب، کامپوننت اپ، کاتالوگ و صفحه‌ی سیستم طراحی همه یکی باشند.</li>
+  </ol>
+
+  <h2>۲. قواعد پایه</h2>
+  <div class="table-wrap"><table class="ttable"><thead><tr><th>موضوع</th><th>قاعده</th></tr></thead><tbody>
+    <tr><td>جهت</td><td>رابط فارسی راست‌به‌چپ؛ محتوای انگلیسی، شماره‌تلفن و کد یک‌بار مصرف چپ‌به‌راست.</td></tr>
+    <tr><td>اعداد</td><td>همیشه فارسی نمایش داده می‌شوند (<code>toPersianDigits</code>)؛ پیش از ارسال به سرور با <code>toLatinDigits</code> برمی‌گردند.</td></tr>
+    <tr><td>فونت و تم</td><td>فقط پیدا؛ فقط حالت روشن.</td></tr>
+    <tr><td>فاصله</td><td>گام‌های ۴ / ۸ / ۱۲ (<code>space.4 … space.64</code>).</td></tr>
+    <tr><td>گوشه‌ها</td><td>دکمه و فیلد: ۱۲ پیکسل (<code>radius.md</code>)، مثل دولینگو و هرگز کاملاً گرد. کارت و کاشی: ۱۶. برگه: ۲۴.</td></tr>
+    <tr><td>عمق</td><td>چیزهای فشردنی روی لبه‌ی تیره‌تری می‌نشینند که با فشار جمع می‌شود.</td></tr>
+  </tbody></table></div>
+  <h3 class="text-h3">معنای رنگ‌ها</h3>
+  <div class="table-wrap"><table class="ttable"><thead><tr><th>رنگ</th><th>توکن</th><th>معنا</th></tr></thead><tbody>
+    <tr><td><span class="swatch-dot" style="background:var(--color-brand-primary)"></span> نارنجی برند</td><td><code>color.brand.primary</code></td><td>برند، اقدام اصلی، حالت فعال: دکمه‌ی فعال، فیلد فوکوس‌شده، تب و کاشی انتخاب‌شده</td></tr>
+    <tr><td><span class="swatch-dot" style="background:var(--color-feedback-correct)"></span> سبز</td><td><code>color.feedback.correct</code></td><td>جواب درست، موفقیت</td></tr>
+    <tr><td><span class="swatch-dot" style="background:var(--color-feedback-warning-strong)"></span> نارنجی هشدار</td><td><code>color.feedback.warning-strong</code></td><td>هشدار، دقت کن (قبول با ایراد کوچک)</td></tr>
+    <tr><td><span class="swatch-dot" style="background:var(--color-feedback-incorrect)"></span> قرمز</td><td><code>color.feedback.incorrect</code></td><td>جواب غلط، خطا</td></tr>
+    <tr><td><span class="swatch-dot" style="background:var(--color-bg-disabled)"></span> خاکستری</td><td><code>color.bg.disabled</code></td><td>غیرفعال، قفل</td></tr>
+  </tbody></table></div>
+
+  <h2>۳. توکن‌ها</h2>
+  <ol class="rules">
+    <li>سه لایه: <b>primitives</b> (مقدار خام)، <b>semantic</b> (معنا)، <b>components</b> (هر ویژگی هر کامپوننت).</li>
+    <li>توکن کامپوننت برای رنگ و تایپ فقط به توکن معنایی اشاره می‌کند؛ در غیر این صورت ساخت شکست می‌خورد.</li>
+    <li>هیچ مقدار ثابتی در CSS یا استایل‌های اپ نوشته نمی‌شود.</li>
+    <li>نام‌گذاری: <code>component.part-state</code>؛ در CSS <code>--input-border-focus</code>، در اپ <code>component.input.borderFocus</code>.</li>
+  </ol>
+
+  <h2>۴. کامپوننت‌ها و حالت‌ها</h2>
+  <div class="table-wrap"><table class="ttable"><thead><tr><th>کامپوننت</th><th>حالت‌ها</th><th>وب</th><th>React Native</th></tr></thead><tbody>
+    <tr><td>دکمه</td><td>sm·md·lg؛ primary·secondary·ghost؛ default·error·warning·success؛ پیش‌فرض·فعال (برند)·بارگذاری·غیرفعال؛ آیکون چپ/راست</td><td><code>.btn</code></td><td><code>&lt;Button /&gt;</code></td></tr>
+    <tr><td>ورودی متن</td><td>پیش‌فرض·فوکوس (نارنجی)·پرشده·دکمه‌ی داخلی·خطا·غیرفعال؛ همیشه placeholder</td><td><code>.field</code></td><td><code>&lt;Input /&gt;</code></td></tr>
+    <tr><td>شماره با پیش‌شماره</td><td>کد کشور/شهر با خط عمودی، چپ‌به‌راست</td><td><code>.field--prefix</code></td><td><code>&lt;Input prefix="+98" /&gt;</code></td></tr>
+    <tr><td>کد یک‌بار مصرف</td><td>خانه‌های مربعی؛ خالی·فوکوس·پر·خطا·غیرفعال</td><td><code>.otp</code></td><td><code>&lt;OtpInput /&gt;</code></td></tr>
+    <tr><td>ورود آسان</td><td>گوگل، اپل، شماره موبایل</td><td><code>.btn--secondary</code></td><td><code>iconLeft="google"</code></td></tr>
+    <tr><td>بازخورد / پایین درس</td><td>درست·دقت کن·غلط</td><td><code>.feedback-sheet--*</code></td><td><code>&lt;LessonFooter state /&gt;</code></td></tr>
+    <tr><td>راهنمای درس</td><td>فلش بالا·پایین·بدون فلش؛ قفل</td><td><code>.tooltip--down</code></td><td><code>arrow="down"</code></td></tr>
+  </tbody></table></div>
+  <p class="text-body-sub text-secondary">بقیه‌ی کامپوننت‌ها هر کدام صفحه‌ی خودشان را در سایدبار دارند: نمونه‌ی زنده، جدول توکن و کد HTML و React Native.</p>
+
+  <h2>۵. دارایی‌ها: آیکون، تصویرسازی، شخصیت</h2>
+  <ol class="rules">
+    <li>آیکون: قاب ۲۴×۲۴، نام camelCase (<code>streak</code>، <code>bookOpen</code>). منبع: <code>mobile/src/icons/Icon.tsx</code>؛ نسخه‌ی SVG در <code>assets/icons/</code>.</li>
+    <li>تصویرسازی: <code>assets/illustrations/&lt;گروه&gt;/</code>. شخصیت‌ها: <code>assets/characters/</code>.</li>
+    <li>فایل‌هایی که طراح می‌دهد بایت‌به‌بایت استفاده می‌شوند؛ تغییر رنگ فقط وقتی طراح بخواهد.</li>
+    <li>فقط آثار اصلی یا دارای مجوز وارد مخزن می‌شوند؛ دارایی‌های محصولات دیگر (مثل آیکون‌ها، شخصیت‌ها و تصویرسازی‌های دولینگو) استفاده نمی‌شوند.</li>
+    <li>ایموجی در رابط کاربری نداریم؛ اگر آیکونی نیست، به سبک همین مجموعه کشیده می‌شود.</li>
+  </ol>
+
+  <h2>۶. دسترس‌پذیری</h2>
+  <ol class="rules">
+    <li>کنتراست متن دست‌کم ۴٫۵ به ۱ (متن بزرگ و آیکون ۳ به ۱). آیکون رنگی روی زمینه‌ی رنگی نمی‌نشیند.</li>
+    <li>ناحیه‌ی لمس دست‌کم ۴۴×۴۴.</li>
+    <li>هر دکمه‌ی فقط‌آیکون برچسب دارد؛ خطاها اعلام می‌شوند (<code>role="alert"</code>).</li>
+    <li>حرکت کمتر رعایت می‌شود و صدا قابل قطع است.</li>
+  </ol>
+
+  <h2>۷. چک‌لیست تحویل طراحی</h2>
+  <ul class="checklist">
+    <li>همه‌ی حالت‌ها کشیده شده: پیش‌فرض، فعال، بارگذاری، غیرفعال، خطا (و هشدار/درست در صورت نیاز).</li>
+    <li>فقط توکن‌های موجود؛ مقدار جدید به‌صورت توکن با معنایش پیشنهاد شده.</li>
+    <li>چیدمان راست‌به‌چپ بررسی شده و محتوای چپ‌به‌راست مشخص است.</li>
+    <li>برای هر فیلد placeholder نوشته شده؛ متن فارسی با اعداد فارسی.</li>
+    <li>آیکون‌ها و تصویرها SVG، نام‌گذاری‌شده، اصلی یا دارای مجوز.</li>
+  </ul>
+  <h2>۸. چک‌لیست فرانت‌اند (برای هر Pull Request)</h2>
+  <ul class="checklist">
+    <li>توکن‌ها در JSON اضافه/اصلاح و <code>build-tokens</code> اجرا شده.</li>
+    <li>CSS وب فقط با <code>var(--…)</code> و اپ فقط با <code>component.*</code> و <code>color.*</code>.</li>
+    <li>صفحه‌ی سیستم طراحی به‌روز: نمونه‌ی همه‌ی حالت‌ها، جدول توکن، کد HTML و React Native.</li>
+    <li>کاتالوگ اپ همه‌ی حالت‌ها را دارد و <code>npx tsc --noEmit</code> بدون خطاست.</li>
+    <li><code>build-preview.py</code> اجرا و صفحه در عرض موبایل و دسکتاپ بدون خطا بررسی شده.</li>
+  </ul>
+  <div data-code="Terminal">node design-system/scripts/build-tokens.mjs      # بعد از هر تغییر توکن
+python3 design-system/scripts/build-preview.py   # ساخت دوباره‌ی فایل تک‌صفحه‌ای
+cd mobile &amp;&amp; npx tsc --noEmit                    # بررسی تایپ اپ</div>
 </section>
 
 <section class="doc-page" data-page="files" data-group="منابع" data-icon="⎘" data-title="فایل‌ها و ساخت">

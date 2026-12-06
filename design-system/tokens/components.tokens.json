@@ -4,7 +4,7 @@
     "$description": "Variants: primary (filled), secondary (white, outlined), ghost (text only). Tones: default (brand), error, warning, success. Sizes: sm, md, lg. States: default, active (pressed), loading, disabled.",
     "radius": {
       "$type": "dimension",
-      "$value": "{radius.lg}"
+      "$value": "{radius.md}"
     },
     "depth": {
       "$type": "dimension",
@@ -288,7 +288,7 @@
     },
     "radius": {
       "$type": "dimension",
-      "$value": "{radius.lg}"
+      "$value": "{radius.md}"
     },
     "padding-x": {
       "$type": "dimension",
@@ -320,7 +320,8 @@
     },
     "border-focus": {
       "$type": "color",
-      "$value": "{color.border.focus}"
+      "$value": "{color.border.brand}",
+      "$description": "Active (focused) field: brand orange border."
     },
     "action-text": {
       "$type": "color",

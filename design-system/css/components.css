@@ -123,9 +123,9 @@
   border-radius: inherit; background: var(--progress-bar-shine); opacity: .6;
 }
 
-/* ── Text input ── Duolingo-style: soft grey fill, 2px border, 16px corners.
+/* ── Text input ── Duolingo-style: soft grey fill, 2px border, 12px corners.
    <label class="field"> wraps the <input> and an optional trailing action (e.g. «فراموش کردی؟»).
-   States: default · :focus-within / .is-focus (blue border) · filled · .is-error (+ .field-msg) · .is-disabled */
+   States: default · :focus-within / .is-focus (brand-orange border) · filled · .is-error (+ .field-msg) · .is-disabled */
 .field {
   display: flex; align-items: center; gap: var(--input-gap);
   width: 100%;

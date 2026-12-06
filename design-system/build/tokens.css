@@ -355,7 +355,7 @@
   --grid-desktop-max-width: 1200px;
 
   /* ── 3. Components: per-component properties (references semantic) ── */
-  --button-radius: var(--radius-lg);
+  --button-radius: var(--radius-md);
   --button-depth: var(--depth-md);
   --button-border-width: var(--border-width-default);
   --button-sm-height: 40px;
@@ -428,7 +428,7 @@
   --progress-bar-fill: var(--color-brand-primary);
   --progress-bar-shine: var(--color-brand-primary-hover);
   --input-height: 48px;
-  --input-radius: var(--radius-lg);
+  --input-radius: var(--radius-md);
   --input-padding-x: var(--space-16);
   --input-border-width: var(--border-width-default);
   --input-gap: var(--space-8);
@@ -436,7 +436,7 @@
   --input-border: var(--color-border-default);
   --input-text: var(--color-text-primary);
   --input-placeholder: var(--color-text-disabled);
-  --input-border-focus: var(--color-border-focus);
+  --input-border-focus: var(--color-border-brand);
   --input-action-text: var(--color-text-disabled);
   --input-action-typography-font-family: var(--typography-label-font-family);
   --input-action-typography-font-size: var(--typography-label-font-size);

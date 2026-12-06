@@ -452,7 +452,7 @@
   "grid.desktop.margin": "40px",
   "grid.desktop.gutter": "20px",
   "grid.desktop.max-width": "1200px",
-  "button.radius": "16px",
+  "button.radius": "12px",
   "button.depth": "4px",
   "button.border-width": "2px",
   "button.sm.height": "40px",
@@ -546,7 +546,7 @@
   "progress-bar.fill": "#FF6D00",
   "progress-bar.shine": "#FF852A",
   "input.height": "48px",
-  "input.radius": "16px",
+  "input.radius": "12px",
   "input.padding-x": "16px",
   "input.border-width": "2px",
   "input.gap": "8px",
@@ -554,7 +554,7 @@
   "input.border": "#EBEBEB",
   "input.text": "#1F1F1F",
   "input.placeholder": "#AFAFAF",
-  "input.border-focus": "#1CB0F6",
+  "input.border-focus": "#FF6D00",
   "input.action-text": "#AFAFAF",
   "input.action-typography": {
     "fontFamily": [

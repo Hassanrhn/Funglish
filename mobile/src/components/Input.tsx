@@ -23,8 +23,8 @@ export type InputProps = Omit<TextInputProps, 'editable'> & {
 };
 
 /**
- * Text field in the Duolingo style: soft grey fill, 2px border, 16px corners.
- * States: default · focus (blue border) · filled · with action · error (+ message) · disabled.
+ * Text field in the Duolingo style: soft grey fill, 2px border, 12px corners.
+ * States: default · focus (brand-orange border) · filled · with action · error (+ message) · disabled.
  * Numbers typed are read back with toLatinDigits() before parsing.
  */
 export const Input = memo(function Input({

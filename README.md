@@ -8,7 +8,7 @@ English learning for Persian speakers, through short, game-like lessons. Availab
 |---|---|
 | `design-system/` | Tokens, CSS, helpers and a live reference page: **start here**. See [design-system/README.md](design-system/README.md). |
 | `mobile/` | React Native (Expo) design system: theme, components, icons, characters, sounds. See [mobile/README.md](mobile/README.md). |
-| `docs/` | [Character study](docs/characters.md), [mood board notes](docs/mood-board.md) and the [handoff guide](docs/handoff.md) for continuing the work in another tool |
+| `docs/` | [Product Designer & Front-end Documentation](docs/product-designer-frontend.md), [handoff guide](docs/handoff.md), [character study](docs/characters.md), [mood board notes](docs/mood-board.md), and `screenshots/` (captures of the design system pages) |
 | `assets/characters/` | Character artwork (SVG, exported from Figma); `poses/` has every character's turnaround and expressions |
 | `assets/icons/` | The app's icon set as SVG (exported from `mobile/src/icons/Icon.tsx`) |
 | `assets/fonts/peyda/` | Peyda font family (WOFF2 for web, TTF for iOS/Android) |

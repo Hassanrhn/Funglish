@@ -464,7 +464,7 @@ export const tokens = {
     }
   },
   button: {
-    radius: 16,
+    radius: 12,
     depth: 4,
     borderWidth: 2,
     sm: {
@@ -566,7 +566,7 @@ export const tokens = {
   },
   input: {
     height: 48,
-    radius: 16,
+    radius: 12,
     paddingX: 16,
     borderWidth: 2,
     gap: 8,
@@ -574,7 +574,7 @@ export const tokens = {
     border: "#EBEBEB",
     text: "#1F1F1F",
     placeholder: "#AFAFAF",
-    borderFocus: "#1CB0F6",
+    borderFocus: "#FF6D00",
     actionText: "#AFAFAF",
     actionTypography: {
       fontFamily: "Peyda-Bold",

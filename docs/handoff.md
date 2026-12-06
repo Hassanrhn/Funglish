@@ -1,6 +1,6 @@
 # Handoff guide
 
-How to keep working on Funglish in any editor or AI assistant. Read this first, then `design-system/README.md` and `mobile/README.md`.
+How to keep working on Funglish in any editor or AI assistant. Read this first, then [product-designer-frontend.md](product-designer-frontend.md), `design-system/README.md` and `mobile/README.md`.
 
 ## Rules that must not break
 
@@ -9,8 +9,8 @@ How to keep working on Funglish in any editor or AI assistant. Read this first, 
 - **No hard-coded values.** Colours, sizes, radii, spacing and type come from tokens. Component tokens may only point at semantic tokens (colour/type) or at radius, space, depth and border-width primitives; the build fails otherwise.
 - Brand orange `#FF6D00` = brand and the main action. Green = correct, red = wrong, amber `#FF9600` = warning / pay attention. Never use orange for "correct".
 - No emoji in the UI: use icons from `mobile/src/icons/Icon.tsx` (draw a new one in the same style if needed).
-- Every input has a placeholder.
-- Artwork the designer supplies (SVG exports from Figma) is used byte-for-byte, never redrawn.
+- Every input has a placeholder. Focused inputs and active buttons use the brand orange. Buttons and inputs have 12px corners (never pill-shaped).
+- Artwork the designer supplies (SVG exports from Figma) is used byte-for-byte, never redrawn, as long as it is original or licensed. Assets copied from other products (e.g. Duolingo's icons, mascot or illustrations) are not added.
 
 ## Where things live
 

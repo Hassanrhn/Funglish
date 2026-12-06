@@ -1,0 +1,100 @@
+# Product Designer & Front-end Documentation
+
+The working guide for everyone who designs or builds Funglish screens. The live version is the **Product Designer & Front-end Documentation** page in the design system sidebar (`design-system/index.html`, or the single-file `design-system/design-system-preview.html`).
+
+## 1. How work flows
+
+```
+Figma (design)  →  tokens/*.tokens.json  →  build-tokens  →  web CSS vars  +  React Native theme
+                                                           →  components (web: css/components.css · app: mobile/src/components)
+                                                           →  design-system page (one sidebar page per component)
+```
+
+- Designers own **Figma** and the **semantic decisions** (which colour means what, which states exist).
+- Front-end owns **tokens, components and the design-system page**, and keeps web and app in step.
+- A change is done only when the token, the web component, the RN component, the catalog, and the design-system page all agree.
+
+## 2. Foundations
+
+| Topic | Rule |
+|---|---|
+| Direction | Persian UI is right-to-left. English learning content, phone numbers and OTP codes are left-to-right. |
+| Numbers | Always shown in Persian digits (web: `toPersianDigits`; app: `<Text>` converts automatically). Convert back with `toLatinDigits` before sending to an API. |
+| Font | Peyda only (weights 400/500/700/800). |
+| Theme | Light mode only. |
+| Grid & spacing | 4/8/12 steps: `space.4 … space.64`. |
+| Corners | Buttons and inputs: 12px (`radius.md`), Duolingo-like, never pill-shaped. Cards/tiles: 16px. Sheets: 24px. |
+| Depth | Pressable things sit on a darker bottom edge (`depth.sm/md/lg`) that collapses when pressed. |
+
+### Colour meaning (never mix these up)
+
+| Colour | Token | Meaning |
+|---|---|---|
+| Orange `#FF6D00` | `color.brand.primary` | Brand, main action, **active/focused** state (active buttons, focused inputs, selected tabs/tiles) |
+| Green | `color.feedback.correct` | Correct answer, success |
+| Amber `#FF9600` | `color.feedback.warning-strong` | Warning / pay attention (accepted with a small mistake) |
+| Red | `color.feedback.incorrect` | Wrong answer, error |
+| Grey | `color.bg.disabled`, `color.text.disabled` | Disabled, locked |
+
+## 3. Tokens
+
+Three layers in `design-system/tokens/`:
+
+1. **primitives**: raw values (`color.orange.600`, `space.16`, `radius.md`).
+2. **semantic**: meaning (`color.brand.primary`, `color.text.secondary`, `color.feedback.correct`).
+3. **components**: one token per component property (`button.md.height`, `input.border-focus`).
+
+Rules: component tokens point at semantic tokens for colour and type, and only at radius/space/depth/border-width primitives otherwise (the build fails if not). No hard-coded values in CSS or RN styles.
+
+Naming: `component.part-state` in kebab-case in JSON and CSS (`--input-border-focus`), camelCase in RN (`component.input.borderFocus`).
+
+```bash
+node design-system/scripts/build-tokens.mjs      # after any token change
+python3 design-system/scripts/build-preview.py   # rebuild the single-file page
+```
+
+## 4. Components and states
+
+| Component | States / options | Web | React Native |
+|---|---|---|---|
+| Button | size sm·md·lg; variant primary·secondary·ghost; tone default·error·warning·success; default·active (brand, pressed)·loading·disabled; icon left/right | `.btn .btn--sm .btn--secondary .btn--error .is-active .is-loading [disabled] .btn__icon` | `<Button size variant tone active loading disabled iconLeft iconRight />` |
+| Input | default·focus (orange)·filled·trailing action·error + message·disabled; always a placeholder | `.field .is-focus .is-error .is-disabled .field__action .field-msg` | `<Input placeholder actionLabel error disabled latin />` |
+| Phone input | country / area code + vertical divider, LTR | `.field--prefix .field__prefix` | `<Input prefix="+98" />` |
+| OTP | square cells, LTR; empty·focus·filled·error·disabled; paste & SMS autofill | `.otp .otp.is-error .otp.is-disabled` | `<OtpInput length value onChange onComplete error />` |
+| Social sign-in | Google, Apple, phone; brand marks keep their colours | `.btn--secondary` + `.btn__icon--brand` | `<Button variant="secondary" iconLeft="google" />` |
+| Feedback / lesson footer | correct·warning·incorrect | `.feedback-sheet--correct/--warning/--incorrect`, `.lesson-footer.is-*` | `<LessonFooter state="correct·warning·incorrect" />` |
+| Lesson tooltip | arrow up·down·none; locked | `.tooltip .tooltip--down .tooltip--no-arrow .is-locked` | `<LessonTooltip arrow="up·down·none" locked />` |
+| Path node | locked·active (+ring)·complete·gold; 6 kinds; 4 themes | `.level-node .is-locked .is-gold .level-ring .theme-*` | `<LevelNode state kind theme progress />` |
+
+Every other component (option card, progress, stats, tab bar, word chips, quests, chests …) has its own sidebar page with a live demo, token table, HTML and RN code.
+
+## 5. Assets (icons, illustrations, characters)
+
+- Icons: 24×24 frame, named in camelCase (`streak`, `bookOpen`). Source of truth: `mobile/src/icons/Icon.tsx`; SVG copies in `assets/icons/` (exported by `design-system/scripts/export-icons.cjs`).
+- Illustrations (when supplied): `assets/illustrations/<group>/<name>.svg`. Characters: `assets/characters/` (poses in `poses/`).
+- Supplied artwork is used **byte-for-byte**: no redrawing, no re-colouring unless the designer asks for a brand-colour version.
+- Only original or properly licensed artwork goes in the repo. Assets copied from another product (for example Duolingo's icons, mascots or illustrations) are not used.
+- No emoji in the UI. If an icon is missing, draw it in the set's style (flat, two-tone, rounded, token colours).
+
+## 6. Accessibility
+
+- Text contrast at least 4.5:1 (3:1 for large text and icons). Don't put coloured glyphs on coloured nodes (white glyphs on path nodes).
+- Touch targets at least 44×44.
+- Every icon-only button has a label (`aria-label` / `accessibilityLabel`). Errors are announced (`role="alert"` / `accessibilityLiveRegion`).
+- Respect reduced motion; sounds can be muted.
+
+## 7. Designer handoff checklist
+
+- [ ] Every state is drawn: default, active, loading, disabled, error (and warning/success where relevant).
+- [ ] Only existing tokens are used; new values are proposed as tokens, with their meaning.
+- [ ] RTL layout checked; LTR content (English, numbers in inputs) marked.
+- [ ] Placeholders written for every input; copy in Persian with Persian digits.
+- [ ] Icons/illustrations exported as SVG, 24×24 for icons, named, original or licensed.
+
+## 8. Front-end checklist (per pull request)
+
+- [ ] Tokens added/changed in JSON, `build-tokens` run.
+- [ ] Web CSS uses only `var(--…)`; RN uses only `component.*` / `color.*` from `../theme`.
+- [ ] Design-system page updated: demo of every state, token table, HTML + RN code.
+- [ ] RN catalog shows every state; `npx tsc --noEmit` passes.
+- [ ] `build-preview.py` run; page checked at phone (420px) and desktop widths with no console errors.
