@@ -3,52 +3,72 @@
 
 /* ── Button ─────────────────────────────────────────────
    Chunky "3D" button: a darker bottom edge that collapses when pressed.
-   Variants: .btn--primary .btn--secondary .btn--ghost .btn--correct .btn--incorrect, [disabled] */
+   Sizes:    .btn--sm  · (md default)  · .btn--lg
+   Variants: (primary default) · .btn--secondary · .btn--ghost
+   Tones:    (default = brand orange) · .btn--error · .btn--warning · .btn--success
+   States:   default · .is-active (held down) · .is-loading (spinner, width kept) · [disabled]
+   Icons:    <span class="btn__icon"> before / after the label = physical left / right, also in RTL. */
 .btn {
-  --_bg: var(--button-primary-bg);
-  --_bg-hover: var(--button-primary-bg-hover);
-  --_depth-color: var(--button-primary-depth-color);
-  --_text: var(--button-primary-text);
-  --_border: transparent;
+  --_h: var(--button-md-height); --_px: var(--button-md-padding-x); --_gap: var(--button-md-gap); --_icon: var(--button-md-icon-size);
+  --_fs: var(--button-md-typography-font-size); --_fw: var(--button-md-typography-font-weight); --_lh: var(--button-md-typography-line-height);
+  --_solid: var(--button-default-solid); --_edge: var(--button-default-depth); --_tone-text: var(--button-default-text);
+  --_depth: var(--button-depth);
+  /* primary */
+  --_bg: var(--_solid); --_depth-color: var(--_edge); --_fg: var(--button-on-solid); --_border: transparent;
 
-  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-8);
-  min-height: var(--button-height);
-  padding-inline: var(--button-padding-x);
-  border: var(--border-width-default) solid var(--_border);
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--_gap);
+  direction: ltr; /* physical icon order */
+  height: calc(var(--_h) - var(--_depth));
+  margin-bottom: var(--_depth);
+  padding-inline: var(--_px);
+  border: var(--button-border-width) solid var(--_border);
   border-radius: var(--button-radius);
   background: var(--_bg);
-  color: var(--_text);
-  box-shadow: 0 var(--button-depth) 0 var(--_depth-color);
-  font-family: var(--button-typography-font-family);
-  font-size: var(--button-typography-font-size);
-  font-weight: var(--button-typography-font-weight);
-  line-height: var(--button-typography-line-height);
+  color: var(--_fg);
+  box-shadow: 0 var(--_depth) 0 var(--_depth-color);
+  font-family: var(--button-md-typography-font-family);
+  font-size: var(--_fs); font-weight: var(--_fw); line-height: var(--_lh);
+  white-space: nowrap;
   cursor: pointer;
-  transition: transform var(--duration-instant) var(--easing-standard),
-              box-shadow var(--duration-instant) var(--easing-standard),
-              background-color var(--duration-fast) var(--easing-standard);
+  transition: transform var(--duration-instant) var(--easing-standard), box-shadow var(--duration-instant) var(--easing-standard);
   -webkit-tap-highlight-color: transparent;
   user-select: none;
 }
-.btn:hover { background: var(--_bg-hover); }
-.btn:active { transform: translateY(var(--button-depth)); box-shadow: 0 0 0 var(--_depth-color); }
+.btn__label { direction: rtl; }
+.btn__icon { display: inline-flex; width: var(--_icon); height: var(--_icon); flex: none; }
+.btn__icon svg, .btn__icon img { width: 100%; height: 100%; }
 .btn--block { width: 100%; }
 
-.btn--secondary {
-  --_bg: var(--button-secondary-bg); --_bg-hover: var(--button-secondary-bg-hover);
-  --_depth-color: var(--button-secondary-depth-color); --_text: var(--button-secondary-text);
-  --_border: var(--button-secondary-border);
+.btn--sm { --_h: var(--button-sm-height); --_px: var(--button-sm-padding-x); --_gap: var(--button-sm-gap); --_icon: var(--button-sm-icon-size);
+  --_fs: var(--button-sm-typography-font-size); --_fw: var(--button-sm-typography-font-weight); --_lh: var(--button-sm-typography-line-height); }
+.btn--lg { --_h: var(--button-lg-height); --_px: var(--button-lg-padding-x); --_gap: var(--button-lg-gap); --_icon: var(--button-lg-icon-size);
+  --_fs: var(--button-lg-typography-font-size); --_fw: var(--button-lg-typography-font-weight); --_lh: var(--button-lg-typography-line-height); }
+
+.btn--error   { --_solid: var(--button-error-solid);   --_edge: var(--button-error-depth);   --_tone-text: var(--button-error-text); }
+.btn--warning { --_solid: var(--button-warning-solid); --_edge: var(--button-warning-depth); --_tone-text: var(--button-warning-text); }
+.btn--success { --_solid: var(--button-success-solid); --_edge: var(--button-success-depth); --_tone-text: var(--button-success-text); }
+
+.btn--secondary { --_bg: var(--button-secondary-bg); --_border: var(--button-secondary-border); --_depth-color: var(--button-secondary-depth-color); --_fg: var(--_tone-text); }
+.btn--ghost     { --_bg: transparent; --_depth-color: transparent; --_fg: var(--_tone-text); --_depth: 0px; }
+
+/* active = pressed: the face drops onto its edge (no hover state on purpose) */
+.btn:active:not(:disabled):not(.is-loading), .btn.is-active:not(:disabled) { transform: translateY(var(--_depth)); box-shadow: 0 0 0 var(--_depth-color); }
+
+.btn.is-loading { cursor: progress; }
+.btn.is-loading > * { visibility: hidden; }
+.btn.is-loading::after {
+  content: ""; position: absolute; inset: 0; margin: auto;
+  width: var(--_icon); height: var(--_icon);
+  border: 2.5px solid var(--_fg); border-inline-end-color: transparent; border-radius: 50%;
+  animation: spin .7s linear infinite;
 }
-.btn--ghost {
-  --_bg: transparent; --_bg-hover: transparent; --_depth-color: transparent; --_text: var(--button-ghost-text);
-}
-.btn--correct   { --_bg: var(--button-correct-bg);   --_bg-hover: var(--button-correct-bg);   --_depth-color: var(--button-correct-depth-color);   --_text: var(--button-correct-text); }
-.btn--incorrect { --_bg: var(--button-incorrect-bg); --_bg-hover: var(--button-incorrect-bg); --_depth-color: var(--button-incorrect-depth-color); --_text: var(--button-incorrect-text); }
+
 .btn:disabled, .btn[aria-disabled="true"] {
-  --_bg: var(--button-disabled-bg); --_bg-hover: var(--button-disabled-bg);
-  --_depth-color: var(--button-disabled-depth-color); --_text: var(--button-disabled-text);
-  cursor: not-allowed; transform: none;
+  --_bg: var(--button-disabled-bg); --_depth-color: var(--button-disabled-depth-color); --_fg: var(--button-disabled-text); --_border: transparent;
+  cursor: not-allowed;
 }
+.btn--ghost:disabled, .btn--ghost[aria-disabled="true"] { --_bg: transparent; --_depth-color: transparent; }
 
 /* ── Option card (answer choice / onboarding choice) ──────
    States: default · .is-selected · .is-correct · .is-incorrect · [disabled] */
@@ -88,6 +108,7 @@
   border-radius: var(--progress-bar-radius);
   background: var(--progress-bar-track);
   overflow: hidden;
+  position: relative;
 }
 .progress__fill {
   position: relative;
@@ -102,21 +123,49 @@
   border-radius: inherit; background: var(--progress-bar-shine); opacity: .6;
 }
 
-/* ── Text input ── */
-.input {
+/* ── Text input ── Duolingo-style: soft grey fill, 2px border, 16px corners.
+   <label class="field"> wraps the <input> and an optional trailing action (e.g. «فراموش کردی؟»).
+   States: default · :focus-within / .is-focus (blue border) · filled · .is-error (+ .field-msg) · .is-disabled */
+.field {
+  display: flex; align-items: center; gap: var(--input-gap);
   width: 100%;
-  min-height: var(--input-height);
+  height: var(--input-height);
   padding-inline: var(--input-padding-x);
   border: var(--input-border-width) solid var(--input-border);
   border-radius: var(--input-radius);
   background: var(--input-bg);
   color: var(--input-text);
-  font: inherit;
   transition: border-color var(--duration-fast) var(--easing-standard);
+}
+.field input {
+  flex: 1; min-width: 0; height: 100%;
+  border: 0; outline: 0; padding: 0; background: transparent; color: inherit;
+  font-family: var(--input-typography-font-family); font-size: var(--input-typography-font-size);
+  font-weight: var(--input-typography-font-weight); line-height: var(--input-typography-line-height);
+}
+.field input::placeholder { color: var(--input-placeholder); opacity: 1; }
+.field input[dir="ltr"] { text-align: left; }
+.field:focus-within, .field.is-focus { border-color: var(--input-border-focus); }
+.field__action {
+  flex: none; border: 0; background: none; padding: 0; cursor: pointer;
+  color: var(--input-action-text);
+  font-family: var(--input-action-typography-font-family); font-size: var(--input-action-typography-font-size);
+  font-weight: var(--input-action-typography-font-weight); line-height: var(--input-action-typography-line-height);
+}
+.field.is-error { border-color: var(--input-error-border); background: var(--input-error-bg); }
+.field.is-disabled { background: var(--input-disabled-bg); color: var(--input-disabled-text); }
+.field.is-disabled input { cursor: not-allowed; }
+.field-msg { margin-top: var(--input-gap); color: var(--input-error-text); font-size: var(--typography-caption-1-font-size); font-weight: var(--typography-caption-1-font-weight); }
+.field-group { display: grid; gap: var(--space-12); }
+/* Plain <input class="input"> (single field, no action) */
+.input {
+  width: 100%; height: var(--input-height); padding-inline: var(--input-padding-x);
+  border: var(--input-border-width) solid var(--input-border); border-radius: var(--input-radius);
+  background: var(--input-bg); color: var(--input-text); font: inherit;
 }
 .input::placeholder { color: var(--input-placeholder); }
 .input:focus { outline: none; border-color: var(--input-border-focus); }
-.input[aria-invalid="true"] { border-color: var(--input-error-border); }
+.input[aria-invalid="true"] { border-color: var(--input-error-border); background: var(--input-error-bg); }
 
 /* ── Feedback sheet (after "check") ── */
 .feedback-sheet {
@@ -146,7 +195,210 @@
   font-size: var(--font-size-12); font-weight: var(--font-weight-bold); line-height: 2;
 }
 
+/* ── Icon button ── round, no fill; used for close / speaker / settings */
+.icon-btn { display: inline-flex; align-items: center; justify-content: center; width: var(--icon-button-size); height: var(--icon-button-size);
+  border: 0; border-radius: var(--icon-button-radius); background: transparent; color: var(--icon-button-icon); cursor: pointer; }
+.icon-btn img, .icon-btn svg { width: 24px; height: 24px; }
+.icon-btn:active { background: var(--color-bg-muted); }
+.icon-btn:disabled { opacity: .4; cursor: not-allowed; }
+
+/* ── Divider ── plain or with a label («یا») */
+.divider { display: flex; align-items: center; gap: var(--space-12); color: var(--color-text-tertiary);
+  font-size: var(--typography-caption-1-font-size); font-weight: var(--font-weight-bold); }
+.divider::before, .divider::after { content: ""; flex: 1; height: var(--border-width-default); background: var(--color-border-default); }
+.divider:empty { gap: 0; }
+
+/* ── Screen header ── title (+ subtitle) at the top of a full screen */
+.screen-header { display: grid; gap: var(--screen-header-gap); padding-inline: var(--screen-header-inset); text-align: center; }
+.screen-header__title { margin: 0; color: var(--screen-header-text); font-size: var(--screen-header-typography-font-size); font-weight: var(--screen-header-typography-font-weight); line-height: var(--screen-header-typography-line-height); }
+.screen-header__sub { margin: 0; color: var(--screen-header-subtitle-text); font-size: var(--screen-header-subtitle-typography-font-size); font-weight: var(--screen-header-subtitle-typography-font-weight); line-height: var(--screen-header-subtitle-typography-line-height); }
+
+/* ── Context bar ── the top bar (home / lesson / popup / headline) */
+.context-bar { display: flex; align-items: center; gap: var(--space-12); height: var(--context-bar-height); padding-inline: var(--context-bar-padding-x); background: var(--context-bar-bg); }
+.context-bar--divider { border-bottom: var(--border-width-default) solid var(--context-bar-border); }
+.context-bar--spread { justify-content: space-between; }
+.context-bar__middle { flex: 1; min-width: 0; }
+.context-bar__title { text-align: center; font-size: var(--typography-subheading-font-size); font-weight: var(--font-weight-bold); }
+.context-bar__spacer { width: var(--icon-button-size); flex: none; }
+
+/* ── Tab bar ── bottom navigation; the selected tab gets a soft brand box */
+.tab-bar { display: flex; justify-content: space-around; align-items: center; height: var(--tab-bar-height); background: var(--tab-bar-bg); border-top: var(--border-width-default) solid var(--tab-bar-border); }
+.tab-btn { display: inline-flex; align-items: center; justify-content: center; width: var(--tab-bar-item-size); height: var(--tab-bar-item-size);
+  border: var(--border-width-default) solid transparent; border-radius: var(--tab-bar-item-radius); background: transparent; cursor: pointer; }
+.tab-btn img { width: 30px; height: 30px; }
+.tab-btn.is-selected { background: var(--tab-bar-active-bg); border-color: var(--tab-bar-active-border); }
+
+/* ── Progress ring ── conic fill, value in the middle */
+.progress-ring { --value: 0; position: relative; display: inline-grid; place-items: center; width: var(--progress-ring-size); height: var(--progress-ring-size); border-radius: 50%;
+  background: conic-gradient(var(--progress-ring-fill) calc(var(--value) * 1%), var(--progress-ring-track) 0); font-weight: var(--font-weight-bold); }
+.progress-ring::before { content: ""; position: absolute; inset: var(--progress-ring-stroke); border-radius: 50%; background: var(--color-bg-surface); }
+.progress-ring > * { position: relative; }
+
+/* ── Word chip & sentence builder ── chips are LTR English words; a used chip leaves a grey slot */
+.word-chip { display: inline-flex; align-items: center; height: calc(var(--word-chip-height) - var(--word-chip-depth)); margin-bottom: var(--word-chip-depth);
+  padding-inline: var(--word-chip-padding-x); direction: ltr;
+  border: var(--border-width-default) solid var(--word-chip-border); border-radius: var(--word-chip-radius);
+  background: var(--word-chip-bg); color: var(--word-chip-text); box-shadow: 0 var(--word-chip-depth) 0 var(--word-chip-border);
+  font-size: var(--word-chip-typography-font-size); font-weight: var(--word-chip-typography-font-weight); cursor: pointer; }
+.word-chip:active { transform: translateY(var(--word-chip-depth)); box-shadow: none; }
+.word-chip.is-used { background: var(--word-chip-placeholder); border-color: var(--word-chip-placeholder); box-shadow: 0 var(--word-chip-depth) 0 var(--word-chip-placeholder); color: transparent; cursor: default; }
+.word-bank { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-8); direction: ltr; }
+.answer-lines { display: flex; flex-wrap: wrap; align-content: flex-start; gap: var(--space-8); direction: ltr; min-height: calc(var(--answer-line-row-height) * 2);
+  background: repeating-linear-gradient(to bottom, transparent 0 calc(var(--answer-line-row-height) - 2px), var(--answer-line-color) calc(var(--answer-line-row-height) - 2px) var(--answer-line-row-height));
+  padding-top: calc(var(--answer-line-row-height) - var(--word-chip-height) - 6px); }
+
+/* ── Speech bubble & question prompt ── a character + what it says */
+.question-prompt { display: flex; align-items: flex-end; gap: var(--space-12); }
+.question-prompt__char { width: 96px; flex: none; }
+.speech-bubble { position: relative; display: flex; align-items: center; gap: var(--space-8); padding: var(--speech-bubble-padding);
+  border: var(--border-width-default) solid var(--speech-bubble-border); border-radius: var(--speech-bubble-radius); background: var(--speech-bubble-bg); }
+.speech-bubble::before { content: ""; position: absolute; inset-inline-start: -8px; bottom: 18px; width: 12px; height: 12px; background: var(--speech-bubble-bg);
+  border: solid var(--speech-bubble-border); border-width: 0 0 var(--border-width-default) var(--border-width-default); transform: rotate(45deg); }
+[dir="rtl"] .speech-bubble::before { border-width: var(--border-width-default) var(--border-width-default) 0 0; }
+.speech-bubble__text { direction: ltr; font-weight: var(--font-weight-regular); }
+.question-word { border-bottom: 2px dashed var(--speech-bubble-underline); }
+.question-word--new { color: var(--color-text-highlight); border-color: currentColor; }
+
+/* ── Record button ── «برای صحبت بزن» → waveform while recording */
+.record-btn { display: flex; align-items: center; justify-content: center; gap: var(--space-8); width: 100%; height: var(--record-button-height); margin-bottom: var(--depth-md);
+  border: var(--border-width-default) solid var(--color-border-default); border-radius: var(--radius-lg); background: var(--color-bg-surface);
+  box-shadow: 0 var(--depth-md) 0 var(--color-border-default); color: var(--record-button-wave); font: inherit; font-weight: var(--font-weight-bold); cursor: pointer; }
+.record-btn img { width: 24px; height: 24px; }
+.record-btn__wave { display: none; align-items: center; gap: 5px; }
+.record-btn__wave i { width: 6px; height: var(--h); border-radius: 3px; background: var(--record-button-wave); animation: wave .6s ease-in-out infinite alternate; animation-delay: calc(var(--i) * 70ms); }
+.record-btn.is-recording .record-btn__wave { display: flex; }
+.record-btn.is-recording .record-btn__idle { display: none; }
+
+/* ── Section header ── unit banner in the unit colour, guidebook button at the end */
+.section-header { --_base: var(--color-unit-orange-base); --_depth: var(--color-unit-orange-depth);
+  display: flex; overflow: hidden; border-radius: var(--section-header-radius); background: var(--_base); color: var(--section-header-text);
+  border-bottom: var(--section-header-depth) solid var(--_depth); }
+.section-header__text { flex: 1; display: grid; gap: var(--space-2); padding: var(--section-header-padding); }
+.section-header__eyebrow { font-size: var(--typography-caption-1-font-size); opacity: .85; font-weight: var(--font-weight-bold); }
+.section-header__title { font-size: var(--typography-subheading-font-size); font-weight: var(--font-weight-bold); }
+.section-header__guide { width: 64px; display: grid; place-items: center; border: 0; border-inline-start: 2px solid var(--_depth); background: transparent; cursor: pointer; }
+.section-header__guide img { width: 26px; height: 26px; }
+:is(.section-header, .level-node, .level-ring).theme-green { --_base: var(--color-unit-green-base);  --_depth: var(--color-unit-green-depth); }
+:is(.section-header, .level-node, .level-ring).theme-blue { --_base: var(--color-unit-blue-base);   --_depth: var(--color-unit-blue-depth); }
+:is(.section-header, .level-node, .level-ring).theme-purple { --_base: var(--color-unit-purple-base); --_depth: var(--color-unit-purple-depth); }
+
+/* ── Level node ── a stop on the path: locked / active (+ ring) / complete / gold */
+.level-node { --_base: var(--color-unit-orange-base); --_depth: var(--color-unit-orange-depth); --_bg: var(--_base); --_edge: var(--_depth);
+  display: inline-grid; place-items: center; width: var(--level-node-size); height: calc(var(--level-node-size) - var(--level-node-depth)); margin-bottom: var(--level-node-depth);
+  border: 0; border-radius: 50%; background: var(--_bg); box-shadow: 0 var(--level-node-depth) 0 var(--_edge); cursor: pointer; }
+.level-node img { width: 30px; height: 30px; }
+.level-node:active { transform: translateY(var(--level-node-depth)); box-shadow: none; }
+.level-node.is-locked { --_bg: var(--level-node-locked-bg); --_edge: var(--level-node-locked-depth); cursor: not-allowed; }
+.level-node.is-locked img { filter: grayscale(1) brightness(1.15); }
+.level-node.is-gold { --_bg: var(--level-node-gold-bg); --_edge: var(--level-node-gold-depth); }
+.level-ring { --value: 0; display: inline-grid; place-items: center; width: calc(var(--level-node-size) + 22px); height: calc(var(--level-node-size) + 22px); border-radius: 50%;
+  background: radial-gradient(closest-side, var(--color-bg-surface) calc(100% - var(--level-node-ring-width) - 4px), transparent 0),
+              conic-gradient(var(--_base, var(--color-unit-orange-base)) calc(var(--value) * 1%), var(--color-bg-muted) 0); }
+.level-ring .level-node { margin-top: 4px; }
+
+/* ── Lesson tooltip & start bubble ── */
+.tooltip { --_base: var(--color-unit-orange-base); position: relative; display: grid; gap: var(--space-4); padding: var(--tooltip-padding); margin-top: var(--tooltip-arrow);
+  border-radius: var(--tooltip-radius); background: var(--_base); color: var(--color-text-on-brand); }
+.tooltip::before { content: ""; position: absolute; top: calc(var(--tooltip-arrow) * -1 + 1px); left: 50%; translate: -50% 0;
+  border: var(--tooltip-arrow) solid transparent; border-top: 0; border-bottom-color: var(--_base); }
+.tooltip__title { font-size: var(--typography-subheading-font-size); font-weight: var(--font-weight-bold); }
+.tooltip .btn { margin-top: var(--space-8); }
+.tooltip.is-locked { --_base: var(--color-bg-subtle); color: var(--color-text-tertiary); border: var(--border-width-default) solid var(--color-border-default); }
+.start-bubble { display: inline-block; position: relative; padding: var(--space-8) var(--space-12); border: var(--border-width-default) solid var(--color-border-default); border-radius: var(--radius-md);
+  background: var(--color-bg-surface); color: var(--color-unit-orange-base); font-weight: var(--font-weight-bold); animation: bob 1.4s ease-in-out infinite; }
+.start-bubble::after { content: ""; position: absolute; left: 50%; bottom: -7px; width: 10px; height: 10px; translate: -50% 0; rotate: 45deg; background: inherit;
+  border: solid var(--color-border-default); border-width: 0 var(--border-width-default) var(--border-width-default) 0; }
+
+/* ── Chest ── bronze / silver / gold × closed / open (SVG, see the page) */
+.chest-row { display: flex; flex-wrap: wrap; gap: var(--space-24); align-items: end; }
+.chest-row figure { margin: 0; display: grid; justify-items: center; gap: var(--space-4); }
+
+/* ── Quest card (daily quest) ── solo or grouped (top / middle / bottom) */
+.quest-card { display: flex; align-items: center; gap: var(--quest-card-gap); padding: var(--quest-card-padding);
+  border: var(--border-width-default) solid var(--quest-card-border); border-radius: var(--quest-card-radius); background: var(--quest-card-bg); }
+.quest-card > img { width: 36px; height: 36px; }
+.quest-card__body { flex: 1; display: grid; gap: var(--space-8); }
+.quest-card__title { color: var(--quest-card-title); font-size: var(--typography-subheading-font-size); font-weight: var(--font-weight-bold); }
+.quest-card__row { display: flex; align-items: center; gap: var(--space-8); }
+.quest-card__row .progress { flex: 1; --progress-bar-fill: var(--color-gamification-xp); }
+.quest-card.is-done { background: var(--quest-card-done-bg); border-color: var(--quest-card-done-border); }
+.quest-card.is-done .quest-card__title { color: var(--quest-card-done-title); }
+.quest-list { display: grid; }
+.quest-list .quest-card { border-radius: 0; border-top-width: 0; }
+.quest-list .quest-card:first-child { border-top-width: var(--border-width-default); border-start-start-radius: var(--quest-card-radius); border-start-end-radius: var(--quest-card-radius); }
+.quest-list .quest-card:last-child { border-end-start-radius: var(--quest-card-radius); border-end-end-radius: var(--quest-card-radius); }
+.progress__label { position: absolute; inset: 0; display: grid; place-items: center; font-size: var(--typography-caption-2-font-size); font-weight: var(--font-weight-bold); color: var(--color-text-secondary); }
+
+/* ── Challenge card (monthly special) ── pink */
+.challenge-card { display: flex; align-items: center; gap: var(--space-12); padding: var(--space-16); border: var(--border-width-default) solid var(--challenge-card-border);
+  border-radius: var(--radius-lg); background: var(--challenge-card-bg); color: var(--challenge-card-text); }
+.challenge-card > img { width: 48px; height: 48px; }
+.challenge-card__body { flex: 1; display: grid; gap: var(--space-4); }
+.challenge-card__row { display: flex; align-items: center; gap: var(--space-4); }
+.challenge-card__title { flex: 1; font-size: var(--typography-subheading-font-size); font-weight: var(--font-weight-bold); }
+.challenge-card .progress { height: 12px; }
+.challenge-card .progress__fill { background: var(--challenge-card-fill); }
+
+/* ── Day tracker ── week of dots: practised / frozen / empty */
+.day-tracker { display: flex; justify-content: space-between; }
+.day-tracker__day { display: grid; justify-items: center; gap: var(--space-4); color: var(--color-text-tertiary); font-size: var(--typography-caption-1-font-size); font-weight: var(--font-weight-bold); }
+.day-tracker__day.is-today { color: var(--day-tracker-today-text); }
+.day-dot { display: grid; place-items: center; width: var(--day-tracker-dot); height: var(--day-tracker-dot); border-radius: 50%; background: var(--day-tracker-empty); }
+.day-dot svg { width: 60%; height: 60%; }
+.day-dot--done { background: var(--day-tracker-done); }
+.day-dot--frozen { background: var(--day-tracker-frozen); }
+
+/* ── Proficiency bars ── signal-style level 0–4 */
+.prof-bars { --level: 0; display: inline-flex; align-items: flex-end; gap: 2.4px; height: 24px; direction: ltr; }
+.prof-bars i { width: 4.8px; border-radius: 2.4px; background: var(--color-bg-muted); }
+.prof-bars i:nth-child(1) { height: 40%; } .prof-bars i:nth-child(2) { height: 60%; } .prof-bars i:nth-child(3) { height: 80%; } .prof-bars i:nth-child(4) { height: 100%; }
+.prof-bars[data-level="1"] i:nth-child(-n+1), .prof-bars[data-level="2"] i:nth-child(-n+2), .prof-bars[data-level="3"] i:nth-child(-n+3), .prof-bars[data-level="4"] i { background: var(--color-feedback-info); }
+
+/* ── Stat card ── profile statistics grid */
+.stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-12); }
+.stat-card { display: flex; align-items: center; gap: var(--space-8); padding: var(--stat-card-padding); border: var(--border-width-default) solid var(--stat-card-border); border-radius: var(--stat-card-radius); }
+.stat-card img { width: 24px; height: 24px; }
+.stat-card__value { font-size: var(--stat-card-value-font-size); font-weight: var(--stat-card-value-font-weight); line-height: var(--stat-card-value-line-height); }
+.stat-card__label { color: var(--stat-card-label); font-size: var(--typography-caption-1-font-size); }
+
+/* ── Avatar & friend streaks ── */
+.avatar { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--avatar-bg); border: 3px solid var(--avatar-border); overflow: hidden; }
+.avatar img { width: 100%; height: 100%; }
+.avatar--empty { background: transparent; border: 2px dashed var(--avatar-empty-border); }
+.avatar--empty img { width: 22px; height: 22px; opacity: .6; }
+.friend-streaks { display: flex; gap: var(--space-12); }
+.friend-streaks figure { margin: 0; display: grid; justify-items: center; gap: var(--space-4); font-size: var(--typography-caption-1-font-size); font-weight: var(--font-weight-bold); color: var(--color-text-secondary); }
+
+/* ── Course tile ── accent choice (American / British) */
+.course-row { display: flex; gap: var(--space-16); }
+.course-tile { display: grid; justify-items: center; gap: var(--space-8); color: var(--color-text-secondary); font-weight: var(--font-weight-bold); font-size: var(--typography-label-font-size); }
+.course-tile__face { display: grid; place-items: center; width: var(--course-tile-size); height: calc(var(--course-tile-size) - var(--depth-sm)); margin-bottom: var(--depth-sm);
+  border: var(--border-width-default) solid var(--color-border-default); border-radius: var(--course-tile-radius); background: var(--color-bg-surface); box-shadow: 0 var(--depth-sm) 0 var(--color-border-default); cursor: pointer; }
+.course-tile__face svg { width: 44px; border-radius: 4px; }
+.course-tile.is-selected .course-tile__face { border-color: var(--course-tile-selected-border); background: var(--course-tile-selected-bg); box-shadow: 0 var(--depth-sm) 0 var(--course-tile-selected-border); }
+.course-tile--add { color: var(--color-text-tertiary); }
+
+/* ── Choice tile ── picture tiles in a 2-column grid (onboarding) */
+.choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-12); }
+.choice-tile { display: grid; justify-items: center; align-content: center; gap: var(--choice-tile-gap); min-height: calc(var(--choice-tile-min-height) - var(--choice-tile-depth)); margin-bottom: var(--choice-tile-depth);
+  padding: var(--choice-tile-padding); border: var(--choice-tile-border-width) solid var(--choice-tile-border); border-radius: var(--choice-tile-radius);
+  background: var(--choice-tile-bg); color: var(--choice-tile-text); box-shadow: 0 var(--choice-tile-depth) 0 var(--choice-tile-border);
+  font: inherit; font-size: var(--choice-tile-typography-font-size); font-weight: var(--choice-tile-typography-font-weight); cursor: pointer; }
+.choice-tile img { width: var(--choice-tile-media-size); height: var(--choice-tile-media-size); }
+.choice-tile.is-selected { background: var(--choice-tile-selected-bg); border-color: var(--choice-tile-selected-border); color: var(--choice-tile-selected-text); box-shadow: 0 var(--choice-tile-depth) 0 var(--choice-tile-selected-border); }
+.choice-tile:disabled { opacity: .5; cursor: not-allowed; }
+
+/* ── Lesson footer ── check button that turns into the feedback sheet */
+.lesson-footer { display: grid; gap: var(--space-12); padding: var(--space-16); border-top: var(--border-width-default) solid var(--color-border-default); }
+.lesson-footer.is-correct { background: var(--feedback-sheet-correct-bg); color: var(--feedback-sheet-correct-text); border-color: transparent; }
+.lesson-footer.is-incorrect { background: var(--feedback-sheet-incorrect-bg); color: var(--feedback-sheet-incorrect-text); border-color: transparent; }
+.lesson-footer__title { font-size: var(--typography-h3-font-size); font-weight: var(--font-weight-bold); }
+
 /* ── Motion ── */
 @keyframes pop   { 0% { transform: scale(1); } 50% { transform: scale(1.04); } 100% { transform: scale(1); } }
 @keyframes shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
 @keyframes slide-up { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes wave { from { transform: scaleY(.5); } to { transform: scaleY(1.15); } }
+@keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4px; } }
+@media (prefers-reduced-motion: reduce) { .start-bubble, .record-btn__wave i { animation: none; } }

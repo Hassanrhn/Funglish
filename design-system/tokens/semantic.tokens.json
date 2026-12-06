@@ -74,6 +74,9 @@
         "$type": "color",
         "$value": "{color.purple.400}",
         "$description": "New word in a question (dotted underline)"
+      },
+      "warning": {
+        "$value": "{color.amber.800}"
       }
     },
     "bg": {
@@ -155,6 +158,16 @@
       },
       "success": {
         "$value": "{color.status.success.200}"
+      },
+      "warning-strong": {
+        "$value": "{color.amber.600}",
+        "$description": "Orange warning fill (buttons, banners)."
+      },
+      "warning-depth": {
+        "$value": "{color.amber.800}"
+      },
+      "warning-subtle": {
+        "$value": "{color.amber.100}"
       }
     },
     "gamification": {

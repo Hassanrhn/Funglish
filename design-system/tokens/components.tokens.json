@@ -1,52 +1,149 @@
 {
   "$description": "Component tokens: one per styled property of each component. They reference semantic tokens only. css/components.css reads nothing else.",
   "button": {
-    "height": {
-      "$type": "dimension",
-      "$value": "52px"
-    },
+    "$description": "Variants: primary (filled), secondary (white, outlined), ghost (text only). Tones: default (brand), error, warning, success. Sizes: sm, md, lg. States: default, active (pressed), loading, disabled.",
     "radius": {
       "$type": "dimension",
       "$value": "{radius.lg}"
-    },
-    "padding-x": {
-      "$type": "dimension",
-      "$value": "{space.24}"
     },
     "depth": {
       "$type": "dimension",
       "$value": "{depth.md}"
     },
-    "typography": {
-      "$type": "typography",
-      "$value": "{typography.button}"
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.default}"
     },
-    "primary": {
-      "bg": {
+    "sm": {
+      "height": {
+        "$type": "dimension",
+        "$value": "40px"
+      },
+      "padding-x": {
+        "$type": "dimension",
+        "$value": "{space.16}"
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{space.8}"
+      },
+      "icon-size": {
+        "$type": "dimension",
+        "$value": "16px"
+      },
+      "typography": {
+        "$type": "typography",
+        "$value": "{typography.label}"
+      }
+    },
+    "md": {
+      "height": {
+        "$type": "dimension",
+        "$value": "48px"
+      },
+      "padding-x": {
+        "$type": "dimension",
+        "$value": "{space.20}"
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{space.8}"
+      },
+      "icon-size": {
+        "$type": "dimension",
+        "$value": "20px"
+      },
+      "typography": {
+        "$type": "typography",
+        "$value": "{typography.button}"
+      }
+    },
+    "lg": {
+      "height": {
+        "$type": "dimension",
+        "$value": "56px"
+      },
+      "padding-x": {
+        "$type": "dimension",
+        "$value": "{space.24}"
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{space.12}"
+      },
+      "icon-size": {
+        "$type": "dimension",
+        "$value": "24px"
+      },
+      "typography": {
+        "$type": "typography",
+        "$value": "{typography.button}"
+      }
+    },
+    "on-solid": {
+      "$type": "color",
+      "$value": "{color.text.on-brand}"
+    },
+    "default": {
+      "solid": {
         "$type": "color",
         "$value": "{color.brand.primary}"
       },
-      "bg-hover": {
-        "$type": "color",
-        "$value": "{color.brand.primary-hover}"
-      },
-      "depth-color": {
+      "depth": {
         "$type": "color",
         "$value": "{color.brand.primary-depth}"
       },
       "text": {
         "$type": "color",
-        "$value": "{color.text.on-brand}"
+        "$value": "{color.text.brand}"
+      }
+    },
+    "error": {
+      "solid": {
+        "$type": "color",
+        "$value": "{color.feedback.incorrect}"
+      },
+      "depth": {
+        "$type": "color",
+        "$value": "{color.feedback.incorrect-depth}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.text.incorrect}"
+      }
+    },
+    "warning": {
+      "solid": {
+        "$type": "color",
+        "$value": "{color.feedback.warning-strong}"
+      },
+      "depth": {
+        "$type": "color",
+        "$value": "{color.feedback.warning-depth}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.text.warning}"
+      }
+    },
+    "success": {
+      "solid": {
+        "$type": "color",
+        "$value": "{color.feedback.correct}"
+      },
+      "depth": {
+        "$type": "color",
+        "$value": "{color.feedback.correct-depth}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.text.correct}"
       }
     },
     "secondary": {
       "bg": {
         "$type": "color",
         "$value": "{color.bg.surface}"
-      },
-      "bg-hover": {
-        "$type": "color",
-        "$value": "{color.bg.subtle}"
       },
       "border": {
         "$type": "color",
@@ -55,44 +152,6 @@
       "depth-color": {
         "$type": "color",
         "$value": "{color.border.default}"
-      },
-      "text": {
-        "$type": "color",
-        "$value": "{color.text.brand}"
-      }
-    },
-    "ghost": {
-      "text": {
-        "$type": "color",
-        "$value": "{color.text.brand}"
-      }
-    },
-    "correct": {
-      "bg": {
-        "$type": "color",
-        "$value": "{color.feedback.correct}"
-      },
-      "depth-color": {
-        "$type": "color",
-        "$value": "{color.feedback.correct-depth}"
-      },
-      "text": {
-        "$type": "color",
-        "$value": "{color.text.on-brand}"
-      }
-    },
-    "incorrect": {
-      "bg": {
-        "$type": "color",
-        "$value": "{color.feedback.incorrect}"
-      },
-      "depth-color": {
-        "$type": "color",
-        "$value": "{color.feedback.incorrect-depth}"
-      },
-      "text": {
-        "$type": "color",
-        "$value": "{color.text.on-brand}"
       }
     },
     "disabled": {
@@ -102,29 +161,11 @@
       },
       "depth-color": {
         "$type": "color",
-        "$value": "{color.border.strong}"
+        "$value": "{color.bg.disabled}"
       },
       "text": {
         "$type": "color",
         "$value": "{color.text.disabled}"
-      }
-    },
-    "height-sm": {
-      "$type": "dimension",
-      "$value": "40px"
-    },
-    "accent": {
-      "bg": {
-        "$type": "color",
-        "$value": "{color.feedback.info}"
-      },
-      "depth-color": {
-        "$type": "color",
-        "$value": "{color.feedback.info-depth}"
-      },
-      "text": {
-        "$type": "color",
-        "$value": "{color.text.on-brand}"
       }
     }
   },
@@ -225,9 +266,10 @@
     }
   },
   "input": {
+    "$description": "Duolingo-style field: soft grey fill, 2px border, 16px radius. States: default, focus, filled, with trailing action, error (+ message), disabled.",
     "height": {
       "$type": "dimension",
-      "$value": "56px"
+      "$value": "48px"
     },
     "radius": {
       "$type": "dimension",
@@ -241,6 +283,10 @@
       "$type": "dimension",
       "$value": "{border-width.default}"
     },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.8}"
+    },
     "bg": {
       "$type": "color",
       "$value": "{color.bg.subtle}"
@@ -248,10 +294,6 @@
     "border": {
       "$type": "color",
       "$value": "{color.border.default}"
-    },
-    "border-focus": {
-      "$type": "color",
-      "$value": "{color.border.brand}"
     },
     "text": {
       "$type": "color",
@@ -261,9 +303,41 @@
       "$type": "color",
       "$value": "{color.text.disabled}"
     },
+    "border-focus": {
+      "$type": "color",
+      "$value": "{color.border.focus}"
+    },
+    "action-text": {
+      "$type": "color",
+      "$value": "{color.text.disabled}"
+    },
+    "action-typography": {
+      "$type": "typography",
+      "$value": "{typography.label}"
+    },
     "error-border": {
       "$type": "color",
       "$value": "{color.feedback.incorrect}"
+    },
+    "error-bg": {
+      "$type": "color",
+      "$value": "{color.feedback.incorrect-subtle}"
+    },
+    "error-text": {
+      "$type": "color",
+      "$value": "{color.text.incorrect}"
+    },
+    "disabled-bg": {
+      "$type": "color",
+      "$value": "{color.bg.disabled}"
+    },
+    "disabled-text": {
+      "$type": "color",
+      "$value": "{color.text.disabled}"
+    },
+    "typography": {
+      "$type": "typography",
+      "$value": "{typography.body}"
     }
   },
   "feedback-sheet": {

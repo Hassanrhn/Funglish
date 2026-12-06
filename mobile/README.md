@@ -42,7 +42,7 @@ npm run tokens       # after editing design-system/tokens/*.json
 
 | Figma component | Code | Notes |
 |---|---|---|
-| Button (Primary/Secondary × Active × Icon) | `Button` | + accent (filled blue, Figma "Button-Secondary"), correct, incorrect, ghost ("Secondary-Text"), `size="sm"`, `tint` |
+| Button | `Button` | `variant` primary · secondary · ghost; `tone` default · error · warning · success; `size` sm · md · lg; `loading`, `active`, `disabled`; `iconLeft` / `iconRight` (physical sides); `tint` |
 | Icons, Volume | `Icon`, `IconButton`, `SoundToggle` | original artwork, 38 icons in the shapes of the Figma kit (incl. talk, mission, chest, face, challenge) |
 | Header Counter | `StatChip` | streak, xp, heart, gem, inactive |
 | Context Bar (Map/Lesson/Prize/Popup/Headline) | `ContextBar` | one component, five arrangements |
@@ -66,6 +66,7 @@ npm run tokens       # after editing design-system/tokens/*.json
 | Flag, Flag Selection, Selected Language | `CourseFlag`, `CourseTile`, `CourseRow` | English US / UK + "add course" |
 | "Why are you learning?" picture tiles | `ChoiceTile`, `ChoiceGrid` | single / multiple select, 2 columns, short last row keeps widths |
 | Header (Padding true/false), HR | `ScreenHeader` (`inset`), `Divider` (`label`) | |
-| (web) Input, Badge | `Input`, `Badge` | |
+| Input (Duolingo-style login field) | `Input` | default · focus · filled · `actionLabel` (e.g. «فراموش کردی؟») · `error` + message · `disabled`; `latin` for English |
+| (web) Badge | `Badge` | |
 
 Left out on purpose: **Phone** (it's a device frame, not UI). Duolingo's owl, "Duo Pro" and its characters are replaced by Funglish's own icons (`pro`) and characters.

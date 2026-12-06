@@ -66,7 +66,7 @@ export const LessonFooter = memo(function LessonFooter({
         {onReport && <IconButton icon="report" label="گزارش مشکل" color={tint} onPress={onReport} />}
       </View>
       {detail ? <Text variant="body" color={tint} latin={detailLatin} style={styles.detail}>{detail}</Text> : null}
-      <Button label={continueLabel} variant={ok ? 'correct' : 'incorrect'} onPress={onContinue} />
+      <Button label={continueLabel} tone={ok ? 'success' : 'error'} onPress={onContinue} />
     </Animated.View>
   );
 });

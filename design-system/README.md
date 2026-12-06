@@ -29,7 +29,6 @@ design-system/
 │   ├── build-poses.mjs          writes those poses to assets/characters/poses/
 │   ├── export-icons.cjs         mobile icon set → assets/icons/*.svg (needs the catalog web export)
 │   └── make-sounds.py           regenerates assets/sounds/
-├── img/compare/                 Figma vs React Native captures for the "مقایسه با فیگما" page
 ├── index.html                   the design system on one page (sidebar, categories, playground)
 └── design-system-preview.html   GENERATED single-file copy: opens with a double-click
 ```

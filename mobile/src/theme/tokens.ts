@@ -221,7 +221,8 @@ export const tokens = {
       incorrect: "#D80000",
       brandStrong: "#B24C00",
       onDark: "#FFFFFF",
-      highlight: "#BE5AFF"
+      highlight: "#BE5AFF",
+      warning: "#B36900"
     },
     bg: {
       page: "#FFFFFF",
@@ -251,7 +252,10 @@ export const tokens = {
       infoSubtle: "#D2EFFD",
       warning: "#FFDB43",
       error: "#FB3748",
-      success: "#1AD571"
+      success: "#1AD571",
+      warningStrong: "#FF9600",
+      warningDepth: "#B36900",
+      warningSubtle: "#FFEED5"
     },
     gamification: {
       streak: "#FF9600",
@@ -460,51 +464,72 @@ export const tokens = {
     }
   },
   button: {
-    height: 52,
     radius: 16,
-    paddingX: 24,
     depth: 4,
-    typography: {
-      fontFamily: "Peyda-Bold",
-      fontSize: 18,
-      lineHeight: 23
+    borderWidth: 2,
+    sm: {
+      height: 40,
+      paddingX: 16,
+      gap: 8,
+      iconSize: 16,
+      typography: {
+        fontFamily: "Peyda-Bold",
+        fontSize: 14,
+        lineHeight: 20
+      }
     },
-    primary: {
-      bg: "#FF6D00",
-      bgHover: "#FF852A",
-      depthColor: "#B24C00",
-      text: "#FFFFFF"
+    md: {
+      height: 48,
+      paddingX: 20,
+      gap: 8,
+      iconSize: 20,
+      typography: {
+        fontFamily: "Peyda-Bold",
+        fontSize: 18,
+        lineHeight: 23
+      }
+    },
+    lg: {
+      height: 56,
+      paddingX: 24,
+      gap: 12,
+      iconSize: 24,
+      typography: {
+        fontFamily: "Peyda-Bold",
+        fontSize: 18,
+        lineHeight: 23
+      }
+    },
+    onSolid: "#FFFFFF",
+    default: {
+      solid: "#FF6D00",
+      depth: "#B24C00",
+      text: "#FF6D00"
+    },
+    error: {
+      solid: "#FF4B4B",
+      depth: "#D80000",
+      text: "#D80000"
+    },
+    warning: {
+      solid: "#FF9600",
+      depth: "#B36900",
+      text: "#B36900"
+    },
+    success: {
+      solid: "#58CC02",
+      depth: "#3E9001",
+      text: "#4BAE02"
     },
     secondary: {
       bg: "#FFFFFF",
-      bgHover: "#F7F7F7",
       border: "#EBEBEB",
-      depthColor: "#EBEBEB",
-      text: "#FF6D00"
-    },
-    ghost: {
-      text: "#FF6D00"
-    },
-    correct: {
-      bg: "#58CC02",
-      depthColor: "#3E9001",
-      text: "#FFFFFF"
-    },
-    incorrect: {
-      bg: "#FF4B4B",
-      depthColor: "#D80000",
-      text: "#FFFFFF"
+      depthColor: "#EBEBEB"
     },
     disabled: {
       bg: "#EBEBEB",
-      depthColor: "#D7D7D7",
+      depthColor: "#EBEBEB",
       text: "#AFAFAF"
-    },
-    heightSm: 40,
-    accent: {
-      bg: "#1CB0F6",
-      depthColor: "#0887C3",
-      text: "#FFFFFF"
     }
   },
   optionCard: {
@@ -535,16 +560,32 @@ export const tokens = {
     shine: "#FF852A"
   },
   input: {
-    height: 56,
+    height: 48,
     radius: 16,
     paddingX: 16,
     borderWidth: 2,
+    gap: 8,
     bg: "#F7F7F7",
     border: "#EBEBEB",
-    borderFocus: "#FF6D00",
     text: "#1F1F1F",
     placeholder: "#AFAFAF",
-    errorBorder: "#FF4B4B"
+    borderFocus: "#1CB0F6",
+    actionText: "#AFAFAF",
+    actionTypography: {
+      fontFamily: "Peyda-Bold",
+      fontSize: 14,
+      lineHeight: 20
+    },
+    errorBorder: "#FF4B4B",
+    errorBg: "#FFD2D2",
+    errorText: "#D80000",
+    disabledBg: "#EBEBEB",
+    disabledText: "#AFAFAF",
+    typography: {
+      fontFamily: "Peyda-Regular",
+      fontSize: 16,
+      lineHeight: 26
+    }
   },
   feedbackSheet: {
     padding: 16,

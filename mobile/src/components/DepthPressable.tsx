@@ -16,6 +16,8 @@ export type DepthPressableProps = Omit<PressableProps, 'style' | 'children'> & {
   style?: StyleProp<ViewStyle>;
   /** Inner face (padding, layout of the content). */
   faceStyle?: StyleProp<ViewStyle>;
+  /** Keep the pressed look (toggled / active state). */
+  forcePressed?: boolean;
   children?: ReactNode;
 };
 
@@ -26,16 +28,16 @@ export type DepthPressableProps = Omit<PressableProps, 'style' | 'children'> & {
  */
 export const DepthPressable = memo(function DepthPressable({
   color, depthColor, depth = tokens.depth.md, radius = tokens.radius.lg, borderColor, borderWidth = 0,
-  style, faceStyle, children, disabled, ...rest
+  style, faceStyle, children, disabled, forcePressed, ...rest
 }: DepthPressableProps) {
   return (
     <Pressable
       {...rest}
       disabled={disabled}
-      style={({ pressed }) => [
-        { borderRadius: radius, backgroundColor: depthColor, paddingBottom: pressed && !disabled ? 0 : depth, marginTop: pressed && !disabled ? depth : 0 },
-        style,
-      ]}
+      style={({ pressed }) => {
+        const down = forcePressed || (pressed && !disabled);
+        return [{ borderRadius: radius, backgroundColor: depthColor, paddingBottom: down ? 0 : depth, marginTop: down ? depth : 0 }, style];
+      }}
     >
       <View style={[{ borderRadius: radius, backgroundColor: color, borderColor, borderWidth }, faceStyle]}>{children}</View>
     </Pressable>

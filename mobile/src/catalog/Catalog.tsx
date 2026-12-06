@@ -33,6 +33,7 @@ const TABS = [
   { key: 'league', icon: 'league', label: 'لیگ' }, { key: 'quests', icon: 'target', label: 'مأموریت‌ها' },
   { key: 'pro', icon: 'pro', label: 'فانگلیش پرو' }, { key: 'more', icon: 'more', label: 'بیشتر' },
 ] as const;
+const TONE_FA = { default: 'پیش‌فرض', error: 'خطا', warning: 'هشدار', success: 'درست' } as const;
 const GOALS = [
   { key: 'work', icon: 'practice', label: 'کار و شغل' }, { key: 'study', icon: 'mission', label: 'تحصیل و مهاجرت' },
   { key: 'travel', icon: 'talk', label: 'سفر' }, { key: 'fun', icon: 'volume', label: 'فیلم و موسیقی' },
@@ -81,12 +82,19 @@ export function Catalog() {
         </Section>
 
         <Section title="دکمه">
-          <Button label="شروع کن" />
-          <Button label="ادامه" variant="accent" />
-          <Button label="بعداً" variant="secondary" />
-          <Button label="دعوت از دوستان" icon="invite" />
-          <Button label="بررسی" disabled />
-          <Row><Button label="درسته" variant="correct" block={false} /><Button label="غلطه" variant="incorrect" block={false} /><Button label="رد کردن" variant="ghost" block={false} /></Row>
+          <Text variant="label" color={color.text.tertiary}>اندازه‌ها</Text>
+          <Button label="بزرگ" size="lg" /><Button label="متوسط" /><Button label="کوچک" size="sm" />
+          <Text variant="label" color={color.text.tertiary}>حالت‌ها: پیش‌فرض، فشرده، در حال بارگذاری، غیرفعال</Text>
+          <Row><Button label="ادامه" block={false} /><Button label="ادامه" active block={false} /><Button label="ادامه" loading block={false} /><Button label="ادامه" disabled block={false} /></Row>
+          <Text variant="label" color={color.text.tertiary}>آیکون چپ و راست</Text>
+          <Button label="دعوت از دوستان" iconRight="invite" />
+          <Button label="بعدی" iconLeft="back" variant="secondary" />
+          {(['primary', 'secondary', 'ghost'] as const).map((v) => (
+            <View key={v} style={{ gap: space[8] }}>
+              <Text variant="label" color={color.text.tertiary} latin>{v}</Text>
+              <Row>{(['default', 'error', 'warning', 'success'] as const).map((t) => <Button key={t} label={TONE_FA[t]} variant={v} tone={t} size="sm" block={false} />)}</Row>
+            </View>
+          ))}
           <Row><IconButton icon="close" label="بستن" /><IconButton icon="back" label="بازگشت" /><IconButton icon="share" label="اشتراک" /><IconButton icon="report" label="گزارش" /><IconButton icon="settings" label="تنظیمات" /></Row>
           <Row><TabButton icon="talk" label="گفتگو" selected /><TabButton icon="talk" label="گفتگو" /><TabButton icon="mission" label="مأموریت" /><TabButton icon="chest" label="جایزه" /><TabButton icon="face" label="پروفایل" /></Row>
         </Section>
@@ -199,8 +207,11 @@ export function Catalog() {
         </Section>
 
         <Section title="فرم و برچسب">
-          <Input label="شماره موبایل" placeholder="۰۹۱۲ ۳۴۵ ۶۷۸۹" keyboardType="phone-pad" />
-          <Input label="پاسخ" placeholder="Type in English" latin error="یک کلمه جا افتاده" />
+          <Input placeholder="شماره موبایل یا ایمیل" keyboardType="email-address" />
+          <Input placeholder="رمز عبور" secureTextEntry focused actionLabel="فراموش کردی؟" />
+          <Input defaultValue="sara@example.com" latin />
+          <Input defaultValue="۰۹۱۲" error="شماره‌ی موبایل کامل نیست" />
+          <Input placeholder="غیرفعال" disabled />
           <Row><Badge label="جدید" /><Badge label="پرو" bg={color.gamification.proSubtle} color={color.gamification.proDepth} /></Row>
           <Divider label="یا" />
         </Section>

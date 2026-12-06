@@ -220,14 +220,24 @@ input[type="range"] { width: 100%; accent-color: var(--color-brand-primary); }
 .pose figcaption { font-weight:var(--font-weight-bold); font-size:13px; }
 .pose figcaption span { display:block; font-weight:400; font-size:11px; color:var(--color-text-tertiary); }
 .fan-intro { align-items:center; }
-.cmp { border-top:2px solid var(--color-border-default); padding-top:var(--space-8); margin-top:var(--space-24); }
-.cmp-grid { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:var(--space-16); align-items:start; margin-top:var(--space-8); }
-.cmp-fig { background:#444; border-radius:var(--radius-lg); padding:var(--space-8); display:flex; flex-wrap:wrap; gap:var(--space-8); align-items:flex-start; }
-.cmp-fig img { max-width:100%; height:auto; max-height:520px; }
-.cmp-ours { width:100%; max-width:420px; border:2px solid var(--color-border-default); border-radius:var(--radius-lg); }
-.cmp-tag { display:inline-block; font-size:12px; font-weight:var(--font-weight-bold); background:#444; color:#fff; border-radius:99px; padding:0 10px; margin-bottom:var(--space-4); }
-.cmp-tag--ours { background:var(--color-brand-primary); }
-@media (max-width: 760px) { .pose-grid--6 { grid-template-columns:repeat(3, minmax(0,1fr)); } .pose-grid--4 { grid-template-columns:repeat(2, minmax(0,1fr)); } .cmp-grid { grid-template-columns:minmax(0,1fr); } }
+.btn-demo-row { align-items: flex-end; }
+.btn-matrix { border-collapse: separate; border-spacing: var(--space-12); margin-inline: calc(var(--space-12) * -1); }
+.btn-matrix th { font-size: 13px; color: var(--color-text-secondary); text-align: center; font-weight: var(--font-weight-bold); }
+.btn-matrix th code { font-size: 11px; }
+.btn-matrix td { text-align: center; }
+.btn-play__controls { display: flex; flex-wrap: wrap; gap: var(--space-12) var(--space-16); margin-bottom: var(--space-16); }
+.btn-play__controls label { display: inline-flex; align-items: center; gap: var(--space-8); font-size: 14px; }
+.btn-play__controls select { font: inherit; padding: 4px 8px; border: 2px solid var(--color-border-default); border-radius: var(--radius-sm); background: var(--color-bg-surface); }
+.btn-play__out { display: grid; justify-items: center; gap: var(--space-12); padding: var(--space-24); background: var(--color-bg-subtle); border-radius: var(--radius-lg); }
+.btn-play__out code { direction: ltr; font-size: 12px; }
+.frame-stack .context-bar, .frame-stack .lesson-footer, .frame-stack .tab-bar { border: 2px solid var(--color-border-default); border-radius: var(--radius-md); }
+.level-row { align-items: flex-end; gap: var(--space-24); }
+.level-row .state-label { text-align: center; }
+.login { min-height: 0; }
+.login__body { display: grid; gap: var(--space-16); padding: var(--space-8) var(--space-24) var(--space-32); }
+.login__legal { margin: 0; text-align: center; color: var(--color-text-tertiary); font-size: 13px; }
+.login__legal a { color: var(--color-text-secondary); font-weight: var(--font-weight-bold); }
+@media (max-width: 760px) { .pose-grid--6 { grid-template-columns:repeat(3, minmax(0,1fr)); } .pose-grid--4 { grid-template-columns:repeat(2, minmax(0,1fr)); } }
 </style>
 </head>
 <body>
@@ -445,30 +455,54 @@ feedback.complete();          // lesson-complete</div>
     <li><code>back</code> و <code>guidebook</code> در راست‌به‌چپ قرینه می‌شوند.</li>
     <li>آیکون‌های سفید (کتاب، هدفون، ستاره، ویدیو، راهنما) روی دکمه‌های رنگی مسیر می‌نشینند.</li>
   </ol>
-  <h2>کنار فیگما</h2>
-  <div class="cmp-grid"><div><span class="cmp-tag">فیگما</span><div class="cmp-fig"><img src="img/compare/fig-icons.webp" alt=""></div></div><div><span class="cmp-tag cmp-tag--ours">فانگلیش</span><img class="cmp-ours" src="img/compare/rn-0.webp" alt=""></div></div>
 </section>
 
 <section class="doc-page" data-page="button" data-group="کامپوننت‌ها" data-icon="▭" data-title="دکمه">
   <div class="doc-eyebrow">کامپوننت‌ها</div>
   <h1 class="text-h1">دکمه</h1>
-  <p class="doc-lead">دکمه‌ی سه‌بعدی با لبه‌ی تیره که با فشار پایین می‌رود. در هر صفحه فقط یک دکمه‌ی اصلی.</p>
-  <div class="stage">
-    <div class="cols-2">
-      <div><div class="state-label">اصلی <code>.btn</code></div><button class="btn btn--block">ادامه</button></div>
-      <div><div class="state-label">ثانویه <code>.btn--secondary</code></div><button class="btn btn--secondary btn--block">از قبل عضوم</button></div>
-      <div><div class="state-label">درست <code>.btn--correct</code></div><button class="btn btn--correct btn--block">ادامه</button></div>
-      <div><div class="state-label">غلط <code>.btn--incorrect</code></div><button class="btn btn--incorrect btn--block">متوجه شدم</button></div>
-      <div><div class="state-label">غیرفعال <code>[disabled]</code></div><button class="btn btn--block" disabled>بررسی</button></div>
-      <div><div class="state-label">متنی <code>.btn--ghost</code></div><button class="btn btn--ghost btn--block">فعلاً نمی‌تونم صحبت کنم</button></div>
+  <p class="doc-lead">دکمه‌ی سه‌بعدی با لبه‌ی تیره که با فشار پایین می‌رود. سه اندازه، سه گونه، چهار رنگ و چهار حالت؛ آیکون در چپ، راست یا هر دو. در هر صفحه فقط یک دکمه‌ی اصلی.</p>
+  <h2>اندازه‌ها</h2>
+  <div class="stage row btn-demo-row"><div><div class="state-label">کوچک <code>btn--sm</code></div><button class="btn btn--sm"><span class="btn__label">ادامه</span></button></div><div><div class="state-label">متوسط <code>پیش‌فرض</code></div><button class="btn"><span class="btn__label">ادامه</span></button></div><div><div class="state-label">بزرگ <code>btn--lg</code></div><button class="btn btn--lg"><span class="btn__label">ادامه</span></button></div></div>
+  <h2>حالت‌ها</h2>
+  <div class="stage row btn-demo-row"><div><div class="state-label">پیش‌فرض</div><button class="btn"><span class="btn__label">بررسی</span></button></div><div><div class="state-label">فعال (فشرده) <code>is-active</code></div><button class="btn is-active"><span class="btn__label">بررسی</span></button></div><div><div class="state-label">در حال بارگذاری <code>is-loading</code></div><button class="btn is-loading" aria-busy="true"><span class="btn__label">بررسی</span></button></div><div><div class="state-label">غیرفعال <code>[disabled]</code></div><button class="btn" disabled><span class="btn__label">بررسی</span></button></div></div>
+  <p class="text-body-sub text-secondary">حالت هاور عمداً ندارد. «فعال» همان ظاهر فشرده است و برای دکمه‌های روشن/خاموش هم به کار می‌رود. در «بارگذاری» عرض دکمه ثابت می‌ماند و کلیک نمی‌گیرد.</p>
+  <h2>آیکون چپ و راست</h2>
+  <div class="stage row btn-demo-row"><div><div class="state-label">آیکون چپ <code>btn__icon قبل از متن</code></div><button class="btn"><span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span><span class="btn__label">بازگشت</span></button></div><div><div class="state-label">آیکون راست <code>btn__icon بعد از متن</code></div><button class="btn"><span class="btn__label">ادامه</span><span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></button></div><div><div class="state-label">هر دو</div><button class="btn btn--secondary"><span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span class="btn__label">افزودن</span><span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></button></div></div>
+  <p class="text-body-sub text-secondary">جای آیکون فیزیکی است: آیکون چپ در راست‌به‌چپ هم سمت چپ می‌ماند. اندازه‌ی آیکون با اندازه‌ی دکمه عوض می‌شود (۱۶ / ۲۰ / ۲۴).</p>
+  <h2>رنگ‌ها × گونه‌ها</h2>
+  <p class="text-body-sub text-secondary">قرمز برای خطا، نارنجی برای هشدار، سبز برای درست، و پیش‌فرض با رنگ برند. نارنجیِ هشدار (<code>#FF9600</code>) عمداً از نارنجیِ برند (<code>#FF6D00</code>) روشن‌تر است تا با دکمه‌ی پیش‌فرض اشتباه نشود.</p>
+  <div class="table-wrap"><table class="btn-matrix"><thead><tr><th></th><th>پیش‌فرض<br><code>—</code></th><th>خطا<br><code>btn--error</code></th><th>هشدار<br><code>btn--warning</code></th><th>درست<br><code>btn--success</code></th><th>غیرفعال<br><code>[disabled]</code></th></tr></thead><tbody><tr><th>اصلی<br><code>—</code></th><td><button class="btn"><span class="btn__label">ادامه</span></button></td><td><button class="btn btn--error"><span class="btn__label">ادامه</span></button></td><td><button class="btn btn--warning"><span class="btn__label">ادامه</span></button></td><td><button class="btn btn--success"><span class="btn__label">ادامه</span></button></td><td><button class="btn" disabled><span class="btn__label">ادامه</span></button></td></tr><tr><th>ثانویه<br><code>btn--secondary</code></th><td><button class="btn btn--secondary"><span class="btn__label">ادامه</span></button></td><td><button class="btn btn--secondary btn--error"><span class="btn__label">ادامه</span></button></td><td><button class="btn btn--secondary btn--warning"><span class="btn__label">ادامه</span></button></td><td><button class="btn btn--secondary btn--success"><span class="btn__label">ادامه</span></button></td><td><button class="btn btn--secondary" disabled><span class="btn__label">ادامه</span></button></td></tr><tr><th>متنی<br><code>btn--ghost</code></th><td><button class="btn btn--ghost"><span class="btn__label">ادامه</span></button></td><td><button class="btn btn--ghost btn--error"><span class="btn__label">ادامه</span></button></td><td><button class="btn btn--ghost btn--warning"><span class="btn__label">ادامه</span></button></td><td><button class="btn btn--ghost btn--success"><span class="btn__label">ادامه</span></button></td><td><button class="btn btn--ghost" disabled><span class="btn__label">ادامه</span></button></td></tr></tbody></table></div>
+  <h2>امتحان کنید</h2>
+  <div class="stage btn-play" id="btn-play">
+    <div class="btn-play__controls">
+      <label>اندازه <select data-k="size"><option value="btn--sm">کوچک</option><option value="" selected>متوسط</option><option value="btn--lg">بزرگ</option></select></label>
+      <label>گونه <select data-k="variant"><option value="" selected>اصلی</option><option value="btn--secondary">ثانویه</option><option value="btn--ghost">متنی</option></select></label>
+      <label>رنگ <select data-k="tone"><option value="" selected>پیش‌فرض</option><option value="btn--error">خطا</option><option value="btn--warning">هشدار</option><option value="btn--success">درست</option></select></label>
+      <label>حالت <select data-k="state"><option value="" selected>پیش‌فرض</option><option value="is-active">فعال</option><option value="is-loading">بارگذاری</option><option value="disabled">غیرفعال</option></select></label>
+      <label><input type="checkbox" data-k="left"> آیکون چپ</label>
+      <label><input type="checkbox" data-k="right" checked> آیکون راست</label>
     </div>
+    <div class="btn-play__out"><div id="btn-play-target"></div><code id="btn-play-code"></code></div>
   </div>
   <h2>توکن‌ها</h2>
-  <p>هر ویژگی دکمه یک توکن دارد که به یک توکن معنایی وصل است. روی نام توکن بزنید تا کپی شود.</p>
   <div class="table-wrap"><table class="ttable" data-tokens="button."></table></div>
-  <div data-code="HTML">&lt;button class="btn btn--block"&gt;ادامه&lt;/button&gt;
-&lt;button class="btn btn--secondary"&gt;از قبل عضوم&lt;/button&gt;
-&lt;button class="btn" disabled&gt;بررسی&lt;/button&gt;</div>
+  <div data-code="HTML">&lt;button class=&quot;btn btn--block&quot;&gt;
+  &lt;span class=&quot;btn__label&quot;&gt;ادامه&lt;/span&gt;
+  &lt;span class=&quot;btn__icon&quot;&gt;&lt;svg&gt;…&lt;/svg&gt;&lt;/span&gt;   &lt;!-- icon on the right --&gt;
+&lt;/button&gt;
+&lt;button class=&quot;btn btn--sm btn--secondary btn--error&quot;&gt;حذف&lt;/button&gt;
+&lt;button class=&quot;btn btn--lg btn--success is-active&quot;&gt;درست&lt;/button&gt;
+&lt;button class=&quot;btn is-loading&quot; aria-busy=&quot;true&quot;&gt;&lt;span class=&quot;btn__label&quot;&gt;ارسال&lt;/span&gt;&lt;/button&gt;
+&lt;button class=&quot;btn btn--ghost&quot; disabled&gt;بعداً&lt;/button&gt;</div>
+  <div data-code="React Native">import { Button } from &#x27;./src&#x27;;
+
+&lt;Button label=&quot;ادامه&quot; /&gt;                                         // primary · default · md
+&lt;Button label=&quot;ادامه&quot; size=&quot;lg&quot; iconRight=&quot;back&quot; /&gt;
+&lt;Button label=&quot;حذف&quot; variant=&quot;secondary&quot; tone=&quot;error&quot; size=&quot;sm&quot; /&gt;
+&lt;Button label=&quot;مطمئنی؟&quot; tone=&quot;warning&quot; iconLeft=&quot;report&quot; /&gt;
+&lt;Button label=&quot;درست&quot; tone=&quot;success&quot; active /&gt;
+&lt;Button label=&quot;ارسال&quot; loading /&gt;
+&lt;Button label=&quot;بعداً&quot; variant=&quot;ghost&quot; disabled /&gt;</div>
 </section>
 
 <section class="doc-page" data-page="option-card" data-group="کامپوننت‌ها" data-icon="☰" data-title="کارت گزینه">
@@ -506,15 +540,41 @@ feedback.complete();          // lesson-complete</div>
 <section class="doc-page" data-page="input" data-group="کامپوننت‌ها" data-icon="⌨" data-title="ورودی متن">
   <div class="doc-eyebrow">کامپوننت‌ها</div>
   <h1 class="text-h1">ورودی متن</h1>
-  <p class="doc-lead">برای نام، شماره‌ی موبایل، ایمیل و کد یک‌بار مصرف. شماره و کد را پیش از ارسال با <code>toLatinDigits</code> تبدیل کنید.</p>
-  <div class="stage cols-2">
-    <div><div class="state-label">پیش‌فرض</div><input class="input" placeholder="شماره موبایل یا ایمیل"></div>
-    <div><div class="state-label">پرشده</div><input class="input" value="سارا"></div>
-    <div><div class="state-label">خطا <code>aria-invalid</code></div><input class="input" aria-invalid="true" value="۰۹۱۲"></div>
-    <div><div class="state-label">کد یک‌بار مصرف</div><input class="input" inputmode="numeric" placeholder="رمز یک بار مصرف" style="text-align:center"></div>
+  <p class="doc-lead">فیلد متن به سبک صفحه‌ی ورود دولینگو: زمینه‌ی خاکستری، حاشیه‌ی ۲ پیکسلی و گوشه‌ی ۱۶. همه‌ی حالت‌ها: پیش‌فرض، فوکوس، پرشده، با دکمه‌ی داخلی، خطا و غیرفعال.</p>
+  <div class="stage cols-2 input-demo">
+    <div><div class="state-label">پیش‌فرض</div><label class="field"><input placeholder="شماره موبایل یا ایمیل" aria-label="شماره موبایل یا ایمیل"></label></div>
+    <div><div class="state-label">فوکوس <code>is-focus / :focus-within</code></div><label class="field is-focus"><input placeholder="شماره موبایل یا ایمیل" aria-label="نمونه‌ی فوکوس"></label></div>
+    <div><div class="state-label">پرشده</div><label class="field"><input value="sara@example.com" dir="ltr" aria-label="ایمیل"></label></div>
+    <div><div class="state-label">با دکمه‌ی داخلی <code>field__action</code></div><label class="field is-focus"><input type="password" placeholder="رمز عبور" aria-label="رمز عبور"><button class="field__action" type="button">فراموش کردی؟</button></label></div>
+    <div><div class="state-label">خطا <code>is-error + field-msg</code></div><label class="field is-error"><input value="۰۹۱۲" aria-invalid="true" aria-describedby="in-err" aria-label="شماره موبایل"></label><div class="field-msg" id="in-err" role="alert">شماره‌ی موبایل کامل نیست</div></div>
+    <div><div class="state-label">غیرفعال <code>is-disabled</code></div><label class="field is-disabled"><input placeholder="کد معرف" disabled aria-label="کد معرف"></label></div>
+    <div><div class="state-label">کد یک‌بار مصرف</div><label class="field"><input inputmode="numeric" placeholder="رمز یک بار مصرف" style="text-align:center" aria-label="رمز یک بار مصرف"></label></div>
+    <div><div class="state-label">گروه فیلدها <code>field-group</code></div><div class="field-group"><label class="field"><input placeholder="شماره موبایل یا ایمیل" aria-label="شماره موبایل یا ایمیل"></label><label class="field"><input type="password" placeholder="رمز عبور" aria-label="رمز عبور"><button class="field__action" type="button">فراموش کردی؟</button></label></div></div>
   </div>
-  <h2>توکن‌ها</h2><p>حالت فوکوس با رنگ برند مشخص می‌شود.</p>
+  <ol class="rules">
+    <li>زمینه‌ی خاکستری روشن و حاشیه‌ی ۲ پیکسلی؛ فوکوس فقط رنگ حاشیه را آبی می‌کند.</li>
+    <li>دکمه‌ی داخلی (مثل «فراموش کردی؟») در انتهای فیلد، با حروف خاکستری و توپر.</li>
+    <li>پیام خطا زیر فیلد، قرمز، و با <code>role="alert"</code> خوانده می‌شود.</li>
+    <li>شماره و کد را پیش از ارسال با <code>toLatinDigits</code> تبدیل کنید.</li>
+  </ol>
+  <h2>توکن‌ها</h2>
   <div class="table-wrap"><table class="ttable" data-tokens="input."></table></div>
+  <div data-code="HTML">&lt;label class=&quot;field&quot;&gt;
+  &lt;input type=&quot;password&quot; placeholder=&quot;رمز عبور&quot;&gt;
+  &lt;button class=&quot;field__action&quot; type=&quot;button&quot;&gt;فراموش کردی؟&lt;/button&gt;
+&lt;/label&gt;
+
+&lt;label class=&quot;field is-error&quot;&gt;
+  &lt;input aria-invalid=&quot;true&quot; aria-describedby=&quot;err&quot;&gt;
+&lt;/label&gt;
+&lt;div class=&quot;field-msg&quot; id=&quot;err&quot; role=&quot;alert&quot;&gt;شماره‌ی موبایل کامل نیست&lt;/div&gt;</div>
+  <div data-code="React Native">import { Input } from &#x27;./src&#x27;;
+
+&lt;Input placeholder=&quot;شماره موبایل یا ایمیل&quot; /&gt;
+&lt;Input placeholder=&quot;رمز عبور&quot; secureTextEntry actionLabel=&quot;فراموش کردی؟&quot; onAction={forgot} /&gt;
+&lt;Input value={email} onChangeText={setEmail} latin /&gt;
+&lt;Input value={phone} error=&quot;شماره‌ی موبایل کامل نیست&quot; /&gt;
+&lt;Input placeholder=&quot;کد معرف&quot; disabled /&gt;</div>
 </section>
 
 <section class="doc-page" data-page="feedback" data-group="کامپوننت‌ها" data-icon="▤" data-title="برگه‌ی بازخورد">
@@ -522,8 +582,8 @@ feedback.complete();          // lesson-complete</div>
   <h1 class="text-h1">برگه‌ی بازخورد</h1>
   <p class="doc-lead">بعد از زدن «بررسی» از پایین صفحه بالا می‌آید، همراه با صدای درست یا غلط.</p>
   <div class="stage cols-2" style="align-items:end">
-    <div class="feedback-sheet feedback-sheet--correct"><div class="feedback-sheet__title">آفرین! 👏</div><button class="btn btn--correct btn--block">ادامه</button></div>
-    <div class="feedback-sheet feedback-sheet--incorrect"><div class="feedback-sheet__title">جواب درست:</div><div>آیا تو با والدینت زندگی می‌کنی؟</div><button class="btn btn--incorrect btn--block">متوجه شدم</button></div>
+    <div class="feedback-sheet feedback-sheet--correct"><div class="feedback-sheet__title">آفرین! 👏</div><button class="btn btn--success btn--block">ادامه</button></div>
+    <div class="feedback-sheet feedback-sheet--incorrect"><div class="feedback-sheet__title">جواب درست:</div><div>آیا تو با والدینت زندگی می‌کنی؟</div><button class="btn btn--error btn--block">متوجه شدم</button></div>
   </div>
   <h2>توکن‌ها</h2><p>پس‌زمینه و متن برای هر دو حالت.</p>
   <div class="table-wrap"><table class="ttable" data-tokens="feedback-sheet."></table></div>
@@ -546,48 +606,379 @@ feedback.complete();          // lesson-complete</div>
   <div class="table-wrap"><table class="ttable" data-tokens="stat-chip.,badge."></table></div>
 </section>
 
-<section class="doc-page" data-page="figma-compare" data-group="کامپوننت‌ها" data-icon="⇄" data-title="مقایسه با فیگما">
+<section class="doc-page" data-page="icon-button" data-group="کامپوننت‌ها" data-icon="◯" data-title="دکمه‌ی آیکون">
   <div class="doc-eyebrow">کامپوننت‌ها</div>
-  <h1 class="text-h1">مقایسه با فیگما</h1>
-  <p class="doc-lead">هر کامپوننت کنار نسخه‌ی فایل فیگما. تفاوت‌های عمدی: نارنجی برند به‌جای سبز و آبی، فونت پیدا، راست‌به‌چپ، اعداد فارسی، و شخصیت‌های فانگلیش.</p>
-  <article class="cmp"><h2>دکمه</h2><p class="text-body-sub text-secondary">رنگ اصلی نارنجی برند است. آبیِ پر = <code>accent</code>، دورخط‌دار = <code>secondary</code>، متنی = <code>ghost</code>.</p><div class="cmp-grid"><div><span class="cmp-tag">فیگما</span><div class="cmp-fig"><img src="img/compare/fig-button.webp" alt="" loading="lazy"><img src="img/compare/fig-button2.webp" alt="" loading="lazy"></div></div><div><span class="cmp-tag cmp-tag--ours">فانگلیش</span><img class="cmp-ours" src="img/compare/rn-1.webp" alt="" loading="lazy"></div></div></article><article class="cmp"><h2>نوار بالا و شمارنده</h2><p class="text-body-sub text-secondary">پنج حالت فایل در یک کامپوننت.</p><div class="cmp-grid"><div><span class="cmp-tag">فیگما</span><div class="cmp-fig"><img src="img/compare/fig-context.webp" alt="" loading="lazy"><img src="img/compare/fig-counter.webp" alt="" loading="lazy"></div></div><div><span class="cmp-tag cmp-tag--ours">فانگلیش</span><img class="cmp-ours" src="img/compare/rn-2.webp" alt="" loading="lazy"></div></div></article><article class="cmp"><h2>نوار پیشرفت و حلقه</h2><p class="text-body-sub text-secondary">پر شدن از راست؛ رنگ نارنجی برند.</p><div class="cmp-grid"><div><span class="cmp-tag">فیگما</span><div class="cmp-fig"><img src="img/compare/fig-progress.webp" alt="" loading="lazy"><img src="img/compare/fig-ring.webp" alt="" loading="lazy"></div></div><div><span class="cmp-tag cmp-tag--ours">فانگلیش</span><img class="cmp-ours" src="img/compare/rn-3.webp" alt="" loading="lazy"></div></div></article><article class="cmp"><h2>آمار</h2><div class="cmp-grid"><div><span class="cmp-tag">فیگما</span><div class="cmp-fig"><img src="img/compare/fig-stats.webp" alt="" loading="lazy"></div></div><div><span class="cmp-tag cmp-tag--ours">فانگلیش</span><img class="cmp-ours" src="img/compare/rn-4.webp" alt="" loading="lazy"></div></div></article><article class="cmp"><h2>سؤال و کلمه‌ی سؤال</h2><p class="text-body-sub text-secondary">شخصیت‌های فانگلیش به‌جای شخصیت‌های دولینگو.</p><div class="cmp-grid"><div><span class="cmp-tag">فیگما</span><div class="cmp-fig"><img src="img/compare/fig-question.webp" alt="" loading="lazy"><img src="img/compare/fig-qword.webp" alt="" loading="lazy"></div></div><div><span class="cmp-tag cmp-tag--ours">فانگلیش</span><img class="cmp-ours" src="img/compare/rn-5.webp" alt="" loading="lazy"></div></div></article><article class="cmp"><h2>ساخت جمله</h2><p class="text-body-sub text-secondary">جای خالی کلمه می‌ماند تا چیدمان نپرد.</p><div class="cmp-grid"><div><span class="cmp-tag">فیگما</span><div class="cmp-fig"><img src="img/compare/fig-answer.webp" alt="" loading="lazy"><img src="img/compare/fig-wordsel.webp" alt="" loading="lazy"><img src="img/compare/fig-word.webp" alt="" loading="lazy"></div></div><div><span class="cmp-tag cmp-tag--ours">فانگلیش</span><img class="cmp-ours" src="img/compare/rn-6.webp" alt="" loading="lazy"></div></div></article><article class="cmp"><h2>کاشی انتخاب</h2><p class="text-body-sub text-secondary">تصویرها فعلاً آیکون‌اند.</p><div class="cmp-grid"><div><span class="cmp-tag">فیگما</span><div class="cmp-fig"><img src="img/compare/fig-choice.webp" alt="" loading="lazy"><img src="img/compare/fig-hr.webp" alt="" loading="lazy"></div></div><div><span class="cmp-tag cmp-tag--ours">فانگلیش</span><img class="cmp-ours" src="img/compare/rn-8.webp" alt="" loading="lazy"></div></div></article><article class="cmp"><h2>پایین صفحه‌ی سؤال</h2><div class="cmp-grid"><div><span class="cmp-tag">فیگما</span><div class="cmp-fig"><img src="img/compare/fig-bottomnav.webp" alt="" loading="lazy"></div></div><div><span class="cmp-tag cmp-tag--ours">فانگلیش</span><img class="cmp-ours" src="img/compare/rn-9.webp" alt="" loading="lazy"></div></div></article><article class="cmp"><h2>ضبط صدا</h2><div class="cmp-grid"><div><span class="cmp-tag">فیگما</span><div class="cmp-fig"><img src="img/compare/fig-record.webp" alt="" loading="lazy"></div></div><div><span class="cmp-tag cmp-tag--ours">فانگلیش</span><img class="cmp-ours" src="img/compare/rn-10.webp" alt="" loading="lazy"></div></div></article><article class="cmp"><h2>مسیر یادگیری</h2><p class="text-body-sub text-secondary">چهار تم واحد: نارنجی، سبز، آبی، بنفش.</p><div class="cmp-grid"><div><span class="cmp-tag">فیگما</span><div class="cmp-fig"><img src="img/compare/fig-section.webp" alt="" loading="lazy"><img src="img/compare/fig-level.webp" alt="" loading="lazy"><img src="img/compare/fig-levelicon.webp" alt="" loading="lazy"><img src="img/compare/fig-starttip.webp" alt="" loading="lazy"></div></div><div><span class="cmp-tag cmp-tag--ours">فانگلیش</span><img class="cmp-ours" src="img/compare/rn-11.webp" alt="" loading="lazy"></div></div></article><article class="cmp"><h2>مأموریت‌ها، چالش و صندوقچه</h2><p class="text-body-sub text-secondary">صندوقچه و کارت چالش (صورتی) به شکل فیگما.</p><div class="cmp-grid"><div><span class="cmp-tag">فیگما</span><div class="cmp-fig"><img src="img/compare/fig-tasks.webp" alt="" loading="lazy"><img src="img/compare/fig-special.webp" alt="" loading="lazy"><img src="img/compare/fig-chests.webp" alt="" loading="lazy"></div></div><div><span class="cmp-tag cmp-tag--ours">فانگلیش</span><img class="cmp-ours" src="img/compare/rn-12.webp" alt="" loading="lazy"></div></div></article><article class="cmp"><h2>روزهای هفته و سطح</h2><div class="cmp-grid"><div><span class="cmp-tag">فیگما</span><div class="cmp-fig"><img src="img/compare/fig-daytracker.webp" alt="" loading="lazy"><img src="img/compare/fig-daycheck.webp" alt="" loading="lazy"><img src="img/compare/fig-prof.webp" alt="" loading="lazy"></div></div><div><span class="cmp-tag cmp-tag--ours">فانگلیش</span><img class="cmp-ours" src="img/compare/rn-13.webp" alt="" loading="lazy"></div></div></article><article class="cmp"><h2>دوستان</h2><div class="cmp-grid"><div><span class="cmp-tag">فیگما</span><div class="cmp-fig"><img src="img/compare/fig-friends.webp" alt="" loading="lazy"></div></div><div><span class="cmp-tag cmp-tag--ours">فانگلیش</span><img class="cmp-ours" src="img/compare/rn-14.webp" alt="" loading="lazy"></div></div></article><article class="cmp"><h2>انتخاب دوره</h2><p class="text-body-sub text-secondary">فقط انگلیسی: آمریکایی و بریتانیایی (انتخاب لهجه).</p><div class="cmp-grid"><div><span class="cmp-tag">فیگما</span><div class="cmp-fig"><img src="img/compare/fig-flagsel.webp" alt="" loading="lazy"><img src="img/compare/fig-sellang.webp" alt="" loading="lazy"></div></div><div><span class="cmp-tag cmp-tag--ours">فانگلیش</span><img class="cmp-ours" src="img/compare/rn-15.webp" alt="" loading="lazy"></div></div></article><article class="cmp"><h2>منوی پایین</h2><div class="cmp-grid"><div><span class="cmp-tag">فیگما</span><div class="cmp-fig"><img src="img/compare/fig-menu.webp" alt="" loading="lazy"><img src="img/compare/fig-navbtn.webp" alt="" loading="lazy"></div></div><div><span class="cmp-tag cmp-tag--ours">فانگلیش</span><img class="cmp-ours" src="img/compare/rn-tabbar.webp" alt="" loading="lazy"></div></div></article>
+  <h1 class="text-h1">دکمه‌ی آیکون</h1>
+  <p class="doc-lead">دکمه‌ی گرد بدون زمینه برای بستن، پخش صدا و تنظیمات. همیشه یک برچسب برای صفحه‌خوان دارد.</p>
+  <div class="stage row"><div><div class="state-label">بستن</div><button class="icon-btn" aria-label="بستن"><img src="../assets/icons/close.svg" alt="" width="24" height="24"></button></div><div><div class="state-label">صدا</div><button class="icon-btn" aria-label="پخش صدا"><img src="../assets/icons/volume.svg" alt="" width="24" height="24"></button></div><div><div class="state-label">تنظیمات</div><button class="icon-btn" aria-label="تنظیمات"><img src="../assets/icons/settings.svg" alt="" width="24" height="24"></button></div><div><div class="state-label">غیرفعال <code>[disabled]</code></div><button class="icon-btn" aria-label="بستن" disabled><img src="../assets/icons/close.svg" alt="" width="24" height="24"></button></div></div>
+  <h2>توکن‌ها</h2>
+  <div class="table-wrap"><table class="ttable" data-tokens="icon-button."></table></div>
+  <div data-code="HTML">&lt;button class=&quot;icon-btn&quot; aria-label=&quot;بستن&quot;&gt;&lt;img src=&quot;assets/icons/close.svg&quot; alt=&quot;&quot;&gt;&lt;/button&gt;</div>
+  <div data-code="React Native">&lt;IconButton icon=&quot;close&quot; label=&quot;بستن&quot; onPress={close} /&gt;</div>
 </section>
 
-<!-- ═════════ الگوها ═════════ -->
-<section class="doc-page" data-page="rn-components" data-group="کامپوننت‌ها" data-icon="⚛" data-title="کامپوننت‌های React Native">
+<section class="doc-page" data-page="divider" data-group="کامپوننت‌ها" data-icon="—" data-title="جداکننده">
   <div class="doc-eyebrow">کامپوننت‌ها</div>
-  <h1 class="text-h1">کامپوننت‌های React Native</h1>
-  <p class="doc-lead">همه‌ی کامپوننت‌های فایل فیگما با توکن‌های فانگلیش در <code>mobile/src/components</code> ساخته شده‌اند. توکن‌ها از همین فایل‌های JSON تولید می‌شوند، پس وب و اپ یکی می‌مانند.</p>
-  <div class="table-wrap"><table class="ttable">
-    <thead><tr><th>فیگما</th><th>کد</th><th>حالت‌ها</th></tr></thead>
-    <tbody>
-      <tr><td>Button</td><td><code>Button</code></td><td>اصلی، تأکیدی (آبی)، ثانویه، درست، غلط، شبح، غیرفعال، با آیکون</td></tr>
-      <tr><td>Icons / Volume</td><td><code>Icon</code>، <code>IconButton</code>، <code>SoundToggle</code></td><td>۳۸ آیکون به شکل فیگما، حالت قفل (صفحه‌ی آیکون‌ها)</td></tr>
-      <tr><td>Header Counter</td><td><code>StatChip</code></td><td>زنجیره، امتیاز، جان، الماس، غیرفعال</td></tr>
-      <tr><td>Context Bar</td><td><code>ContextBar</code></td><td>خانه، درس، جایزه، پنجره، تیتر</td></tr>
-      <tr><td>Progress Bar / Ring</td><td><code>ProgressBar</code>، <code>ProgressRing</code></td><td>متحرک، با عدد، پر شدن از راست</td></tr>
-      <tr><td>Bottom Nav / Menu</td><td><code>TabBar</code>، <code>TabButton</code>، <code>LessonFooter</code></td><td>تب‌ها؛ بررسی غیرفعال، فعال، درست، غلط</td></tr>
-      <tr><td>Word / Answer / Word Selection</td><td><code>WordChip</code>، <code>SentenceBuilder</code></td><td>جای خالی ثابت، جمله‌ی چپ‌به‌راست</td></tr>
-      <tr><td>Question / Question Word</td><td><code>QuestionPrompt</code>، <code>SpeechBubble</code>، <code>QuestionWord</code></td><td>کلمه‌ی جدید رنگی</td></tr>
-      <tr><td>Record Audio</td><td><code>RecordButton</code></td><td>آماده، در حال ضبط (موج)</td></tr>
-      <tr><td>Section Header / Level / Level Icon</td><td><code>SectionHeader</code>، <code>LevelNode</code></td><td>قفل، فعال با حلقه، تمام‌شده، طلایی؛ ۶ نوع درس؛ ۴ تم</td></tr>
-      <tr><td>Start Tooltip / Tooltip</td><td><code>LessonTooltip</code>، <code>StartBubble</code></td><td>باز، قفل</td></tr>
-      <tr><td>Chests</td><td><code>Chest</code></td><td>برنز، نقره، طلا × بسته، باز</td></tr>
-      <tr><td>Tasks / Special Task</td><td><code>QuestCard</code>، <code>ChallengeCard</code></td><td>تنها، بالا، وسط، پایین؛ انجام‌شده</td></tr>
-      <tr><td>Day Tracker / Check</td><td><code>DayTracker</code>، <code>DayDot</code></td><td>تمرین‌شده، یخ‌زده، خالی</td></tr>
-      <tr><td>Proficiency Bar</td><td><code>ProficiencyBars</code></td><td>سطح ۰ تا ۴</td></tr>
-      <tr><td>Component 1 / Friend Streaks</td><td><code>StatCard</code>، <code>FriendStreaks</code>، <code>Avatar</code></td><td>جای خالی دعوت</td></tr>
-      <tr><td>Why are you learning (کاشی‌های تصویری)</td><td><code>ChoiceTile</code>، <code>ChoiceGrid</code></td><td>عادی، انتخاب‌شده؛ تک یا چندانتخابی؛ دو ستون</td></tr>
-      <tr><td>Header / HR</td><td><code>ScreenHeader</code>، <code>Divider</code></td><td>با یا بدون حاشیه، زیرعنوان؛ خط با برچسب</td></tr>
-      <tr><td>Flag / Flag Selection</td><td><code>CourseFlag</code>، <code>CourseTile</code></td><td>فقط انگلیسی: آمریکایی و بریتانیایی (انتخاب لهجه)</td></tr>
-    </tbody>
-  </table></div>
-  <div data-code="TSX">import { Button, LessonFooter, Text, SoundProvider, useSound } from './src';
+  <h1 class="text-h1">جداکننده</h1>
+  <p class="doc-lead">خط ساده یا خط با برچسب («یا») بین دو بخش، مثل صفحه‌ی ورود.</p>
+  <div class="stage stack"><div class="state-label">ساده</div><div class="divider" role="separator"></div><div class="state-label">با برچسب</div><div class="divider" role="separator">یا</div></div>
+  <div data-code="HTML">&lt;div class=&quot;divider&quot; role=&quot;separator&quot;&gt;یا&lt;/div&gt;</div>
+  <div data-code="React Native">&lt;Divider /&gt;
+&lt;Divider label=&quot;یا&quot; /&gt;</div>
+</section>
 
-const { answer } = useSound();
-&lt;Text variant="h2"&gt;درس 3 از 5&lt;/Text&gt;            // digits become Persian automatically
-&lt;LessonFooter state="correct" onContinue={next} /&gt;</div>
-  <p class="text-body-sub text-secondary">کاتالوگ زنده: <code>cd mobile &amp;&amp; npm run web</code>. فهرست کامل props در <code>mobile/README.md</code>.</p>
+<section class="doc-page" data-page="screen-header" data-group="کامپوننت‌ها" data-icon="H" data-title="سربرگ صفحه">
+  <div class="doc-eyebrow">کامپوننت‌ها</div>
+  <h1 class="text-h1">سربرگ صفحه</h1>
+  <p class="doc-lead">عنوان و زیرعنوان بالای صفحه‌های تمام‌صفحه (ثبت‌نام، انتخاب‌ها).</p>
+  <div class="stage"><div class="screen-header"><h2 class="screen-header__title">چرا انگلیسی یاد می‌گیری؟</h2><p class="screen-header__sub">یکی را انتخاب کن</p></div></div>
+  <h2>توکن‌ها</h2>
+  <div class="table-wrap"><table class="ttable" data-tokens="screen-header."></table></div>
+  <div data-code="HTML">&lt;header class=&quot;screen-header&quot;&gt;
+  &lt;h2 class=&quot;screen-header__title&quot;&gt;چرا انگلیسی یاد می‌گیری؟&lt;/h2&gt;
+  &lt;p class=&quot;screen-header__sub&quot;&gt;یکی را انتخاب کن&lt;/p&gt;
+&lt;/header&gt;</div>
+  <div data-code="React Native">&lt;ScreenHeader title=&quot;چرا انگلیسی یاد می‌گیری؟&quot; subtitle=&quot;یکی را انتخاب کن&quot; /&gt;</div>
+</section>
+
+<section class="doc-page" data-page="context-bar" data-group="کامپوننت‌ها" data-icon="▔" data-title="نوار بالا">
+  <div class="doc-eyebrow">کامپوننت‌ها</div>
+  <h1 class="text-h1">نوار بالا</h1>
+  <p class="doc-lead">یک کامپوننت با پنج چیدمان: خانه، درس، جایزه، پنجره و تیتر.</p>
+  <div class="stage stack frame-stack">
+    <div class="state-label">خانه <code>context-bar--spread --divider</code></div><div class="context-bar context-bar--spread context-bar--divider"><span class="stat-chip stat-chip--streak"><img class="stat-icon" src="../assets/icons/streak.svg" alt="" width="20" height="20"> <span data-num="12"></span></span><span class="stat-chip stat-chip--gem"><img class="stat-icon" src="../assets/icons/gem.svg" alt="" width="20" height="20"> <span data-num="1250"></span></span><span class="stat-chip stat-chip--heart"><img class="stat-icon" src="../assets/icons/heart.svg" alt="" width="20" height="20"> <span data-num="5"></span></span></div>
+    <div class="state-label">درس</div><div class="context-bar"><button class="icon-btn" aria-label="بستن"><img src="../assets/icons/close.svg" alt="" width="24" height="24"></button><div class="context-bar__middle"><div class="progress" role="progressbar" aria-valuenow="40"><div class="progress__fill" style="--value:40%"></div></div></div><span class="stat-chip stat-chip--heart"><img class="stat-icon" src="../assets/icons/heart.svg" alt="" width="20" height="20"> <span data-num="5"></span></span></div>
+    <div class="state-label">جایزه</div><div class="context-bar"><button class="icon-btn" aria-label="بستن"><img src="../assets/icons/close.svg" alt="" width="24" height="24"></button><div class="context-bar__middle"></div><span class="stat-chip stat-chip--gem"><img class="stat-icon" src="../assets/icons/gem.svg" alt="" width="20" height="20"> <span data-num="1250"></span></span></div>
+    <div class="state-label">پنجره</div><div class="context-bar"><button class="icon-btn" aria-label="بستن"><img src="../assets/icons/close.svg" alt="" width="24" height="24"></button></div>
+    <div class="state-label">تیتر</div><div class="context-bar"><button class="icon-btn" aria-label="بستن"><img src="../assets/icons/close.svg" alt="" width="24" height="24"></button><div class="context-bar__middle context-bar__title">لیگ‌ها</div><span class="context-bar__spacer"></span></div>
+  </div>
+  <h2>توکن‌ها</h2>
+  <div class="table-wrap"><table class="ttable" data-tokens="context-bar."></table></div>
+  <div data-code="HTML">&lt;div class=&quot;context-bar&quot;&gt;
+  &lt;button class=&quot;icon-btn&quot; aria-label=&quot;بستن&quot;&gt;…&lt;/button&gt;
+  &lt;div class=&quot;context-bar__middle&quot;&gt;&lt;div class=&quot;progress&quot;&gt;…&lt;/div&gt;&lt;/div&gt;
+  &lt;span class=&quot;stat-chip stat-chip--heart&quot;&gt;…&lt;/span&gt;
+&lt;/div&gt;</div>
+  <div data-code="React Native">&lt;ContextBar divider&gt;{chips}&lt;/ContextBar&gt;
+&lt;ContextBar onClose={close} progress={{ value: 2, max: 5 }} end={&lt;StatChip type=&quot;heart&quot; value={5} /&gt;} /&gt;
+&lt;ContextBar onClose={close} title=&quot;لیگ‌ها&quot; /&gt;</div>
+</section>
+
+<section class="doc-page" data-page="tab-bar" data-group="کامپوننت‌ها" data-icon="⊟" data-title="نوار تب‌ها">
+  <div class="doc-eyebrow">کامپوننت‌ها</div>
+  <h1 class="text-h1">نوار تب‌ها</h1>
+  <p class="doc-lead">ناوبری پایین صفحه. تب انتخاب‌شده جعبه‌ی نارنجی کم‌رنگ با حاشیه‌ی برند می‌گیرد.</p>
+  <div class="stage"><nav class="tab-bar" role="tablist"><button class="tab-btn is-selected" role="tab" aria-selected="true" aria-label="خانه"><img src="../assets/icons/home.svg" alt="" width="30" height="30"></button><button class="tab-btn" role="tab" aria-selected="false" aria-label="تمرین"><img src="../assets/icons/practice.svg" alt="" width="30" height="30"></button><button class="tab-btn" role="tab" aria-selected="false" aria-label="لیگ"><img src="../assets/icons/league.svg" alt="" width="30" height="30"></button><button class="tab-btn" role="tab" aria-selected="false" aria-label="مأموریت"><img src="../assets/icons/mission.svg" alt="" width="30" height="30"></button><button class="tab-btn" role="tab" aria-selected="false" aria-label="پروفایل"><img src="../assets/icons/profile.svg" alt="" width="30" height="30"></button></nav></div>
+  <h2>توکن‌ها</h2>
+  <div class="table-wrap"><table class="ttable" data-tokens="tab-bar."></table></div>
+  <div data-code="HTML">&lt;nav class=&quot;tab-bar&quot; role=&quot;tablist&quot;&gt;
+  &lt;button class=&quot;tab-btn is-selected&quot; role=&quot;tab&quot; aria-selected=&quot;true&quot; aria-label=&quot;خانه&quot;&gt;…&lt;/button&gt;
+  …
+&lt;/nav&gt;</div>
+  <div data-code="React Native">&lt;TabBar items={[{ key: &#x27;home&#x27;, icon: &#x27;home&#x27;, label: &#x27;خانه&#x27; }, …]} active={tab} onChange={setTab} /&gt;
+&lt;TabButton icon=&quot;home&quot; label=&quot;خانه&quot; selected /&gt;</div>
+</section>
+
+<section class="doc-page" data-page="progress-ring" data-group="کامپوننت‌ها" data-icon="◔" data-title="حلقه‌ی پیشرفت">
+  <div class="doc-eyebrow">کامپوننت‌ها</div>
+  <h1 class="text-h1">حلقه‌ی پیشرفت</h1>
+  <p class="doc-lead">پیشرفت دایره‌ای با عدد وسط؛ دور گره‌ی فعال مسیر هم همین حلقه است.</p>
+  <div class="stage row"><div class="progress-ring" style="--value:0" role="progressbar" aria-valuenow="0" aria-valuemax="5"><span data-num="0/5"></span></div><div class="progress-ring" style="--value:40" role="progressbar" aria-valuenow="2" aria-valuemax="5"><span data-num="2/5"></span></div><div class="progress-ring" style="--value:100" role="progressbar" aria-valuenow="5" aria-valuemax="5"><span data-num="5/5"></span></div></div>
+  <h2>توکن‌ها</h2>
+  <div class="table-wrap"><table class="ttable" data-tokens="progress-ring."></table></div>
+  <div data-code="HTML">&lt;div class=&quot;progress-ring&quot; style=&quot;--value: 40&quot; role=&quot;progressbar&quot; aria-valuenow=&quot;2&quot; aria-valuemax=&quot;5&quot;&gt;۲/۵&lt;/div&gt;</div>
+  <div data-code="React Native">&lt;ProgressRing value={2} max={5} /&gt;</div>
+</section>
+
+<section class="doc-page" data-page="word-chip" data-group="کامپوننت‌ها" data-icon="▢" data-title="کلمه و جمله‌ساز">
+  <div class="doc-eyebrow">کامپوننت‌ها</div>
+  <h1 class="text-h1">کلمه و جمله‌ساز</h1>
+  <p class="doc-lead">کلمه‌های انگلیسی (چپ‌به‌راست) که با زدن به خط جواب می‌روند و جایشان یک قالب خاکستری می‌ماند.</p>
+  <div class="stage stack">
+    <div class="state-label">خط جواب</div><div class="answer-lines" dir="ltr"><button class="word-chip">I</button><button class="word-chip">live</button></div>
+    <div class="state-label">بانک کلمه‌ها <code>is-used = جای خالی</code></div><div class="word-bank"><button class="word-chip is-used" disabled>I</button><button class="word-chip is-used" disabled>live</button><button class="word-chip">with</button><button class="word-chip">my</button><button class="word-chip">parents</button><button class="word-chip">friends</button><button class="word-chip">travel</button></div>
+  </div>
+  <h2>توکن‌ها</h2>
+  <div class="table-wrap"><table class="ttable" data-tokens="word-chip.,answer-line."></table></div>
+  <div data-code="HTML">&lt;div class=&quot;answer-lines&quot;&gt;&lt;button class=&quot;word-chip&quot;&gt;I&lt;/button&gt;&lt;/div&gt;
+&lt;div class=&quot;word-bank&quot;&gt;
+  &lt;button class=&quot;word-chip is-used&quot; disabled&gt;I&lt;/button&gt;
+  &lt;button class=&quot;word-chip&quot;&gt;live&lt;/button&gt;
+&lt;/div&gt;</div>
+  <div data-code="React Native">&lt;SentenceBuilder words={[&#x27;I&#x27;, &#x27;live&#x27;, &#x27;with&#x27;, …]} answer={built} onChange={setBuilt} /&gt;
+&lt;WordChip word=&quot;live&quot; onPress={pick} /&gt;
+&lt;WordChip word=&quot;I&quot; placeholder /&gt;</div>
+</section>
+
+<section class="doc-page" data-page="question" data-group="کامپوننت‌ها" data-icon="❝" data-title="سؤال و حباب گفتگو">
+  <div class="doc-eyebrow">کامپوننت‌ها</div>
+  <h1 class="text-h1">سؤال و حباب گفتگو</h1>
+  <p class="doc-lead">شخصیت با حباب گفتگو و دکمه‌ی صدا؛ کلمه‌ی جدید رنگی و زیرخط‌دار است.</p>
+  <div class="stage stack">
+    <h3 class="text-h3" style="margin:0">این جمله را ترجمه کن</h3>
+    <div class="question-prompt"><img class="question-prompt__char" src="../assets/characters/poses/bean-neutral.svg" alt="بین"><div class="speech-bubble"><button class="icon-btn" aria-label="پخش صدا"><img src="../assets/icons/volume.svg" alt="" width="24" height="24"></button><span class="speech-bubble__text" dir="ltr">Do you live with your <span class="question-word question-word--new">parents</span>?</span></div></div>
+  </div>
+  <h2>توکن‌ها</h2>
+  <div class="table-wrap"><table class="ttable" data-tokens="speech-bubble."></table></div>
+  <div data-code="HTML">&lt;div class=&quot;question-prompt&quot;&gt;
+  &lt;img class=&quot;question-prompt__char&quot; src=&quot;assets/characters/poses/bean-neutral.svg&quot; alt=&quot;&quot;&gt;
+  &lt;div class=&quot;speech-bubble&quot;&gt;
+    &lt;button class=&quot;icon-btn&quot; aria-label=&quot;پخش صدا&quot;&gt;…&lt;/button&gt;
+    &lt;span class=&quot;speech-bubble__text&quot; dir=&quot;ltr&quot;&gt;Do you live with your &lt;span class=&quot;question-word question-word--new&quot;&gt;parents&lt;/span&gt;?&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</div>
+  <div data-code="React Native">&lt;QuestionPrompt
+  instruction=&quot;این جمله را ترجمه کن&quot;
+  character=&quot;bean&quot;
+  words={[{ text: &#x27;Do&#x27; }, { text: &#x27;you&#x27; }, { text: &#x27;live&#x27; }, { text: &#x27;with&#x27; }, { text: &#x27;your&#x27; }, { text: &#x27;parents?&#x27;, isNew: true }]}
+  onSpeak={play}
+/&gt;
+&lt;QuestionWord word=&quot;parents&quot; isNew /&gt;</div>
+</section>
+
+<section class="doc-page" data-page="record" data-group="کامپوننت‌ها" data-icon="🎙" data-title="دکمه‌ی ضبط">
+  <div class="doc-eyebrow">کامپوننت‌ها</div>
+  <h1 class="text-h1">دکمه‌ی ضبط</h1>
+  <p class="doc-lead">تمرین صحبت: «برای صحبت بزن» و هنگام ضبط، موج صدا. روی دکمه بزنید.</p>
+  <div class="stage cols-2">
+    <div><div class="state-label">آماده</div><button class="record-btn" data-toggle-rec><span class="record-btn__idle"><img src="../assets/icons/mic.svg" alt="" width="24" height="24"> برای صحبت بزن</span><span class="record-btn__wave"><i style="--h:11px;--i:0"></i><i style="--h:19px;--i:1"></i><i style="--h:32px;--i:2"></i><i style="--h:22px;--i:3"></i><i style="--h:29px;--i:4"></i><i style="--h:16px;--i:5"></i><i style="--h:24px;--i:6"></i><i style="--h:13px;--i:7"></i><i style="--h:8px;--i:8"></i></span></button></div>
+    <div><div class="state-label">در حال ضبط <code>is-recording</code></div><button class="record-btn is-recording" aria-busy="true" data-toggle-rec><span class="record-btn__idle"><img src="../assets/icons/mic.svg" alt="" width="24" height="24"> برای صحبت بزن</span><span class="record-btn__wave"><i style="--h:11px;--i:0"></i><i style="--h:19px;--i:1"></i><i style="--h:32px;--i:2"></i><i style="--h:22px;--i:3"></i><i style="--h:29px;--i:4"></i><i style="--h:16px;--i:5"></i><i style="--h:24px;--i:6"></i><i style="--h:13px;--i:7"></i><i style="--h:8px;--i:8"></i></span></button></div>
+  </div>
+  <h2>توکن‌ها</h2>
+  <div class="table-wrap"><table class="ttable" data-tokens="record-button."></table></div>
+  <div data-code="HTML">&lt;button class=&quot;record-btn is-recording&quot; aria-busy=&quot;true&quot;&gt;
+  &lt;span class=&quot;record-btn__idle&quot;&gt;&lt;img src=&quot;assets/icons/mic.svg&quot; alt=&quot;&quot;&gt; برای صحبت بزن&lt;/span&gt;
+  &lt;span class=&quot;record-btn__wave&quot;&gt;&lt;i style=&quot;--h:20px;--i:0&quot;&gt;&lt;/i&gt;…&lt;/span&gt;
+&lt;/button&gt;</div>
+  <div data-code="React Native">&lt;RecordButton recording={recording} onPress={() =&gt; setRecording((r) =&gt; !r)} /&gt;</div>
+</section>
+
+<section class="doc-page" data-page="lesson-footer" data-group="کامپوننت‌ها" data-icon="▁" data-title="پایین درس">
+  <div class="doc-eyebrow">کامپوننت‌ها</div>
+  <h1 class="text-h1">پایین درس</h1>
+  <p class="doc-lead">دکمه‌ی «بررسی» پایین درس که بعد از جواب به نوار سبز یا قرمز تبدیل می‌شود.</p>
+  <div class="stage stack frame-stack">
+    <div class="state-label">بررسی غیرفعال</div><div class="lesson-footer"><button class="btn btn--block" disabled><span class="btn__label">بررسی</span></button></div>
+    <div class="state-label">بررسی فعال</div><div class="lesson-footer"><button class="btn btn--block"><span class="btn__label">بررسی</span></button></div>
+    <div class="state-label">درست <code>is-correct</code></div><div class="lesson-footer is-correct"><div class="lesson-footer__title">آفرین!</div><button class="btn btn--block btn--success"><span class="btn__label">ادامه</span></button></div>
+    <div class="state-label">غلط <code>is-incorrect</code></div><div class="lesson-footer is-incorrect"><div class="lesson-footer__title">جواب درست:</div><div dir="ltr" style="text-align:right">Do you live with your parents?</div><button class="btn btn--block btn--error"><span class="btn__label">متوجه شدم</span></button></div>
+  </div>
+  <div data-code="HTML">&lt;div class=&quot;lesson-footer is-correct&quot;&gt;
+  &lt;div class=&quot;lesson-footer__title&quot;&gt;آفرین!&lt;/div&gt;
+  &lt;button class=&quot;btn btn--block btn--success&quot;&gt;ادامه&lt;/button&gt;
+&lt;/div&gt;</div>
+  <div data-code="React Native">&lt;LessonFooter state=&quot;idle&quot; onCheck={check} /&gt;           // idle · ready · correct · incorrect
+&lt;LessonFooter state=&quot;correct&quot; onContinue={next} /&gt;</div>
+</section>
+
+<section class="doc-page" data-page="section-header" data-group="کامپوننت‌ها" data-icon="▀" data-title="سربرگ واحد">
+  <div class="doc-eyebrow">کامپوننت‌ها</div>
+  <h1 class="text-h1">سربرگ واحد</h1>
+  <p class="doc-lead">بنر هر واحد در بالای مسیر، به رنگ تم واحد، با دکمه‌ی راهنما.</p>
+  <div class="stage stack"><div class="section-header "><div class="section-header__text"><span class="section-header__eyebrow">بخش ۲، واحد ۱۰</span><span class="section-header__title">بگو اهل کجایی</span></div><button class="section-header__guide" aria-label="راهنمای واحد"><img src="../assets/icons/guidebook.svg" alt="" width="26" height="26"></button></div><div class="section-header theme-green"><div class="section-header__text"><span class="section-header__eyebrow">بخش ۲، واحد ۱۱</span><span class="section-header__title">غذا سفارش بده</span></div><button class="section-header__guide" aria-label="راهنمای واحد"><img src="../assets/icons/guidebook.svg" alt="" width="26" height="26"></button></div><div class="section-header theme-blue"><div class="section-header__text"><span class="section-header__eyebrow">بخش ۲، واحد ۱۲</span><span class="section-header__title">از خانواده‌ات بگو</span></div><button class="section-header__guide" aria-label="راهنمای واحد"><img src="../assets/icons/guidebook.svg" alt="" width="26" height="26"></button></div><div class="section-header theme-purple"><div class="section-header__text"><span class="section-header__eyebrow">بخش ۲، واحد ۱۳</span><span class="section-header__title">برنامه‌ی سفر</span></div><button class="section-header__guide" aria-label="راهنمای واحد"><img src="../assets/icons/guidebook.svg" alt="" width="26" height="26"></button></div></div>
+  <h2>توکن‌ها</h2>
+  <div class="table-wrap"><table class="ttable" data-tokens="section-header."></table></div>
+  <div data-code="HTML">&lt;div class=&quot;section-header theme-green&quot;&gt;
+  &lt;div class=&quot;section-header__text&quot;&gt;
+    &lt;span class=&quot;section-header__eyebrow&quot;&gt;بخش ۲، واحد ۱۱&lt;/span&gt;
+    &lt;span class=&quot;section-header__title&quot;&gt;غذا سفارش بده&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;button class=&quot;section-header__guide&quot; aria-label=&quot;راهنمای واحد&quot;&gt;…&lt;/button&gt;
+&lt;/div&gt;</div>
+  <div data-code="React Native">&lt;SectionHeader eyebrow=&quot;بخش ۲، واحد ۱۰&quot; title=&quot;بگو اهل کجایی&quot; theme=&quot;orange&quot; onGuidebook={open} /&gt;</div>
+</section>
+
+<section class="doc-page" data-page="level-node" data-group="کامپوننت‌ها" data-icon="●" data-title="گره‌ی مسیر">
+  <div class="doc-eyebrow">کامپوننت‌ها</div>
+  <h1 class="text-h1">گره‌ی مسیر</h1>
+  <p class="doc-lead">هر ایستگاه مسیر یادگیری: قفل، فعال (با حلقه‌ی پیشرفت)، تمام‌شده و طلایی. شش نوع درس و چهار تم.</p>
+  <div class="stage row level-row">
+    <div><div class="state-label">قفل <code>is-locked</code></div><button class="level-node is-locked" aria-label="قفل"><img src="../assets/icons/book.svg" alt="" width="30" height="30"></button></div>
+    <div><div class="state-label">فعال <code>level-ring</code></div><div class="level-ring" style="--value:40"><button class="level-node " aria-label="درس فعال"><img src="../assets/icons/book.svg" alt="" width="30" height="30"></button></div></div>
+    <div><div class="state-label">تمام‌شده</div><button class="level-node " aria-label="تمام‌شده"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
+    <div><div class="state-label">طلایی <code>is-gold</code></div><button class="level-node is-gold" aria-label="طلایی"><img src="../assets/icons/star.svg" alt="" width="30" height="30"></button></div>
+  </div>
+  <h2>نوع درس</h2>
+  <div class="stage row level-row"><div><div class="state-label">درس</div><button class="level-node " aria-label="درس"><img src="../assets/icons/book.svg" alt="" width="30" height="30"></button></div><div><div class="state-label">شنیدن</div><button class="level-node " aria-label="شنیدن"><img src="../assets/icons/headphones.svg" alt="" width="30" height="30"></button></div><div><div class="state-label">صحبت</div><button class="level-node " aria-label="صحبت"><img src="../assets/icons/mic.svg" alt="" width="30" height="30"></button></div><div><div class="state-label">ویدیو</div><button class="level-node " aria-label="ویدیو"><img src="../assets/icons/video.svg" alt="" width="30" height="30"></button></div><div><div class="state-label">تمرین</div><button class="level-node " aria-label="تمرین"><img src="../assets/icons/practice.svg" alt="" width="30" height="30"></button></div><div><div class="state-label">مرور</div><button class="level-node " aria-label="مرور"><img src="../assets/icons/star.svg" alt="" width="30" height="30"></button></div></div>
+  <h2>تم‌ها</h2>
+  <div class="stage row level-row"><div><div class="state-label">نارنجی</div><button class="level-node " aria-label="نارنجی"><img src="../assets/icons/book.svg" alt="" width="30" height="30"></button></div><div><div class="state-label">سبز <code>theme-green</code></div><button class="level-node theme-green" aria-label="سبز"><img src="../assets/icons/book.svg" alt="" width="30" height="30"></button></div><div><div class="state-label">آبی <code>theme-blue</code></div><button class="level-node theme-blue" aria-label="آبی"><img src="../assets/icons/book.svg" alt="" width="30" height="30"></button></div><div><div class="state-label">بنفش <code>theme-purple</code></div><button class="level-node theme-purple" aria-label="بنفش"><img src="../assets/icons/book.svg" alt="" width="30" height="30"></button></div></div>
+  <h2>توکن‌ها</h2>
+  <div class="table-wrap"><table class="ttable" data-tokens="level-node."></table></div>
+  <div data-code="HTML">&lt;div class=&quot;level-ring&quot; style=&quot;--value: 40&quot;&gt;
+  &lt;button class=&quot;level-node theme-blue&quot; aria-label=&quot;درس فعال&quot;&gt;&lt;img src=&quot;assets/icons/book.svg&quot; alt=&quot;&quot;&gt;&lt;/button&gt;
+&lt;/div&gt;
+&lt;button class=&quot;level-node is-locked&quot; aria-label=&quot;قفل&quot;&gt;…&lt;/button&gt;</div>
+  <div data-code="React Native">&lt;LevelNode kind=&quot;listening&quot; state=&quot;active&quot; theme=&quot;blue&quot; progress={{ value: 2, max: 5 }} /&gt;
+&lt;LevelNode state=&quot;gold&quot; /&gt;
+&lt;LevelNode state=&quot;locked&quot; /&gt;</div>
+</section>
+
+<section class="doc-page" data-page="tooltip" data-group="کامپوننت‌ها" data-icon="◬" data-title="راهنمای درس">
+  <div class="doc-eyebrow">کامپوننت‌ها</div>
+  <h1 class="text-h1">راهنمای درس</h1>
+  <p class="doc-lead">پنجره‌ی کوچکی که با زدن روی گره باز می‌شود، و حباب «شروع» بالای گره‌ی فعال.</p>
+  <div class="stage cols-2" style="align-items:start">
+    <div><div class="state-label">باز</div><div class="tooltip"><span class="tooltip__title">بگو اهل کجایی</span><span>درس ۲ از ۵</span><button class="btn btn--block btn--secondary"><span class="btn__label">شروع درس +۱۰ امتیاز</span></button></div></div>
+    <div><div class="state-label">قفل <code>is-locked</code></div><div class="tooltip is-locked"><span class="tooltip__title">بگو اهل کجایی</span><span>همه‌ی درس‌های قبلی را تمام کن تا باز شود</span><button class="btn btn--block" disabled><span class="btn__label">قفل</span></button></div></div>
+    <div><div class="state-label">حباب شروع</div><div style="text-align:center;padding-top:var(--space-8)"><span class="start-bubble">شروع</span><br><br><button class="level-node " aria-label="درس فعال"><img src="../assets/icons/book.svg" alt="" width="30" height="30"></button></div></div>
+  </div>
+  <h2>توکن‌ها</h2>
+  <div class="table-wrap"><table class="ttable" data-tokens="tooltip."></table></div>
+  <div data-code="HTML">&lt;div class=&quot;tooltip&quot;&gt;
+  &lt;span class=&quot;tooltip__title&quot;&gt;بگو اهل کجایی&lt;/span&gt;
+  &lt;span&gt;درس ۲ از ۵&lt;/span&gt;
+  &lt;button class=&quot;btn btn--block btn--secondary&quot;&gt;شروع درس +۱۰ امتیاز&lt;/button&gt;
+&lt;/div&gt;
+&lt;span class=&quot;start-bubble&quot;&gt;شروع&lt;/span&gt;</div>
+  <div data-code="React Native">&lt;LessonTooltip title=&quot;بگو اهل کجایی&quot; subtitle=&quot;درس ۲ از ۵&quot; actionLabel=&quot;شروع درس +۱۰ امتیاز&quot; onAction={start} /&gt;
+&lt;LessonTooltip title=&quot;…&quot; actionLabel=&quot;قفل&quot; locked /&gt;
+&lt;StartBubble /&gt;</div>
+</section>
+
+<section class="doc-page" data-page="chest" data-group="کامپوننت‌ها" data-icon="▣" data-title="صندوقچه">
+  <div class="doc-eyebrow">کامپوننت‌ها</div>
+  <h1 class="text-h1">صندوقچه</h1>
+  <p class="doc-lead">جایزه‌ی مأموریت‌ها و مسیر: برنز، نقره، طلا؛ بسته و باز.</p>
+  <div class="stage chest-row"><figure><svg width="56" height="56" viewBox="0 0 40 40" role="img" aria-label="صندوقچه"><rect x="3" y="5" width="34" height="31" rx="5" style="fill:#FFFFFF"/><rect x="5" y="7" width="30" height="27" rx="4" style="fill:var(--color-reward-bronze)"/><rect x="5" y="30" width="30" height="4" rx="2" style="fill:var(--color-reward-bronze-depth)"/><rect x="9" y="10.5" width="22" height="18" rx="2" style="fill:var(--color-reward-wood)"/><path d="M9 18h22" style="stroke:var(--color-reward-wood-depth)" stroke-width="1.4"/><rect x="16" y="14" width="8" height="9" rx="1.6" style="fill:var(--color-reward-bronze)"/><circle cx="20" cy="17.6" r="1.4" style="fill:var(--color-reward-bronze-depth)"/><rect x="19.3" y="18.4" width="1.4" height="2.2" rx="0.6" style="fill:var(--color-reward-bronze-depth)"/><path d="M7.5 9.5l2.5-1.2" stroke="#fff" stroke-opacity="0.7" stroke-width="1.4" stroke-linecap="round"/></svg><figcaption class="state-label">برنز · بسته</figcaption></figure><figure><svg width="56" height="56" viewBox="0 0 40 40" role="img" aria-label="صندوقچه"><rect x="3" y="5" width="34" height="31" rx="5" style="fill:#FFFFFF"/><rect x="5" y="7" width="30" height="27" rx="4" style="fill:var(--color-reward-silver)"/><rect x="5" y="30" width="30" height="4" rx="2" style="fill:var(--color-reward-silver-depth)"/><rect x="9" y="10.5" width="22" height="18" rx="2" style="fill:var(--color-reward-wood)"/><path d="M9 18h22" style="stroke:var(--color-reward-wood-depth)" stroke-width="1.4"/><rect x="16" y="14" width="8" height="9" rx="1.6" style="fill:var(--color-reward-silver)"/><circle cx="20" cy="17.6" r="1.4" style="fill:var(--color-reward-silver-depth)"/><rect x="19.3" y="18.4" width="1.4" height="2.2" rx="0.6" style="fill:var(--color-reward-silver-depth)"/><path d="M7.5 9.5l2.5-1.2" stroke="#fff" stroke-opacity="0.7" stroke-width="1.4" stroke-linecap="round"/></svg><figcaption class="state-label">نقره · بسته</figcaption></figure><figure><svg width="56" height="56" viewBox="0 0 40 40" role="img" aria-label="صندوقچه"><rect x="3" y="5" width="34" height="31" rx="5" style="fill:#FFFFFF"/><rect x="5" y="7" width="30" height="27" rx="4" style="fill:var(--color-reward-gold)"/><rect x="5" y="30" width="30" height="4" rx="2" style="fill:var(--color-reward-gold-depth)"/><rect x="9" y="10.5" width="22" height="18" rx="2" style="fill:var(--color-reward-wood)"/><path d="M9 18h22" style="stroke:var(--color-reward-wood-depth)" stroke-width="1.4"/><rect x="16" y="14" width="8" height="9" rx="1.6" style="fill:var(--color-reward-gold)"/><circle cx="20" cy="17.6" r="1.4" style="fill:var(--color-reward-gold-depth)"/><rect x="19.3" y="18.4" width="1.4" height="2.2" rx="0.6" style="fill:var(--color-reward-gold-depth)"/><path d="M7.5 9.5l2.5-1.2" stroke="#fff" stroke-opacity="0.7" stroke-width="1.4" stroke-linecap="round"/></svg><figcaption class="state-label">طلا · بسته</figcaption></figure><figure><svg width="56" height="56" viewBox="0 0 40 40" role="img" aria-label="صندوقچه"><rect x="4" y="1" width="32" height="17" rx="5" style="fill:#FFFFFF"/><rect x="6" y="3" width="28" height="13" rx="3.5" style="fill:var(--color-reward-bronze)"/><rect x="9.5" y="5.5" width="21" height="8.5" rx="1.5" style="fill:var(--color-reward-wood-depth)"/><rect x="3" y="15" width="34" height="23" rx="5" style="fill:#FFFFFF"/><rect x="5" y="17" width="30" height="19" rx="4" style="fill:var(--color-reward-bronze)"/><rect x="5" y="32" width="30" height="4" rx="2" style="fill:var(--color-reward-bronze-depth)"/><rect x="9" y="20.5" width="22" height="10" rx="2" style="fill:var(--color-reward-wood)"/><rect x="16" y="20" width="8" height="7.5" rx="1.6" style="fill:var(--color-reward-bronze)"/><circle cx="20" cy="22.8" r="1.4" style="fill:var(--color-reward-bronze-depth)"/><rect x="19.3" y="23.4" width="1.4" height="2.2" rx="0.6" style="fill:var(--color-reward-bronze-depth)"/><path d="M7.5 19.5l2.5-1.2" stroke="#fff" stroke-opacity="0.7" stroke-width="1.4" stroke-linecap="round"/></svg><figcaption class="state-label">برنز · باز</figcaption></figure><figure><svg width="56" height="56" viewBox="0 0 40 40" role="img" aria-label="صندوقچه"><rect x="4" y="1" width="32" height="17" rx="5" style="fill:#FFFFFF"/><rect x="6" y="3" width="28" height="13" rx="3.5" style="fill:var(--color-reward-silver)"/><rect x="9.5" y="5.5" width="21" height="8.5" rx="1.5" style="fill:var(--color-reward-wood-depth)"/><rect x="3" y="15" width="34" height="23" rx="5" style="fill:#FFFFFF"/><rect x="5" y="17" width="30" height="19" rx="4" style="fill:var(--color-reward-silver)"/><rect x="5" y="32" width="30" height="4" rx="2" style="fill:var(--color-reward-silver-depth)"/><rect x="9" y="20.5" width="22" height="10" rx="2" style="fill:var(--color-reward-wood)"/><rect x="16" y="20" width="8" height="7.5" rx="1.6" style="fill:var(--color-reward-silver)"/><circle cx="20" cy="22.8" r="1.4" style="fill:var(--color-reward-silver-depth)"/><rect x="19.3" y="23.4" width="1.4" height="2.2" rx="0.6" style="fill:var(--color-reward-silver-depth)"/><path d="M7.5 19.5l2.5-1.2" stroke="#fff" stroke-opacity="0.7" stroke-width="1.4" stroke-linecap="round"/></svg><figcaption class="state-label">نقره · باز</figcaption></figure><figure><svg width="56" height="56" viewBox="0 0 40 40" role="img" aria-label="صندوقچه"><rect x="4" y="1" width="32" height="17" rx="5" style="fill:#FFFFFF"/><rect x="6" y="3" width="28" height="13" rx="3.5" style="fill:var(--color-reward-gold)"/><rect x="9.5" y="5.5" width="21" height="8.5" rx="1.5" style="fill:var(--color-reward-wood-depth)"/><rect x="3" y="15" width="34" height="23" rx="5" style="fill:#FFFFFF"/><rect x="5" y="17" width="30" height="19" rx="4" style="fill:var(--color-reward-gold)"/><rect x="5" y="32" width="30" height="4" rx="2" style="fill:var(--color-reward-gold-depth)"/><rect x="9" y="20.5" width="22" height="10" rx="2" style="fill:var(--color-reward-wood)"/><rect x="16" y="20" width="8" height="7.5" rx="1.6" style="fill:var(--color-reward-gold)"/><circle cx="20" cy="22.8" r="1.4" style="fill:var(--color-reward-gold-depth)"/><rect x="19.3" y="23.4" width="1.4" height="2.2" rx="0.6" style="fill:var(--color-reward-gold-depth)"/><path d="M7.5 19.5l2.5-1.2" stroke="#fff" stroke-opacity="0.7" stroke-width="1.4" stroke-linecap="round"/></svg><figcaption class="state-label">طلا · باز</figcaption></figure></div>
+  <div data-code="React Native">&lt;Chest tier=&quot;gold&quot; /&gt;
+&lt;Chest tier=&quot;bronze&quot; open size={56} /&gt;</div>
+</section>
+
+<section class="doc-page" data-page="quest-card" data-group="کامپوننت‌ها" data-icon="✓" data-title="مأموریت روزانه">
+  <div class="doc-eyebrow">کامپوننت‌ها</div>
+  <h1 class="text-h1">مأموریت روزانه</h1>
+  <p class="doc-lead">هدف، پیشرفت و صندوقچه‌ی جایزه. انجام‌شده آبی می‌شود و صندوقچه باز. تنها یا در گروه.</p>
+  <div class="stage stack">
+    <div class="state-label">تنها</div><div class="quest-card"><img src="../assets/icons/xp.svg" alt="" width="36" height="36"><div class="quest-card__body"><span class="quest-card__title">۳۰ امتیاز بگیر</span><div class="quest-card__row"><div class="progress" role="progressbar" aria-valuenow="40"><div class="progress__fill" style="--value:40%"></div><span class="progress__label"><span data-num-text="12/30"></span></span></div><svg width="36" height="36" viewBox="0 0 40 40" role="img" aria-label="صندوقچه"><rect x="3" y="5" width="34" height="31" rx="5" style="fill:#FFFFFF"/><rect x="5" y="7" width="30" height="27" rx="4" style="fill:var(--color-reward-silver)"/><rect x="5" y="30" width="30" height="4" rx="2" style="fill:var(--color-reward-silver-depth)"/><rect x="9" y="10.5" width="22" height="18" rx="2" style="fill:var(--color-reward-wood)"/><path d="M9 18h22" style="stroke:var(--color-reward-wood-depth)" stroke-width="1.4"/><rect x="16" y="14" width="8" height="9" rx="1.6" style="fill:var(--color-reward-silver)"/><circle cx="20" cy="17.6" r="1.4" style="fill:var(--color-reward-silver-depth)"/><rect x="19.3" y="18.4" width="1.4" height="2.2" rx="0.6" style="fill:var(--color-reward-silver-depth)"/><path d="M7.5 9.5l2.5-1.2" stroke="#fff" stroke-opacity="0.7" stroke-width="1.4" stroke-linecap="round"/></svg></div></div></div>
+    <div class="state-label">گروه <code>quest-list</code></div><div class="quest-list">
+      <div class="quest-card"><img src="../assets/icons/streak.svg" alt="" width="36" height="36"><div class="quest-card__body"><span class="quest-card__title">روز پیاپی را ادامه بده</span><div class="quest-card__row"><div class="progress" role="progressbar" aria-valuenow="0"><div class="progress__fill" style="--value:0%"></div><span class="progress__label"><span data-num-text="0/1"></span></span></div><svg width="36" height="36" viewBox="0 0 40 40" role="img" aria-label="صندوقچه"><rect x="3" y="5" width="34" height="31" rx="5" style="fill:#FFFFFF"/><rect x="5" y="7" width="30" height="27" rx="4" style="fill:var(--color-reward-bronze)"/><rect x="5" y="30" width="30" height="4" rx="2" style="fill:var(--color-reward-bronze-depth)"/><rect x="9" y="10.5" width="22" height="18" rx="2" style="fill:var(--color-reward-wood)"/><path d="M9 18h22" style="stroke:var(--color-reward-wood-depth)" stroke-width="1.4"/><rect x="16" y="14" width="8" height="9" rx="1.6" style="fill:var(--color-reward-bronze)"/><circle cx="20" cy="17.6" r="1.4" style="fill:var(--color-reward-bronze-depth)"/><rect x="19.3" y="18.4" width="1.4" height="2.2" rx="0.6" style="fill:var(--color-reward-bronze-depth)"/><path d="M7.5 9.5l2.5-1.2" stroke="#fff" stroke-opacity="0.7" stroke-width="1.4" stroke-linecap="round"/></svg></div></div></div>
+      <div class="quest-card"><img src="../assets/icons/target.svg" alt="" width="36" height="36"><div class="quest-card__body"><span class="quest-card__title">۲ درس را بدون اشتباه تمام کن</span><div class="quest-card__row"><div class="progress" role="progressbar" aria-valuenow="50"><div class="progress__fill" style="--value:50%"></div><span class="progress__label"><span data-num-text="1/2"></span></span></div><svg width="36" height="36" viewBox="0 0 40 40" role="img" aria-label="صندوقچه"><rect x="3" y="5" width="34" height="31" rx="5" style="fill:#FFFFFF"/><rect x="5" y="7" width="30" height="27" rx="4" style="fill:var(--color-reward-silver)"/><rect x="5" y="30" width="30" height="4" rx="2" style="fill:var(--color-reward-silver-depth)"/><rect x="9" y="10.5" width="22" height="18" rx="2" style="fill:var(--color-reward-wood)"/><path d="M9 18h22" style="stroke:var(--color-reward-wood-depth)" stroke-width="1.4"/><rect x="16" y="14" width="8" height="9" rx="1.6" style="fill:var(--color-reward-silver)"/><circle cx="20" cy="17.6" r="1.4" style="fill:var(--color-reward-silver-depth)"/><rect x="19.3" y="18.4" width="1.4" height="2.2" rx="0.6" style="fill:var(--color-reward-silver-depth)"/><path d="M7.5 9.5l2.5-1.2" stroke="#fff" stroke-opacity="0.7" stroke-width="1.4" stroke-linecap="round"/></svg></div></div></div>
+      <div class="quest-card is-done"><img src="../assets/icons/timer.svg" alt="" width="36" height="36"><div class="quest-card__body"><span class="quest-card__title">۱۰ دقیقه تمرین کن</span><div class="quest-card__row"><div class="progress" role="progressbar" aria-valuenow="100"><div class="progress__fill" style="--value:100%"></div><span class="progress__label"><span data-num-text="10/10"></span></span></div><svg width="36" height="36" viewBox="0 0 40 40" role="img" aria-label="صندوقچه"><rect x="4" y="1" width="32" height="17" rx="5" style="fill:#FFFFFF"/><rect x="6" y="3" width="28" height="13" rx="3.5" style="fill:var(--color-reward-gold)"/><rect x="9.5" y="5.5" width="21" height="8.5" rx="1.5" style="fill:var(--color-reward-wood-depth)"/><rect x="3" y="15" width="34" height="23" rx="5" style="fill:#FFFFFF"/><rect x="5" y="17" width="30" height="19" rx="4" style="fill:var(--color-reward-gold)"/><rect x="5" y="32" width="30" height="4" rx="2" style="fill:var(--color-reward-gold-depth)"/><rect x="9" y="20.5" width="22" height="10" rx="2" style="fill:var(--color-reward-wood)"/><rect x="16" y="20" width="8" height="7.5" rx="1.6" style="fill:var(--color-reward-gold)"/><circle cx="20" cy="22.8" r="1.4" style="fill:var(--color-reward-gold-depth)"/><rect x="19.3" y="23.4" width="1.4" height="2.2" rx="0.6" style="fill:var(--color-reward-gold-depth)"/><path d="M7.5 19.5l2.5-1.2" stroke="#fff" stroke-opacity="0.7" stroke-width="1.4" stroke-linecap="round"/></svg></div></div></div>
+    </div>
+  </div>
+  <h2>توکن‌ها</h2>
+  <div class="table-wrap"><table class="ttable" data-tokens="quest-card."></table></div>
+  <div data-code="HTML">&lt;div class=&quot;quest-list&quot;&gt;
+  &lt;div class=&quot;quest-card is-done&quot;&gt;
+    &lt;img src=&quot;assets/icons/timer.svg&quot; alt=&quot;&quot;&gt;
+    &lt;div class=&quot;quest-card__body&quot;&gt;
+      &lt;span class=&quot;quest-card__title&quot;&gt;۱۰ دقیقه تمرین کن&lt;/span&gt;
+      &lt;div class=&quot;quest-card__row&quot;&gt;&lt;div class=&quot;progress&quot;&gt;…&lt;/div&gt;&lt;svg&gt;…chest…&lt;/svg&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</div>
+  <div data-code="React Native">&lt;QuestCard icon=&quot;xp&quot; title=&quot;۳۰ امتیاز بگیر&quot; value={12} max={30} reward=&quot;silver&quot; /&gt;
+&lt;QuestCard icon=&quot;timer&quot; title=&quot;۱۰ دقیقه تمرین کن&quot; value={10} max={10} placement=&quot;bottom&quot; /&gt;</div>
+</section>
+
+<section class="doc-page" data-page="challenge-card" data-group="کامپوننت‌ها" data-icon="◆" data-title="چالش ویژه">
+  <div class="doc-eyebrow">کامپوننت‌ها</div>
+  <h1 class="text-h1">چالش ویژه</h1>
+  <p class="doc-lead">چالش ماهانه با رنگ صورتی، زمان باقی‌مانده و نوار پیشرفت.</p>
+  <div class="stage"><div class="challenge-card"><img src="../assets/icons/challenge.svg" alt="" width="48" height="48"><div class="challenge-card__body"><div class="challenge-card__row"><span class="challenge-card__title">چالش آذر</span><b data-num-text="5/25"></b></div><div class="challenge-card__row" style="font-size:var(--typography-caption-1-font-size)"><img src="../assets/icons/timer.svg" alt="" width="16" height="16"> ۱۰ روز مانده</div><div class="progress" role="progressbar" aria-valuenow="20"><div class="progress__fill" style="--value:20%"></div></div></div></div></div>
+  <h2>توکن‌ها</h2>
+  <div class="table-wrap"><table class="ttable" data-tokens="challenge-card."></table></div>
+  <div data-code="HTML">&lt;div class=&quot;challenge-card&quot;&gt;
+  &lt;img src=&quot;assets/icons/challenge.svg&quot; alt=&quot;&quot;&gt;
+  &lt;div class=&quot;challenge-card__body&quot;&gt;…&lt;/div&gt;
+&lt;/div&gt;</div>
+  <div data-code="React Native">&lt;ChallengeCard title=&quot;چالش آذر&quot; value={5} max={25} timeLeft=&quot;۱۰ روز مانده&quot; /&gt;</div>
+</section>
+
+<section class="doc-page" data-page="day-tracker" data-group="کامپوننت‌ها" data-icon="◉" data-title="ردیاب روزها">
+  <div class="doc-eyebrow">کامپوننت‌ها</div>
+  <h1 class="text-h1">ردیاب روزها</h1>
+  <p class="doc-lead">هفته‌ی زنجیره: نارنجی = تمرین‌شده، آبی = یخ‌زده (محافظ زنجیره)، خاکستری = بدون تمرین.</p>
+  <div class="stage stack">
+    <div class="row"><div><div class="state-label">تمرین‌شده <code>day-dot--done</code></div><span class="day-dot day-dot--done"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></div><div><div class="state-label">یخ‌زده <code>day-dot--frozen</code></div><span class="day-dot day-dot--frozen"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/></svg></span></div><div><div class="state-label">خالی</div><span class="day-dot day-dot--empty"></span></div></div>
+    <div class="state-label">هفته <code>is-today = امروز</code></div><div class="day-tracker"><div class="day-tracker__day">ش<span class="day-dot day-dot--done"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></div><div class="day-tracker__day">ی<span class="day-dot day-dot--done"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></div><div class="day-tracker__day">د<span class="day-dot day-dot--frozen"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/></svg></span></div><div class="day-tracker__day is-today">س<span class="day-dot day-dot--done"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></div><div class="day-tracker__day">چ<span class="day-dot day-dot--empty"></span></div><div class="day-tracker__day">پ<span class="day-dot day-dot--empty"></span></div><div class="day-tracker__day">ج<span class="day-dot day-dot--empty"></span></div></div>
+  </div>
+  <h2>توکن‌ها</h2>
+  <div class="table-wrap"><table class="ttable" data-tokens="day-tracker."></table></div>
+  <div data-code="HTML">&lt;div class=&quot;day-tracker&quot;&gt;
+  &lt;div class=&quot;day-tracker__day is-today&quot;&gt;س&lt;span class=&quot;day-dot day-dot--done&quot;&gt;&lt;svg&gt;…&lt;/svg&gt;&lt;/span&gt;&lt;/div&gt;
+  …
+&lt;/div&gt;</div>
+  <div data-code="React Native">&lt;DayTracker days={[{ label: &#x27;ش&#x27;, state: &#x27;done&#x27; }, …]} today={3} /&gt;
+&lt;DayDot state=&quot;frozen&quot; /&gt;</div>
+</section>
+
+<section class="doc-page" data-page="proficiency" data-group="کامپوننت‌ها" data-icon="▂" data-title="سطح مهارت">
+  <div class="doc-eyebrow">کامپوننت‌ها</div>
+  <h1 class="text-h1">سطح مهارت</h1>
+  <p class="doc-lead">نشانگر سطح ۰ تا ۴ به شکل آنتن، برای انتخاب سطح شروع.</p>
+  <div class="stage row"><div><div class="state-label">تازه‌کار <code>data-level="0"</code></div><span class="prof-bars" data-level="0" role="img" aria-label="سطح: تازه‌کار"><i></i><i></i><i></i><i></i></span></div><div><div class="state-label">مقدماتی <code>data-level="1"</code></div><span class="prof-bars" data-level="1" role="img" aria-label="سطح: مقدماتی"><i></i><i></i><i></i><i></i></span></div><div><div class="state-label">متوسط <code>data-level="2"</code></div><span class="prof-bars" data-level="2" role="img" aria-label="سطح: متوسط"><i></i><i></i><i></i><i></i></span></div><div><div class="state-label">خوب <code>data-level="3"</code></div><span class="prof-bars" data-level="3" role="img" aria-label="سطح: خوب"><i></i><i></i><i></i><i></i></span></div><div><div class="state-label">پیشرفته <code>data-level="4"</code></div><span class="prof-bars" data-level="4" role="img" aria-label="سطح: پیشرفته"><i></i><i></i><i></i><i></i></span></div></div>
+  <div data-code="HTML">&lt;span class=&quot;prof-bars&quot; data-level=&quot;2&quot; role=&quot;img&quot; aria-label=&quot;سطح: متوسط&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;</div>
+  <div data-code="React Native">&lt;ProficiencyBars level={2} /&gt;</div>
+</section>
+
+<section class="doc-page" data-page="stat-card" data-group="کامپوننت‌ها" data-icon="▦" data-title="کارت آمار">
+  <div class="doc-eyebrow">کامپوننت‌ها</div>
+  <h1 class="text-h1">کارت آمار</h1>
+  <p class="doc-lead">آمار پروفایل در شبکه‌ی دوستونه: آیکون، عدد و برچسب.</p>
+  <div class="stage"><div class="stat-grid"><div class="stat-card"><img src="../assets/icons/streak.svg" alt="" width="24" height="24"><div><div class="stat-card__value" data-num="12"></div><div class="stat-card__label">روز پیاپی</div></div></div><div class="stat-card"><img src="../assets/icons/xp.svg" alt="" width="24" height="24"><div><div class="stat-card__value" data-num="3400"></div><div class="stat-card__label">کل امتیاز</div></div></div><div class="stat-card"><img src="../assets/icons/league.svg" alt="" width="24" height="24"><div><div class="stat-card__value" data-num="2"></div><div class="stat-card__label">رتبه در لیگ</div></div></div><div class="stat-card"><img src="../assets/icons/gem.svg" alt="" width="24" height="24"><div><div class="stat-card__value" data-num="1250"></div><div class="stat-card__label">الماس</div></div></div></div></div>
+  <h2>توکن‌ها</h2>
+  <div class="table-wrap"><table class="ttable" data-tokens="stat-card."></table></div>
+  <div data-code="HTML">&lt;div class=&quot;stat-grid&quot;&gt;
+  &lt;div class=&quot;stat-card&quot;&gt;&lt;img src=&quot;assets/icons/streak.svg&quot; alt=&quot;&quot;&gt;&lt;div&gt;&lt;div class=&quot;stat-card__value&quot;&gt;۱۲&lt;/div&gt;&lt;div class=&quot;stat-card__label&quot;&gt;روز پیاپی&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;</div>
+  <div data-code="React Native">&lt;StatGrid&gt;
+  &lt;StatCard icon=&quot;streak&quot; value={12} label=&quot;روز پیاپی&quot; /&gt;
+  &lt;StatCard icon=&quot;xp&quot; value={3400} label=&quot;کل امتیاز&quot; /&gt;
+&lt;/StatGrid&gt;</div>
+</section>
+
+<section class="doc-page" data-page="friends" data-group="کامپوننت‌ها" data-icon="☻" data-title="آواتار و زنجیره‌ی دوستان">
+  <div class="doc-eyebrow">کامپوننت‌ها</div>
+  <h1 class="text-h1">آواتار و زنجیره‌ی دوستان</h1>
+  <p class="doc-lead">آواتار گرد با حاشیه‌ی سفید؛ جای خالی خط‌چین برای دعوت دوست.</p>
+  <div class="stage stack">
+    <div class="row"><div><div class="state-label">آواتار</div><span class="avatar"><img src="../assets/characters/poses/bloom-happy.svg" alt="مریم"></span></div><div><div class="state-label">جای خالی <code>avatar--empty</code></div><span class="avatar avatar--empty"><img src="../assets/icons/plus.svg" alt="" width="24" height="24"></span></div></div>
+    <div class="state-label">زنجیره‌ی دوستان</div><div class="friend-streaks"><figure><span class="avatar"><img src="../assets/characters/poses/peak-happy.svg" alt=""></span>نیما</figure><figure><span class="avatar"><img src="../assets/characters/poses/bloom-happy.svg" alt=""></span>مریم</figure><figure><span class="avatar avatar--empty"><img src="../assets/icons/plus.svg" alt="" width="24" height="24"></span>دعوت</figure></div>
+  </div>
+  <h2>توکن‌ها</h2>
+  <div class="table-wrap"><table class="ttable" data-tokens="avatar."></table></div>
+  <div data-code="HTML">&lt;span class=&quot;avatar&quot;&gt;&lt;img src=&quot;…&quot; alt=&quot;مریم&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;avatar avatar--empty&quot;&gt;&lt;img src=&quot;assets/icons/plus.svg&quot; alt=&quot;&quot;&gt;&lt;/span&gt;</div>
+  <div data-code="React Native">&lt;Avatar name=&quot;سارا&quot; /&gt;
+&lt;FriendStreaks friends={[{ id: &#x27;1&#x27;, name: &#x27;نیما&#x27; }, { id: &#x27;2&#x27;, name: &#x27;مریم&#x27; }]} onAdd={invite} /&gt;</div>
+</section>
+
+<section class="doc-page" data-page="course-tile" data-group="کامپوننت‌ها" data-icon="⚑" data-title="انتخاب لهجه">
+  <div class="doc-eyebrow">کامپوننت‌ها</div>
+  <h1 class="text-h1">انتخاب لهجه</h1>
+  <p class="doc-lead">فقط انگلیسی: آمریکایی یا بریتانیایی. انتخاب‌شده حاشیه‌ی برند می‌گیرد.</p>
+  <div class="stage"><div class="course-row" role="radiogroup">
+    <div class="course-tile is-selected"><button class="course-tile__face" role="radio" aria-checked="true" aria-label="آمریکایی"><svg viewBox="0 0 36 24"><clipPath id="fus"><rect width="36" height="24" rx="5"/></clipPath><g clip-path="url(#fus)"><rect width="36" height="24" fill="#fff"/><rect y="0.00" width="36" height="1.715" style="fill:var(--color-red-500)"/><rect y="6.86" width="36" height="1.715" style="fill:var(--color-red-500)"/><rect y="13.72" width="36" height="1.715" style="fill:var(--color-red-500)"/><rect y="20.58" width="36" height="1.715" style="fill:var(--color-red-500)"/><rect y="20.6" width="36" height="3.4" style="fill:var(--color-red-500)"/><rect width="16" height="12" style="fill:var(--color-navy-800)"/><rect y="21" width="36" height="3" fill="#000" opacity=".12"/></g></svg></button>آمریکایی</div>
+    <div class="course-tile"><button class="course-tile__face" role="radio" aria-checked="false" aria-label="بریتانیایی"><svg viewBox="0 0 36 24"><clipPath id="fgb"><rect width="36" height="24" rx="5"/></clipPath><g clip-path="url(#fgb)"><rect width="36" height="24" style="fill:var(--color-navy-800)"/><path d="M0 0l36 24M36 0 0 24" stroke="#fff" stroke-width="5"/><path d="M0 0l36 24M36 0 0 24" style="stroke:var(--color-red-500)" stroke-width="1.8"/><path d="M18 0v24M0 12h36" stroke="#fff" stroke-width="8"/><path d="M18 0v24M0 12h36" style="stroke:var(--color-red-500)" stroke-width="4.5"/><rect y="21" width="36" height="3" fill="#000" opacity=".12"/></g></svg></button>بریتانیایی</div>
+    <div class="course-tile course-tile--add"><button class="course-tile__face" aria-label="افزودن"><img src="../assets/icons/plus.svg" alt="" width="28" height="28"></button>افزودن</div>
+  </div></div>
+  <h2>توکن‌ها</h2>
+  <div class="table-wrap"><table class="ttable" data-tokens="course-tile."></table></div>
+  <div data-code="HTML">&lt;div class=&quot;course-tile is-selected&quot;&gt;
+  &lt;button class=&quot;course-tile__face&quot; role=&quot;radio&quot; aria-checked=&quot;true&quot;&gt;&lt;svg&gt;…flag…&lt;/svg&gt;&lt;/button&gt;
+  آمریکایی
+&lt;/div&gt;</div>
+  <div data-code="React Native">&lt;CourseRow&gt;
+  &lt;CourseTile kind=&quot;en-us&quot; label=&quot;آمریکایی&quot; selected onPress={pick} /&gt;
+  &lt;CourseTile kind=&quot;en-gb&quot; label=&quot;بریتانیایی&quot; onPress={pick} /&gt;
+&lt;/CourseRow&gt;</div>
+</section>
+
+<section class="doc-page" data-page="choice-tile" data-group="کامپوننت‌ها" data-icon="▤" data-title="کاشی انتخاب">
+  <div class="doc-eyebrow">کامپوننت‌ها</div>
+  <h1 class="text-h1">کاشی انتخاب</h1>
+  <p class="doc-lead">کاشی‌های تصویری دوستونه برای سؤال‌های ثبت‌نام؛ تک‌انتخابی یا چندانتخابی.</p>
+  <div class="stage"><div class="choice-grid" role="radiogroup"><button class="choice-tile is-selected" role="radio" aria-checked="true"><img src="../assets/icons/league.svg" alt="" width="72" height="72"><span>پیشرفت شغلی</span></button><button class="choice-tile" role="radio" aria-checked="false"><img src="../assets/icons/talk.svg" alt="" width="72" height="72"><span>گفتگو با مردم</span></button><button class="choice-tile" role="radio" aria-checked="false"><img src="../assets/icons/target.svg" alt="" width="72" height="72"><span>مدرسه و دانشگاه</span></button><button class="choice-tile" role="radio" aria-checked="false" disabled><img src="../assets/icons/home.svg" alt="" width="72" height="72"><span>سفر</span></button></div></div>
+  <h2>توکن‌ها</h2>
+  <div class="table-wrap"><table class="ttable" data-tokens="choice-tile."></table></div>
+  <div data-code="HTML">&lt;div class=&quot;choice-grid&quot; role=&quot;radiogroup&quot;&gt;
+  &lt;button class=&quot;choice-tile is-selected&quot; role=&quot;radio&quot; aria-checked=&quot;true&quot;&gt;&lt;img src=&quot;assets/icons/league.svg&quot; alt=&quot;&quot;&gt;&lt;span&gt;پیشرفت شغلی&lt;/span&gt;&lt;/button&gt;
+&lt;/div&gt;</div>
+  <div data-code="React Native">&lt;ChoiceGrid&gt;
+  &lt;ChoiceTile label=&quot;پیشرفت شغلی&quot; media={&lt;Icon name=&quot;league&quot; size={56} /&gt;} selected onPress={pick} /&gt;
+  &lt;ChoiceTile label=&quot;سفر&quot; media={&lt;Icon name=&quot;home&quot; size={56} /&gt;} disabled /&gt;
+&lt;/ChoiceGrid&gt;</div>
 </section>
 
 <section class="doc-page" data-page="pattern-question" data-group="الگوها" data-icon="؟" data-title="صفحه‌ی سؤال">
@@ -621,6 +1012,31 @@ const { answer } = useSound();
     </div>
     <div class="phone__foot"><button class="btn btn--block" id="goal-btn" disabled>ادامه</button></div>
   </div>
+</section>
+
+<section class="doc-page" data-page="pattern-login" data-group="الگوها" data-icon="⎆" data-title="ورود">
+  <div class="doc-eyebrow">الگوها</div>
+  <h1 class="text-h1">ورود</h1>
+  <p class="doc-lead">صفحه‌ی ورود به سبک دولینگو: عنوان وسط، دو فیلد گروهی با «فراموش کردی؟»، دکمه‌ی اصلی، جداکننده‌ی «یا» و دکمه‌های ثانویه با آیکون چپ.</p>
+  <div class="stage"><div class="phone login">
+    <div class="context-bar"><button class="icon-btn" aria-label="بستن"><img src="../assets/icons/close.svg" alt="" width="24" height="24"></button></div>
+    <div class="login__body">
+      <div class="screen-header"><h2 class="screen-header__title">ورود</h2></div>
+      <div class="field-group"><label class="field"><input placeholder="شماره موبایل یا ایمیل" aria-label="شماره موبایل یا ایمیل"></label><label class="field is-focus"><input type="password" placeholder="رمز عبور" aria-label="رمز عبور"><button class="field__action" type="button">فراموش کردی؟</button></label></div>
+      <button class="btn btn--block"><span class="btn__label">ورود</span></button>
+      <div class="divider" role="separator">یا</div>
+      <div class="cols-2"><button class="btn btn--secondary btn--block"><span class="btn__icon" aria-hidden="true"><img src="../assets/icons/talk.svg" alt=""></span><span class="btn__label">کد پیامکی</span></button><button class="btn btn--secondary btn--block"><span class="btn__icon" aria-hidden="true"><img src="../assets/icons/profile.svg" alt=""></span><span class="btn__label">ساخت حساب</span></button></div>
+      <p class="login__legal">با ورود به فانگلیش، <a href="#">شرایط استفاده</a> و <a href="#">حریم خصوصی</a> را می‌پذیری.</p>
+    </div>
+  </div></div>
+  <div data-code="React Native">&lt;ScreenHeader title=&quot;ورود&quot; /&gt;
+&lt;View style={{ gap: 12 }}&gt;
+  &lt;Input placeholder=&quot;شماره موبایل یا ایمیل&quot; /&gt;
+  &lt;Input placeholder=&quot;رمز عبور&quot; secureTextEntry actionLabel=&quot;فراموش کردی؟&quot; onAction={forgot} /&gt;
+&lt;/View&gt;
+&lt;Button label=&quot;ورود&quot; onPress={login} loading={busy} /&gt;
+&lt;Divider label=&quot;یا&quot; /&gt;
+&lt;Button label=&quot;کد پیامکی&quot; variant=&quot;secondary&quot; iconLeft=&quot;talk&quot; /&gt;</div>
 </section>
 
 <!-- ═════════ منابع ═════════ -->
@@ -1016,6 +1432,22 @@ $('#goal-options').append(...goals.map(([i, l, m]) => {
 }));
 
 route();
+
+// ── Button playground ──
+const play = $('#btn-play');
+if (play) {
+  const ICON_L = '<span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span>';
+  const ICON_R = '<span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>';
+  const render = () => {
+    const v = Object.fromEntries($$('[data-k]', play).map((i) => [i.dataset.k, i.type === 'checkbox' ? i.checked : i.value]));
+    const cls = ['btn', v.size, v.variant, v.tone, v.state !== 'disabled' && v.state].filter(Boolean).join(' ');
+    const dis = v.state === 'disabled' ? ' disabled' : '';
+    $('#btn-play-target').innerHTML = `<button class="${cls}"${dis}>${v.left ? ICON_L : ''}<span class="btn__label">ادامه</span>${v.right ? ICON_R : ''}</button>`;
+    $('#btn-play-code').textContent = `<button class="${cls}"${dis}>`;
+  };
+  play.addEventListener('input', render); render();
+}
+$$('[data-toggle-rec]').forEach((b) => b.addEventListener('click', () => { const on = b.classList.toggle('is-recording'); b.setAttribute('aria-busy', on); }));
 </script>
 </body>
 </html>
