@@ -128,6 +128,7 @@ What the design system holds today, newest first. Each step is a commit on `main
 
 | Step | What was added |
 |---|---|
+| Learning experience | Review of the Duolingo reference board (258 screens, see `Duolingo/` and `docs/learning-experience.md`). New pages: voice & writing, question types (10 formats), answer states (live pair-matching demo), gamification, character states & scenes, design behavior; motion sequences on the motion page. New CSS: cue tag, hint word, cloze, match tiles, selection counter, picture cards, binary choice, speak pad, dialogue turns, combo label, result metric tiles, streak milestone, celebration burst, scenes, flow and timeline |
 | Section 2 kit | Switch, checkbox, list rows, FAQ accordion, textarea, select, field icon / password eye / helper, modal, bottom sheet (avatar, hearts, course switch), streak calendar, audio option, lesson-colour and neutral buttons, icon-only buttons; patterns «صفحه‌ی تنظیمات» and «فرم‌های حساب»; 7 new line icons (chevron, chevronDown, chevronUp, eye, eyeOff, mail, edit) |
 | Motion & weight | Press 180ms, unlock / progress fill 320ms ease-out, active node pulse (1.6s, 1 → 1.05, off with Reduce Motion); headings and button labels 800 |
 | Lesson colours | A colour per lesson kind; subject palette `color.lesson.*` (9 colours, all ≥3:1 with white) |

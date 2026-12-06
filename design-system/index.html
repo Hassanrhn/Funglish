@@ -246,6 +246,15 @@ input[type="range"] { width: 100%; accent-color: var(--color-brand-primary); }
 .login__legal { margin: 0; text-align: center; color: var(--color-text-tertiary); font-size: 13px; }
 .login__legal a { color: var(--color-text-secondary); font-weight: var(--font-weight-bold); }
 @media (max-width: 760px) { .pose-grid--6 { grid-template-columns:repeat(3, minmax(0,1fr)); } .pose-grid--4 { grid-template-columns:repeat(2, minmax(0,1fr)); } }
+.qtype-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--space-16); }
+.qtype { display: grid; align-content: start; gap: var(--space-8); border: var(--border-width-thin) solid var(--color-border-default); border-radius: var(--radius-lg); background: var(--color-bg-surface); padding: var(--space-16); min-width: 0; }
+.qtype header { display: flex; justify-content: space-between; align-items: center; gap: var(--space-8); }
+.qtype > p { margin: 0; }
+.qtype__mock { display: grid; gap: var(--space-12); padding: var(--space-16); border-radius: var(--radius-lg); background: var(--color-bg-subtle); min-width: 0; }
+.qtype__mock .speak-pad { padding: 0; }
+.qtype__fb { font-size: var(--font-size-12); color: var(--color-text-secondary); }
+.expr-table td.expr-cell { text-align: center; }
+.expr-table td { vertical-align: middle; }
 </style>
 </head>
 <body>
@@ -431,6 +440,23 @@ timerEl.textContent = formatTimer(119);      // ۰۱:۵۹</div>
     <li>حرکت بازیگوش فقط در لحظه‌های پیشرفت: جواب، باز شدن گره، زنجیره و پایان درس؛ نه روی هر کنترل.</li>
     <li>باز شدن گره با <code>easing.bounce</code> (کمی رد شدن از مقصد و برگشت).</li>
     <li>با «کاهش حرکت» تپش و موج‌ها خاموش می‌شوند.</li>
+  </ol>
+  <h2>توالی‌ها</h2>
+  <p>حرکت‌ها تکی نیستند؛ هر لحظه یک توالی کوتاه است. نمودارها زمان را از <span dir="ltr">0</span> تا <span dir="ltr">800ms</span> نشان می‌دهند.</p>
+  <h3 class="text-h3">بررسی ← نتیجه</h3>
+  <div class="timeline"><div class="timeline__row"><span>فشردن دکمه</span><div class="timeline__track"><span class="timeline__bar" style="--from:0%;--len:22.5%"></span></div></div><div class="timeline__row"><span>صدای درست / غلط</span><div class="timeline__track"><span class="timeline__bar timeline__bar--info" style="--from:22.5%;--len:10%"></span></div></div><div class="timeline__row"><span>پرش یا لرزش گزینه</span><div class="timeline__track"><span class="timeline__bar timeline__bar--ok" style="--from:22.5%;--len:50%"></span></div></div><div class="timeline__row"><span>بالا آمدن برگه</span><div class="timeline__track"><span class="timeline__bar timeline__bar--ok" style="--from:22.5%;--len:31%"></span></div></div><div class="timeline__row"><span>پر شدن نوار درس</span><div class="timeline__track"><span class="timeline__bar" style="--from:40%;--len:40%"></span></div></div></div><div class="timeline__scale"><span>0</span><span>200</span><span>400</span><span>600</span><span>800ms</span></div>
+  <h3 class="text-h3">پایان درس</h3>
+  <div class="timeline"><div class="timeline__row"><span>ورود شخصیت</span><div class="timeline__track"><span class="timeline__bar" style="--from:0%;--len:31%"></span></div></div><div class="timeline__row"><span>ذره‌های جشن</span><div class="timeline__track"><span class="timeline__bar timeline__bar--info" style="--from:10%;--len:40%"></span></div></div><div class="timeline__row"><span>کاشی امتیاز</span><div class="timeline__track"><span class="timeline__bar timeline__bar--ok" style="--from:31%;--len:31%"></span></div></div><div class="timeline__row"><span>کاشی دقت</span><div class="timeline__track"><span class="timeline__bar timeline__bar--ok" style="--from:46%;--len:31%"></span></div></div><div class="timeline__row"><span>کاشی زمان</span><div class="timeline__track"><span class="timeline__bar timeline__bar--ok" style="--from:61%;--len:31%"></span></div></div></div><div class="timeline__scale"><span>0</span><span>200</span><span>400</span><span>600</span><span>800ms</span></div>
+  <div class="cols-3" style="margin-top:var(--space-16)">
+    <div class="card stack" style="justify-items:center;text-align:center"><span class="burst is-on" id="m-burst" aria-hidden="true"><img src="../assets/icons/celebrate.svg" alt="" width="56" height="56"><i></i><i></i><i></i><i></i><i></i><i></i></span><b>ذره‌های جشن</b><code dir="ltr">burst · duration.unlock · ease-out</code><button class="btn btn--secondary" data-replay="m-burst:is-on">پخش</button></div>
+    <div class="card stack" style="justify-items:center;text-align:center"><span class="combo is-bump" id="m-combo"><img src="../assets/icons/streak.svg" alt="" width="16" height="16"> زنجیره‌ی ۳ تایی</span><b>پرش زنجیره‌ی جواب</b><code dir="ltr">pop · duration.base · easing.bounce</code><button class="btn btn--secondary" data-replay="m-combo:is-bump">پخش</button></div>
+    <div class="card stack" style="justify-items:center;text-align:center"><div style="width:100%"><div class="metric-row is-in" id="m-metrics" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="metric-tile"><span class="metric-tile__label">امتیاز</span><span class="metric-tile__value">۲۳</span></div><div class="metric-tile metric-tile--accuracy"><span class="metric-tile__label">دقت</span><span class="metric-tile__value">۹۳٪</span></div><div class="metric-tile metric-tile--time"><span class="metric-tile__label">زمان</span><span class="metric-tile__value">۲:۴۹</span></div></div></div><b>ورود پله‌ای عددها</b><code dir="ltr">pop · stagger 120ms</code><button class="btn btn--secondary" data-replay="m-metrics:is-in">پخش</button></div>
+  </div>
+  <ol class="rules">
+    <li>نتیجه همیشه یک معادل ثابت دارد: متن و آیکون برگه‌ی بازخورد بدون حرکت هم کامل است.</li>
+    <li>جشن کاربر را منتظر نمی‌گذارد؛ دکمه‌ی پایان درس از لحظه‌ی اول فعال است.</li>
+    <li>موج صدا فقط هنگام پخش یا ضبط حرکت می‌کند.</li>
+    <li>برگه‌ها از پایین می‌آیند و به پایین برمی‌گردند (<code>easing.exit</code>)؛ تمرکز به کنترلی که آن را باز کرد برمی‌گردد.</li>
   </ol>
   <h2>توکن‌ها</h2><p>مدت و منحنی حرکت.</p>
   <div class="table-wrap"><table class="ttable" data-tokens="duration.,easing."></table></div>
@@ -1389,6 +1415,286 @@ feedback.complete();          // lesson-complete</div>
 &lt;/ChoiceGrid&gt;</div>
 </section>
 
+<section class="doc-page" data-page="voice" data-group="تجربه‌ی یادگیری" data-icon="✎" data-title="لحن و نوشتار">
+  <div class="doc-eyebrow">تجربه‌ی یادگیری</div>
+  <h1 class="text-h1">لحن و نوشتار</h1>
+  <p class="doc-lead">صدای فانگلیش یکی است و لحنش با کار عوض می‌شود: در تمرین دقیق، در بازخورد گرم، در جشن شاد، و در خطا، هزینه و اجازه کاملاً روشن. این صفحه راهنمای نوشتن همه‌ی متن‌های اپ است.</p>
+  <h2>چهار ویژگی صدا</h2>
+  <div class="cols-2"><div class="card stack"><b>کوتاه</b><p class="text-body-sub text-secondary" style="margin:0">هر جمله یک کار. اول فعل، بعد جزئیات. دستور تمرین بیشتر از یک خط نمی‌شود.</p><div class="copy-spec"><small>نمونه</small><div>جمله را ترجمه کن</div></div></div><div class="card stack"><b>روشن</b><p class="text-body-sub text-secondary" style="margin:0">عدد، هزینه، اجازه و پیامد همیشه صریح نوشته می‌شوند؛ شوخی جای آن‌ها را نمی‌گیرد.</p><div class="copy-spec"><small>نمونه</small><div>۳۰ الماس خرج می‌شود. موجودی: ۵۰۰</div></div></div><div class="card stack"><b>مهربان</b><p class="text-body-sub text-secondary" style="margin:0">خطا مال کار است، نه آدم. هیچ‌وقت کاربر را سرزنش یا تهدید نمی‌کنیم.</p><div class="copy-spec"><small>نمونه</small><div>نزدیک بود! جواب درست این است:</div></div></div><div class="card stack"><b>شوخ به‌اندازه</b><p class="text-body-sub text-secondary" style="margin:0">بازیگوشی فقط در خط احساسی جشن‌ها و حرف شخصیت‌ها؛ نه در دکمه و خطا.</p><div class="copy-spec"><small>نمونه</small><div>هفت روز پشت سر هم! داری عادت می‌سازی.</div></div></div></div>
+  <h2>لحن در هر لحظه</h2>
+  <p>صدا ثابت است و لحن با کار عوض می‌شود: دستورها دقیق‌اند، شخصیت‌ها خودمانی، جشن‌ها شاد و خطاها و پول کاملاً تحت‌اللفظی. ترتیب همیشه از تیتر به توضیح و بعد به اقدام است.</p>
+  <div class="table-wrap"><table class="ttable"><thead><tr><th>لحظه</th><th>ساختار</th><th>نمونه‌ی فانگلیش</th></tr></thead><tbody><tr><td>دستور تمرین</td><td>فعل امری + موضوع؛ اگر لازم است تعداد</td><td>دو کلمه‌ای را که می‌شنوی انتخاب کن</td></tr><tr><td>نشانه‌ی بالای سؤال</td><td>برچسب کوتاه که انتظار را عوض می‌کند، نه قضاوت</td><td><span class="cue-tag">کلمه‌ی جدید</span> <span class="cue-tag cue-tag--hard">تمرین سخت</span></td></tr><tr><td>دکمه‌ی اصلی</td><td>یک فعل که نتیجه‌اش را می‌گوید</td><td>بررسی · ادامه · دریافت امتیاز</td></tr><tr><td>بازخورد درست</td><td>تشویق کوتاه + معنی یا نکته (اختیاری)</td><td>آفرین! معنی: سگ من بزرگ است.</td></tr><tr><td>بازخورد غلط</td><td>حکم ← جواب درست ← دلیل کوتاه ← اقدام بعدی</td><td>جواب درست: <span dir="ltr">She is a teacher</span>. قبل از شغل <span dir="ltr">a</span> می‌آید.</td></tr><tr><td>خطای فرم</td><td>کنار همان فیلد، با پیشنهاد قابل تأیید؛ متن کاربر حفظ می‌شود</td><td>این ایمیل کامل نیست. منظورت <span dir="ltr">name@gmail.com</span> بود؟</td></tr><tr><td>جشن و یادآوری</td><td>تیتر احساسی + جزئیات عددی + یک دکمه</td><td>درس تمام شد! ۲۳ امتیاز، ۹۳٪ دقت</td></tr><tr><td>حالت اختیاری یا پیشنهاد</td><td>سود + شرط + پیامد، و همیشه یک راه خروج</td><td>تمرین سخت: امتیاز دوبرابر، بدون راهنما. · «حالا نه»</td></tr><tr><td>میکروفون یا شبکه</td><td>چه شد + چه کار کنی + راه جایگزین</td><td>میکروفون در دسترس نیست. می‌توانی جواب را تایپ کنی.</td></tr><tr><td>برگشت بعد از غیبت</td><td>خوش‌آمد بی‌سرزنش + قدم کوچک بعدی</td><td>خوش برگشتی! یک درس پنج‌دقیقه‌ای آماده است.</td></tr></tbody></table></div>
+  <h2>یک فعل برای هر نتیجه</h2>
+  <p>دکمه‌هایی که نتیجه‌ی متفاوت دارند برچسب متفاوت می‌گیرند. «ادامه» هیچ‌وقت چیزی را خرج یا ثبت نمی‌کند.</p>
+  <div class="table-wrap"><table class="ttable"><thead><tr><th>برچسب</th><th>کی</th><th>نتیجه</th></tr></thead><tbody><tr><td><b>بررسی</b></td><td>جواب کامل شده</td><td>جواب سنجیده می‌شود؛ برگه‌ی بازخورد بالا می‌آید</td></tr><tr><td><b>ادامه</b></td><td>بعد از جواب درست یا هر صفحه‌ی اطلاع</td><td>سؤال یا صفحه‌ی بعد</td></tr><tr><td><b>متوجه شدم</b></td><td>بعد از جواب غلط</td><td>سؤال بعد؛ این سؤال آخر درس تکرار می‌شود</td></tr><tr><td><b>دریافت امتیاز</b> / <b>باز کن</b></td><td>جایزه آماده است</td><td>امتیاز یا صندوقچه به حساب اضافه می‌شود</td></tr><tr><td><b>دوباره امتحان کن</b></td><td>شکست در چالش یا آزمون</td><td>همان کار از اول</td></tr><tr><td><b>توضیح بده</b></td><td>کنار بازخورد</td><td>برگه‌ی پایین با دلیل؛ درس متوقف نمی‌شود</td></tr><tr><td><b>الان نمی‌توانم صحبت کنم</b></td><td>تمرین گفتاری</td><td>تمرین‌های گفتاری ۱۵ دقیقه رد می‌شوند</td></tr><tr><td><b>حالا نه</b></td><td>هر درخواست اختیاری</td><td>بسته می‌شود، بدون جریمه</td></tr></tbody></table></div>
+  <h2>ساختار بازخورد</h2>
+  <div class="cols-3">
+    <div class="copy-spec"><small>۱. حکم</small><b>نزدیک بود!</b></div>
+    <div class="copy-spec"><small>۲. جواب و دلیل، کنار اشتباه</small><div>جواب درست: <span dir="ltr">I <u>am</u> happy</span><br>با <span dir="ltr">I</span> همیشه <span dir="ltr">am</span> می‌آید.</div></div>
+    <div class="copy-spec"><small>۳. اقدام بعدی</small><b>متوجه شدم</b></div>
+  </div>
+  <h2>فارسی و انگلیسی کنار هم</h2>
+  <ol class="rules">
+    <li>دستورها فارسی و راست‌به‌چپ؛ هر عبارت انگلیسی داخل <code>&lt;span dir="ltr"&gt;</code> یا <code>&lt;bdi&gt;</code> تا نقطه و علامت سؤال جابه‌جا نشود.</li>
+    <li>عددهای رابط کاربری فارسی‌اند (<code>toPersianDigits</code>)؛ عدد داخل مثال انگلیسی لاتین می‌ماند.</li>
+    <li>دستور با نوشتار معیار و ضمیر «تو» (<code>انتخاب کن</code>)؛ حرف شخصیت‌ها می‌تواند محاوره باشد (<code>اشکال نداره!</code>).</li>
+    <li>بدون ایموجی و بدون علامت تعجب چندتایی؛ هیجان را تیتر و حرکت می‌سازند.</li>
+    <li>هر رشته‌ی بازیابی جدا نوشته می‌شود: جواب غلط، میکروفون، فیلد نامعتبر و شبکه چهار متن متفاوت‌اند.</li>
+  </ol>
+  <h2>درست و نادرست</h2>
+  <div class="do-dont"><div class="do"><b>درست</b>زنجیره‌ات هفت روزه شد. فردا هم یک درس کوتاه کافی است.</div><div class="dont"><b>نادرست</b>اگر امروز تمرین نکنی، همه‌چیز از دست می‌رود!</div></div>
+  <div class="do-dont"><div class="do"><b>درست</b>این ایمیل کامل نیست. منظورت <span dir="ltr">gmail.com</span> بود؟</div><div class="dont"><b>نادرست</b>خطا! ورودی نامعتبر.</div></div>
+  <div class="do-dont"><div class="do"><b>درست</b>جواب درست: <span dir="ltr">the family</span>. <span dir="ltr">family</span> یعنی خانواده.</div><div class="dont"><b>نادرست</b>اشتباه کردی. دوباره دقت کن.</div></div>
+
+</section>
+
+<section class="doc-page" data-page="question-types" data-group="تجربه‌ی یادگیری" data-icon="؟" data-title="انواع سؤال">
+  <div class="doc-eyebrow">تجربه‌ی یادگیری</div>
+  <h1 class="text-h1">انواع سؤال</h1>
+  <p class="doc-lead">ده قالب تمرین، هر کدام با کار یادگیرنده، سطح دشواری، نمونه‌ی زنده و بازخوردی که به آن می‌خورد. همه با کامپوننت‌های موجود ساخته شده‌اند.</p>
+  <div class="qtype-grid"><article class="qtype">
+      <header><b>انتخاب تصویر</b><span class="badge">شناخت</span></header>
+      <p class="text-body-sub text-secondary">معنی یک کلمه را از روی تصویر بشناسد.</p>
+      <div class="qtype__mock"><span class="cue-tag"><img src="../assets/icons/star.svg" alt="" width="16" height="16"> کلمه‌ی جدید</span><b>تصویر درست را انتخاب کن</b><div class="row" style="gap:var(--space-8)"><img src="../assets/icons/volume.svg" alt="" width="22" height="22"><span class="hint-word" dir="ltr">the family</span></div><div class="pic-grid"><button class="pic-card"><span class="pic-card__num">۱</span><img src="../assets/icons/man.svg" alt="" width="56" height="56"><span dir="ltr">the father</span></button><button class="pic-card is-selected"><span class="pic-card__num">۲</span><img src="../assets/icons/family.svg" alt="" width="56" height="56"><span dir="ltr">the family</span></button><button class="pic-card"><span class="pic-card__num">۳</span><img src="../assets/icons/home.svg" alt="" width="56" height="56"><span dir="ltr">the store</span></button><button class="pic-card"><span class="pic-card__num">۴</span><img src="../assets/icons/woman.svg" alt="" width="56" height="56"><span dir="ltr">the wife</span></button></div></div>
+      <p class="qtype__fb"><b>بازخورد مناسب:</b> نام مفهوم درست و تفاوتش با گزینه‌ی گیج‌کننده.</p>
+    </article><article class="qtype">
+      <header><b>انتخاب ترجمه</b><span class="badge">شناخت</span></header>
+      <p class="text-body-sub text-secondary">معنی یک جمله‌ی کامل را تشخیص بدهد.</p>
+      <div class="qtype__mock"><b>معنی درست را انتخاب کن</b><p dir="ltr" style="margin:0;text-align:left">Where is the train station?</p><button class="option-card is-selected"><span class="option-card__label">ایستگاه قطار کجاست؟</span><span class="option-card__meta">۱</span></button><button class="option-card"><span class="option-card__label">قطار کی می‌رسد؟</span><span class="option-card__meta">۲</span></button><button class="option-card"><span class="option-card__label">بلیت قطار کجاست؟</span><span class="option-card__meta">۳</span></button></div>
+      <p class="qtype__fb"><b>بازخورد مناسب:</b> کلمه‌ای که معنی را عوض کرده، برجسته شود.</p>
+    </article><article class="qtype">
+      <header><b>جای خالی</b><span class="badge">شناخت</span></header>
+      <p class="text-body-sub text-secondary">با کمک بافت جمله، کلمه‌ی درست را بگذارد.</p>
+      <div class="qtype__mock"><b>جمله را کامل کن</b><p class="cloze">My dog is big and your dog is <span class="cloze__slot is-correct">little</span>.</p><div class="word-bank"><button class="word-chip is-used" disabled>little</button><button class="word-chip">tall</button><button class="word-chip">happy</button></div></div>
+      <p class="qtype__fb"><b>بازخورد مناسب:</b> چرا این کلمه در این بافت درست است.</p>
+    </article><article class="qtype">
+      <header><b>جمله‌سازی با بانک کلمه</b><span class="badge">ساخت</span></header>
+      <p class="text-body-sub text-secondary">کلمه‌ها را به ترتیب درست بچیند.</p>
+      <div class="qtype__mock"><b>این جمله را ترجمه کن</b><div class="question-prompt"><img class="question-prompt__char" src="../assets/characters/poses/peak-neutral.svg" alt="گپ"><div class="speech-bubble"><span class="speech-bubble__text" dir="ltr">The park is <span class="hint-word is-open">small<span class="hint-pop">کوچک<small>صفت</small></span></span>.</span></div></div><div class="answer-lines" style="margin-top:56px"><button class="word-chip">پارک</button><button class="word-chip">کوچک</button></div><div class="word-bank"><button class="word-chip is-used" disabled>پارک</button><button class="word-chip is-used" disabled>کوچک</button><button class="word-chip">است</button><button class="word-chip">بزرگ</button><button class="word-chip">خانه</button></div></div>
+      <p class="qtype__fb"><b>بازخورد مناسب:</b> کلمه یا ترتیب اشتباه نشان داده شود؛ قبل از بررسی قابل جابه‌جایی است.</p>
+    </article><article class="qtype">
+      <header><b>جفت‌ها</b><span class="badge">شناخت</span></header>
+      <p class="text-body-sub text-secondary">کلمه و معنی (یا صدا و معنی) را به هم وصل کند.</p>
+      <div class="qtype__mock"><b>جفت‌ها را پیدا کن</b><div class="match-grid"><div class="match-col"><button class="match-tile is-done">سلام</button><button class="match-tile is-selected">چای</button><button class="match-tile ">کتاب</button><button class="match-tile ">دوست</button></div><div class="match-col"><button class="match-tile is-done" lang="en">hello</button><button class="match-tile " lang="en">friend</button><button class="match-tile " lang="en">tea</button><button class="match-tile " lang="en">book</button></div></div></div>
+      <p class="qtype__fb"><b>بازخورد مناسب:</b> همان لحظه، برای هر جفت؛ جفت غلط بی‌هزینه برمی‌گردد.</p>
+    </article><article class="qtype">
+      <header><b>شنیدن و چندانتخابی</b><span class="badge">شنیدن</span></header>
+      <p class="text-body-sub text-secondary">تعداد مشخصی کلمه را از صدا تشخیص بدهد.</p>
+      <div class="qtype__mock"><b>دو کلمه‌ای را که می‌شنوی انتخاب کن</b><button class="option-card audio-option is-playing" aria-label="پخش صدا"><img src="../assets/icons/volume.svg" alt="" width="22" height="22"><span class="audio-option__wave" aria-hidden="true"><i style="height:6px"></i><i style="height:10px"></i><i style="height:14px"></i><i style="height:9px"></i><i style="height:18px"></i><i style="height:22px"></i><i style="height:12px"></i><i style="height:20px"></i><i style="height:24px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:14px"></i><i style="height:18px"></i><i style="height:10px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:8px"></i><i style="height:6px"></i></span></button><div class="word-bank" dir="ltr"><button class="word-chip">grand</button><button class="word-chip is-selected">smart</button><button class="word-chip is-selected">funny</button><button class="word-chip">small</button></div><span class="select-count is-ready"><span class="select-count__dots"><i class="on"></i><i class="on"></i></span>۲ از ۲ انتخاب شد</span></div>
+      <p class="qtype__fb"><b>بازخورد مناسب:</b> پخش دوباره و آهسته؛ متن فقط بعد از جواب.</p>
+    </article><article class="qtype">
+      <header><b>درست / نادرست</b><span class="badge">درک</span></header>
+      <p class="text-body-sub text-secondary">حرف یک شخصیت یا داستان را بفهمد.</p>
+      <div class="qtype__mock"><b>درست است یا نادرست؟</b><div class="dialogue"><div class="turn"><img class="turn__who" src="../assets/characters/poses/bloom-happy.svg" alt="آوا"><div class="turn__bubble"><span class="turn__en">I don't drink coffee. I love tea!</span></div></div></div><p style="margin:0">آوا قهوه دوست دارد.</p><div class="binary"><button class="option-card"><span class="option-card__label">درست</span></button><button class="option-card is-selected"><span class="option-card__label">نادرست</span></button></div></div>
+      <p class="qtype__fb"><b>بازخورد مناسب:</b> اشاره به همان خط گفتگو که جواب در آن است.</p>
+    </article><article class="qtype">
+      <header><b>تایپ جواب</b><span class="badge">تولید</span></header>
+      <p class="text-body-sub text-secondary">بدون گزینه، جمله را خودش بسازد.</p>
+      <div class="qtype__mock"><b>به انگلیسی بنویس</b><p style="margin:0">من هر روز صبح چای می‌نوشم.</p><div class="field field--area"><textarea class="input" rows="3" dir="ltr" placeholder="جواب را به انگلیسی بنویس…"></textarea><span class="field__counter">۰ / ۱۲۰</span></div></div>
+      <p class="qtype__fb"><b>بازخورد مناسب:</b> معنی، دستور و املا جدا گفته شوند؛ جواب‌های معتبر دیگر قبول.</p>
+    </article><article class="qtype">
+      <header><b>صحبت کردن</b><span class="badge">تولید</span></header>
+      <p class="text-body-sub text-secondary">جمله را بلند بگوید.</p>
+      <div class="qtype__mock"><b>این جمله را بلند بگو</b><div class="speech-bubble"><button class="icon-btn" aria-label="پخش صدا"><img src="../assets/icons/volume.svg" alt="" width="24" height="24"></button><span class="speech-bubble__text" dir="ltr">Nice to meet you!</span></div><div class="speak-pad"><button class="record-btn" data-toggle-rec><span class="record-btn__idle"><img src="../assets/icons/mic.svg" alt="" width="24" height="24"> برای صحبت بزن</span><span class="record-btn__wave"><i style="--h:11px;--i:0"></i><i style="--h:19px;--i:1"></i><i style="--h:32px;--i:2"></i><i style="--h:22px;--i:3"></i><i style="--h:29px;--i:4"></i><i style="--h:16px;--i:5"></i><i style="--h:24px;--i:6"></i><i style="--h:13px;--i:7"></i><i style="--h:8px;--i:8"></i></span></button><button class="speak-pad__skip">الان نمی‌توانم صحبت کنم</button></div></div>
+      <p class="qtype__fb"><b>بازخورد مناسب:</b> تلفظ کلمه‌به‌کلمه؛ همیشه راه رد کردن یا تایپ.</p>
+    </article><article class="qtype">
+      <header><b>گفتگو و نقش‌آفرینی</b><span class="badge">کاربرد</span></header>
+      <p class="text-body-sub text-secondary">زبان را در یک موقعیت واقعی به کار ببرد.</p>
+      <div class="qtype__mock"><b>گفتگو را ادامه بده</b><div class="dialogue"><div class="turn"><img class="turn__who" src="../assets/characters/poses/peak-happy.svg" alt="گپ"><div class="turn__bubble"><span class="turn__en">Would you like something to drink?</span><span class="turn__fa">چیزی میل داری بنوشی؟</span></div></div><div class="turn turn--me is-speaking"><div class="turn__bubble"><span class="turn__en">I'd like a glass of water.</span></div></div></div></div>
+      <p class="qtype__fb"><b>بازخورد مناسب:</b> ترجمه و نکته کنار همان نوبت، با یک پیشنهاد عملی.</p>
+    </article></div>
+  <h2>نردبان دشواری</h2>
+  <p>یک هدف یادگیری را می‌شود با قالب‌های مختلف تمرین کرد. شناخت ساده‌ترین است؛ ساخت، دستور را اضافه می‌کند؛ تولید، به یاد آوردن را. موقع خواندن آمار موفقیت، این تفاوت را در نظر بگیرید.</p>
+  <div class="table-wrap"><table class="ttable"><thead><tr><th>پله</th><th>از یادگیرنده چه می‌خواهد</th><th>قالب‌ها</th><th>نوار درس</th></tr></thead><tbody><tr><td>۱. شناخت</td><td>دیدن و تشخیص</td><td>انتخاب تصویر، انتخاب ترجمه، جفت‌ها، جای خالی</td><td>اول درس</td></tr><tr><td>۲. شنیدن و درک</td><td>توجه به صدا و معنی</td><td>شنیدن و چندانتخابی، درست / نادرست</td><td>میانه</td></tr><tr><td>۳. ساخت</td><td>ترتیب و دستور</td><td>جمله‌سازی با بانک کلمه</td><td>میانه</td></tr><tr><td>۴. تولید</td><td>به یاد آوردن بدون سرنخ</td><td>تایپ جواب، صحبت کردن</td><td>آخر درس</td></tr><tr><td>۵. کاربرد</td><td>استفاده در موقعیت</td><td>گفتگو، داستان، نقش‌آفرینی</td><td>درس‌های ویژه</td></tr></tbody></table></div>
+  <h2>کالبد هر سؤال</h2>
+  <ol class="rules">
+    <li><b>نوار بالا:</b> بستن، نوار درس، و در صورت وجود، نشان زنجیره‌ی جواب (<code>combo</code>) بالای نوار.</li>
+    <li><b>نشانه (اختیاری):</b> <code>cue-tag</code> مثل «کلمه‌ی جدید» یا «تمرین سخت».</li>
+    <li><b>دستور:</b> یک خط، با فعل امری؛ اگر تعداد مهم است، عددش.</li>
+    <li><b>محرک:</b> متن، تصویر، صدا یا حباب شخصیت؛ کلمه‌های تازه با زیرخط نقطه‌چین و معنی با یک ضربه.</li>
+    <li><b>محل جواب:</b> جدا از محرک؛ انتخاب قبل از بررسی دیده می‌شود.</li>
+    <li><b>پایین ثابت:</b> «بررسی» تا جواب کامل نشده غیرفعال است؛ بعد به برگه‌ی بازخورد تبدیل می‌شود.</li>
+  </ol>
+
+  <div data-code="HTML">&lt;span class=&quot;cue-tag&quot;&gt;کلمه‌ی جدید&lt;/span&gt;
+&lt;p class=&quot;cloze&quot;&gt;My dog is &lt;span class=&quot;cloze__slot is-filled&quot;&gt;little&lt;/span&gt;.&lt;/p&gt;
+&lt;div class=&quot;pic-grid&quot;&gt;&lt;button class=&quot;pic-card is-selected&quot;&gt;…&lt;/button&gt;&lt;/div&gt;
+&lt;span class=&quot;hint-word is-open&quot;&gt;small&lt;span class=&quot;hint-pop&quot;&gt;کوچک&lt;small&gt;صفت&lt;/small&gt;&lt;/span&gt;&lt;/span&gt;
+&lt;div class=&quot;binary&quot;&gt;&lt;button class=&quot;option-card&quot;&gt;…&lt;/button&gt;&lt;button class=&quot;option-card&quot;&gt;…&lt;/button&gt;&lt;/div&gt;</div>
+  <div data-code="React Native">&lt;Exercise type=&quot;imageChoice&quot; cue=&quot;new&quot; prompt=&quot;تصویر درست را انتخاب کن&quot; /&gt;
+// type: imageChoice · translate · cloze · wordBank · match · listenSelect · trueFalse · typeAnswer · speak · dialogue</div>
+</section>
+
+<section class="doc-page" data-page="answer-states" data-group="تجربه‌ی یادگیری" data-icon="◐" data-title="چرخه‌ی پاسخ">
+  <div class="doc-eyebrow">تجربه‌ی یادگیری</div>
+  <h1 class="text-h1">چرخه‌ی پاسخ</h1>
+  <p class="doc-lead">از انتخاب تا نتیجه: هر کنترل جواب چه حالت‌هایی دارد، کی «بررسی» فعال می‌شود و بازخورد چطور بدون رنگ، صدا یا حرکت هم فهمیده می‌شود.</p>
+  <h2>چرخه</h2>
+  <div class="flow"><div class="flow__step"><b>آماده</b><small>«بررسی» غیرفعال</small></div><span class="flow__arrow">←</span><div class="flow__step"><b>انتخاب</b><small>گزینه نارنجی؛ «بررسی» فعال</small></div><span class="flow__arrow">←</span><div class="flow__step"><b>بررسی</b><small>صدای کوتاه؛ کنترل‌ها قفل</small></div><span class="flow__arrow">←</span><div class="flow__step"><b>نتیجه</b><small>درست · دقت کن · غلط</small></div><span class="flow__arrow">←</span><div class="flow__step is-optional"><b>توضیح</b><small>برگه‌ی پایین، اختیاری</small></div><span class="flow__arrow">←</span><div class="flow__step"><b>ادامه</b><small>سؤال بعد</small></div></div>
+  <h2>حالت‌های گزینه</h2>
+  <p>حالت هیچ‌وقت فقط با رنگ گفته نمی‌شود: انتخاب‌شده لبه‌ی نارنجی دارد، درست آیکون تیک و غلط آیکون ضربدر، و بازخورد همیشه متن دارد.</p>
+  <div class="stage cols-2"><div><div class="state-label">پیش‌فرض</div><button class="option-card "><span class="option-card__label" dir="ltr">the family</span></button></div><div><div class="state-label">انتخاب‌شده <code>.is-selected</code></div><button class="option-card is-selected"><span class="option-card__label" dir="ltr">the family</span></button></div><div><div class="state-label">درست <code>.is-correct</code></div><button class="option-card is-correct"><span class="option-card__label" dir="ltr">the family</span><img src="../assets/icons/check.svg" alt="" width="22" height="22"></button></div><div><div class="state-label">غلط <code>.is-incorrect</code></div><button class="option-card is-incorrect"><span class="option-card__label" dir="ltr">the father</span><img src="../assets/icons/cross.svg" alt="" width="22" height="22"></button></div></div>
+  <h2>چندانتخابی</h2>
+  <p>تعداد خواسته‌شده در دستور و کنار گزینه‌ها دیده می‌شود. «بررسی» فقط وقتی فعال است که تعداد کامل شود؛ هر انتخاب با ضربه‌ی دوباره برمی‌گردد.</p>
+  <div class="stage cols-3"><div><div class="state-label">هیچ</div><span class="select-count"><span class="select-count__dots"><i></i><i></i></span>۰ از ۲ انتخاب شد</span><div style="margin-top:var(--space-12)"><button class="btn btn--block" disabled><span class="btn__label">بررسی</span></button></div></div><div><div class="state-label">یکی</div><span class="select-count"><span class="select-count__dots"><i class="on"></i><i></i></span>۱ از ۲ انتخاب شد</span><div style="margin-top:var(--space-12)"><button class="btn btn--block" disabled><span class="btn__label">بررسی</span></button></div></div><div><div class="state-label">آماده</div><span class="select-count is-ready"><span class="select-count__dots"><i class="on"></i><i class="on"></i></span>۲ از ۲ انتخاب شد</span><div style="margin-top:var(--space-12)"><button class="btn btn--block"><span class="btn__label">بررسی</span></button></div></div></div>
+  <h2>جفت‌ها</h2>
+  <p>یکی از هر ستون. جفت درست همان لحظه می‌پرد و کم‌رنگ سر جایش می‌ماند؛ جفت غلط می‌لرزد و بدون جریمه برمی‌گردد. امتحان کنید:</p>
+  <div class="stage stack" id="match-demo">
+    <div class="row" style="justify-content:space-between"><b>جفت‌ها را پیدا کن</b><span class="text-body-sub text-tertiary" id="match-status" aria-live="polite">۰ از ۵ جفت</span></div>
+    <div class="match-grid"><div class="match-col"><div class="match-col__title">فارسی</div><button class="match-tile" data-pair="a">سلام</button><button class="match-tile" data-pair="b">چای</button><button class="match-tile" data-pair="c">کتاب</button><button class="match-tile" data-pair="d">خانه</button><button class="match-tile" data-pair="e">دوست</button></div><div class="match-col"><div class="match-col__title">انگلیسی</div><button class="match-tile" lang="en" data-pair="c">book</button><button class="match-tile" lang="en" data-pair="e">friend</button><button class="match-tile" lang="en" data-pair="a">hello</button><button class="match-tile" lang="en" data-pair="b">tea</button><button class="match-tile" lang="en" data-pair="d">home</button></div></div>
+    <button class="btn btn--secondary btn--sm" id="match-reset" style="justify-self:start"><span class="btn__label">از اول</span></button>
+  </div>
+  <div class="stage cols-3" style="margin-top:var(--space-16)"><div><div class="state-label">پیش‌فرض</div><button class="match-tile " lang="en">tea</button></div><div><div class="state-label">در انتظار جفت <code>.is-selected</code></div><button class="match-tile is-selected" lang="en">tea</button></div><div><div class="state-label">جفت درست <code>.is-matched</code></div><button class="match-tile is-matched" lang="en">tea</button></div><div><div class="state-label">تمام‌شده <code>.is-done</code></div><button class="match-tile is-done" lang="en">tea</button></div><div><div class="state-label">جفت غلط <code>.is-mismatch</code></div><button class="match-tile is-mismatch" lang="en">tea</button></div></div>
+  <h2>بانک کلمه</h2>
+  <ol class="rules">
+    <li>هر کلمه هویت خودش را دارد؛ دو «<span dir="ltr">the</span>» دو دکمه‌ی جدا هستند و جای خالی هر کدام سر جای خودش می‌ماند.</li>
+    <li>زدن روی کلمه‌ی خط جواب، آن را به جای اصلی‌اش برمی‌گرداند. با صفحه‌کلید: <kbd>Tab</kbd> برای حرکت، <kbd>Enter</kbd> برای جابه‌جایی.</li>
+    <li>بعد از «بررسی» کلمه‌های اشتباه در خط جواب علامت می‌خورند.</li>
+  </ol>
+  <h2>صدا و میکروفون</h2>
+  <div class="table-wrap"><table class="ttable"><thead><tr><th>حالت</th><th>نشانه</th><th>رفتار</th></tr></thead><tbody><tr><td>آماده</td><td>بلندگو ثابت</td><td>با یک ضربه پخش؛ دکمه‌ی آهسته کنار آن</td></tr><tr><td>در حال پخش</td><td>موج متحرک</td><td>ضربه‌ی دوباره از اول پخش می‌کند؛ با «کاهش حرکت» موج ثابت</td></tr><tr><td>در حال ضبط</td><td>دکمه‌ی آبی با موج زنده</td><td>ضربه‌ی دوم ارسال می‌کند؛ متن «برای ارسال بزن»</td></tr><tr><td>در حال پردازش</td><td>چرخنده روی دکمه</td><td>کنترل‌ها قفل؛ بیشتر از ۳ ثانیه پیام «کمی صبر کن»</td></tr><tr><td>در دسترس نیست</td><td>میکروفون خط‌خورده</td><td>متن «میکروفون در دسترس نیست» + راه تایپ یا رد کردن</td></tr></tbody></table></div>
+  <h2>قواعد</h2>
+  <ol class="rules">
+    <li>«بررسی» تا وقتی جواب کامل نیست غیرفعال است؛ بعد از بررسی همه‌ی کنترل‌های جواب قفل می‌شوند.</li>
+    <li>نتیجه آن‌قدر می‌ماند که خوانده شود؛ خودکار رد نمی‌شود.</li>
+    <li>متن تایپ‌شده با خطا پاک نمی‌شود.</li>
+    <li>تغییر وضعیت برای صفحه‌خوان اعلام می‌شود (<code>aria-live="polite"</code>).</li>
+  </ol>
+
+  <div data-code="HTML">&lt;div class=&quot;match-grid&quot;&gt;
+  &lt;div class=&quot;match-col&quot;&gt;&lt;button class=&quot;match-tile is-selected&quot;&gt;چای&lt;/button&gt;&lt;/div&gt;
+  &lt;div class=&quot;match-col&quot;&gt;&lt;button class=&quot;match-tile is-matched&quot; lang=&quot;en&quot;&gt;tea&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;span class=&quot;select-count is-ready&quot;&gt;&lt;span class=&quot;select-count__dots&quot;&gt;&lt;i class=&quot;on&quot;&gt;&lt;/i&gt;&lt;i class=&quot;on&quot;&gt;&lt;/i&gt;&lt;/span&gt;۲ از ۲ انتخاب شد&lt;/span&gt;</div>
+  <div data-code="React Native">&lt;MatchPairs pairs={[{ fa: 'چای', en: 'tea' }, …]} onComplete={next} /&gt;
+&lt;SelectCount selected={2} required={2} /&gt;</div>
+</section>
+
+<section class="doc-page" data-page="gamification" data-group="تجربه‌ی یادگیری" data-icon="★" data-title="بازی‌وارسازی">
+  <div class="doc-eyebrow">تجربه‌ی یادگیری</div>
+  <h1 class="text-h1">بازی‌وارسازی</h1>
+  <p class="doc-lead">سازوکارهای انگیزشی فانگلیش، این‌که هر کدام چه پیامی می‌دهند و کجا ظاهر می‌شوند. قاعده‌ی اصلی: «الان چه کنم» داخل تمرین، «چرا برگردم» بین فعالیت‌ها.</p>
+  <h2>سازوکارها و معنایشان</h2>
+  <p>هر سازوکار یک پیام دارد. آن‌ها را با هم قاطی نمی‌کنیم: امتیاز یعنی فعالیت، دقت یعنی کیفیت جواب، و سطح مهارت فقط از آزمون‌ها می‌آید.</p>
+  <div class="table-wrap"><table class="ttable"><thead><tr><th>سازوکار</th><th>چه می‌گوید</th><th>فایده</th><th>خطر</th><th>قاعده‌ی فانگلیش</th></tr></thead><tbody><tr><td>نوار درس و گره‌ی مسیر</td><td>کجای کار هستم، قدم بعد کجاست</td><td>جهت روشن</td><td>قفل بی‌توضیح</td><td>شرط باز شدن همیشه نوشته شود</td></tr><tr><td>امتیاز (<span dir="ltr">XP</span>)</td><td>چقدر فعالیت کردم</td><td>پاداش فوری</td><td>جای یادگیری را بگیرد</td><td>هیچ‌وقت به‌عنوان «سطح مهارت» نشان داده نشود</td></tr><tr><td>دقت و زمان</td><td>کیفیت و سرعت جواب</td><td>سه عدد جدا، سه معنی جدا</td><td>سرعت، عجله را تشویق کند</td><td>زمان فقط گزارش؛ امتیاز سرعت نداریم</td></tr><tr><td>زنجیره‌ی روزانه و یخ</td><td>پیوستگی، تعهد، محافظت</td><td>عادت را دیده‌پذیر می‌کند</td><td>ترس از دست دادن</td><td>متن مثبت؛ یخ با توضیح ساده و بدون فشار خرید</td></tr><tr><td>الماس و صندوقچه</td><td>جایزه و موجودی</td><td>نقطه‌ی عطف ملموس</td><td>هزینه‌ی مبهم</td><td>قیمت و موجودی کنار هر خرید</td></tr><tr><td>مأموریت روزانه</td><td>هدف شخصی کوتاه</td><td>قدم کوچک و مشخص</td><td>شلوغی اعلان</td><td>حداکثر سه مأموریت؛ پیشرفت روی خود کارت</td></tr><tr><td>لیگ و دوستان</td><td>رتبه یا همکاری</td><td>انگیزه‌ی اجتماعی</td><td>مقایسه‌ی آزاردهنده</td><td>اختیاری؛ همکاری قبل از رقابت</td></tr><tr><td>زنجیره‌ی جواب (<span dir="ltr">combo</span>)</td><td>شتاب داخل درس</td><td>لذت ادامه دادن</td><td>حواس‌پرتی وسط تمرین</td><td>برچسب کوچک بالای نوار؛ درس را متوقف نمی‌کند</td></tr><tr><td>هدف روزانه</td><td>تعهد کوچک</td><td>قدم بعد را مشخص می‌کند</td><td>فشار بعد از روز از دست رفته</td><td>بعد از اولین موفقیت پیشنهاد شود، نه قبل از آن</td></tr></tbody></table></div>
+  <h2>داخل درس: زنجیره‌ی جواب</h2>
+  <p>از دومین جواب درست پشت سر هم، برچسب کوچکی بالای نوار درس می‌آید و با هر جواب درست می‌پرد. یک جواب غلط آن را بی‌صدا برمی‌دارد.</p>
+  <div class="stage stack"><div class="lesson-top"><span class="combo" id="combo-label"><img src="../assets/icons/streak.svg" alt="" width="16" height="16"> <span id="combo-n">زنجیره‌ی ۲ تایی</span></span><div class="row" style="gap:var(--space-12)"><button class="icon-btn" aria-label="بستن"><img src="../assets/icons/close.svg" alt="" width="24" height="24"></button><div class="progress" style="flex:1"><div class="progress__fill" id="combo-fill" style="--value:40%"></div></div><span class="stat-chip stat-chip--heart"><img src="../assets/icons/heart.svg" alt="" width="20" height="20"> ۵</span></div></div><button class="btn btn--secondary btn--sm" id="combo-btn" style="justify-self:start"><span class="btn__label">جواب درست بعدی</span></button></div>
+  <h2>پایان درس</h2>
+  <p>سه عدد جدا، هر کدام با برچسب و آیکون خودش، که پشت سر هم ظاهر می‌شوند. دکمه از همان اول فعال است؛ لازم نیست کاربر منتظر حرکت بماند.</p>
+  <div class="cols-2">
+    <div class="stage stack" style="justify-items:center;text-align:center">
+      <span class="burst is-on" id="win-burst" aria-hidden="true"><img src="../assets/characters/poses/fan-celebrate.svg" alt="" width="120" height="120"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <h2 class="text-h2" style="margin:0;color:var(--color-text-brand-strong)">درس تمام شد!</h2>
+      <p class="text-body-sub text-secondary" style="margin:0">اولین درس را با موفقیت تمام کردی.</p>
+      <div style="width:100%"><div class="metric-row is-in" id="metric-row"><div class="metric-tile"><span class="metric-tile__label">امتیاز</span><span class="metric-tile__value"><img src="../assets/icons/xp.svg" alt="" width="20" height="20"> ۲۳</span></div><div class="metric-tile metric-tile--accuracy"><span class="metric-tile__label">دقت</span><span class="metric-tile__value"><img src="../assets/icons/target.svg" alt="" width="20" height="20"> ۹۳٪</span></div><div class="metric-tile metric-tile--time"><span class="metric-tile__label">زمان</span><span class="metric-tile__value"><img src="../assets/icons/timer.svg" alt="" width="20" height="20"> ۲:۴۹</span></div></div></div>
+      <button class="btn btn--block"><span class="btn__label">دریافت امتیاز</span></button>
+      <button class="btn btn--ghost btn--sm" data-replay="metric-row:is-in" onclick="var b=document.getElementById('win-burst');b.classList.remove('is-on');void b.offsetWidth;b.classList.add('is-on')"><span class="btn__label">پخش دوباره</span></button>
+    </div>
+    <div class="stage stack milestone">
+      <img src="../assets/icons/streak.svg" alt="" width="72" height="72">
+      <span class="milestone__num">۵</span>
+      <b class="text-h3">زنجیره‌ات پنج روزه شد</b>
+      <p class="text-body-sub text-secondary" style="margin:0">فردا هم یک درس کوتاه کافی است.</p>
+      <div class="day-tracker"><div class="day-tracker__day">ش<span class="day-dot day-dot--done"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></div><div class="day-tracker__day">ی<span class="day-dot day-dot--done"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></div><div class="day-tracker__day">د<span class="day-dot day-dot--done"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></div><div class="day-tracker__day">س<span class="day-dot day-dot--done"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></div><div class="day-tracker__day">چ<span class="day-dot day-dot--done"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></div><div class="day-tracker__day">پ<span class="day-dot day-dot--empty"></span></div><div class="day-tracker__day">ج<span class="day-dot day-dot--empty"></span></div></div>
+      <button class="btn btn--block"><span class="btn__label">ادامه</span></button>
+    </div>
+  </div>
+  <h2>هدف روزانه</h2>
+  <p>بعد از اولین موفقیت پیشنهاد می‌شود، با گزینه‌های کوچک و جایزه‌ی صریح؛ همیشه «حالا نه» دارد.</p>
+  <div class="stage stack" style="max-width:420px">
+    <div class="question-prompt"><img class="question-prompt__char" src="../assets/characters/poses/fan-happy.svg" alt="فان"><div class="speech-bubble"><span>بیا یک هدف کوچک بگذاریم!</span></div></div>
+    <button class="option-card"><span class="option-card__label">۳ روز</span><span class="option-card__meta">۳۰ الماس</span></button>
+    <button class="option-card is-selected"><span class="option-card__label">۷ روز</span><span class="option-card__meta">۷۰ الماس</span></button>
+    <button class="option-card"><span class="option-card__label">۱۴ روز</span><span class="option-card__meta">۱۵۰ الماس</span></button>
+    <button class="btn btn--block"><span class="btn__label">ثبت هدف</span></button>
+    <button class="btn btn--ghost btn--block"><span class="btn__label">حالا نه</span></button>
+  </div>
+  <h2>انگیزه‌ی سالم</h2>
+  <ol class="rules">
+    <li><b>اول موفقیت، بعد درخواست.</b> هدف، ثبت‌نام و اعلان بعد از اولین درس تمام‌شده پیشنهاد می‌شوند؛ هر صفحه فقط یک درخواست.</li>
+    <li><b>بدون سرزنش.</b> بعد از روز از دست رفته: «خوش برگشتی!» و یک قدم کوچک؛ نه شمارش معکوس و نه تهدید.</li>
+    <li><b>هزینه‌ها تحت‌اللفظی.</b> قیمت، موجودی و مدت پیشنهاد کنار دکمه.</li>
+    <li><b>امتیاز ≠ تسلط.</b> امتیاز، زنجیره و رتبه هیچ‌وقت جای سطح مهارت نمی‌نشینند.</li>
+    <li><b>رقابت اختیاری.</b> لیگ قابل خاموش شدن است؛ مأموریت دوستانه قبل از رتبه‌بندی معرفی می‌شود.</li>
+  </ol>
+
+  <div data-code="HTML">&lt;span class=&quot;combo is-bump&quot;&gt;&lt;img src=&quot;assets/icons/streak.svg&quot; alt=&quot;&quot;&gt; زنجیره‌ی ۳ تایی&lt;/span&gt;
+&lt;div class=&quot;metric-row is-in&quot;&gt;
+  &lt;div class=&quot;metric-tile&quot;&gt;&lt;span class=&quot;metric-tile__label&quot;&gt;امتیاز&lt;/span&gt;&lt;span class=&quot;metric-tile__value&quot;&gt;۲۳&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;metric-tile metric-tile--accuracy&quot;&gt;…&lt;/div&gt;
+  &lt;div class=&quot;metric-tile metric-tile--time&quot;&gt;…&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;milestone&quot;&gt;&lt;span class=&quot;milestone__num&quot;&gt;۵&lt;/span&gt;&lt;b&gt;زنجیره‌ات پنج روزه شد&lt;/b&gt;&lt;/div&gt;</div>
+  <div data-code="React Native">&lt;LessonResult xp={23} accuracy={0.93} seconds={169} onClaim={claim} /&gt;
+&lt;ComboLabel count={3} /&gt;</div>
+</section>
+
+<section class="doc-page" data-page="character-states" data-group="تجربه‌ی یادگیری" data-icon="☺" data-title="حالت‌ها و فضای شخصیت">
+  <div class="doc-eyebrow">تجربه‌ی یادگیری</div>
+  <h1 class="text-h1">حالت‌ها و فضای شخصیت</h1>
+  <p class="doc-lead">هر شخصیت شش حالت دارد که به لحظه‌های درس گره خورده‌اند، و چند صحنه‌ی ساده که می‌گویند کجا هستیم. شخصیت توجه را به اقدام بعدی می‌برد و هیچ‌وقت جای متن را نمی‌گیرد.</p>
+  <h2>ماتریس حالت‌ها</h2>
+  <p>هر حالت یک کار، یک شدت و یک جمله‌ی نمونه دارد. شدت حرکت و رنگ با اهمیت لحظه بالا می‌رود: بیشتر لحظه‌ها «کم» هستند و «زیاد» فقط برای پایان درس و رکورد.</p>
+  <div class="table-wrap"><table class="ttable expr-table"><thead><tr><th>حالت</th><th>فان</th><th>واژه</th><th>آوا</th><th>گپ</th><th>کجا</th><th>شدت</th><th>نمونه‌ی جمله</th></tr></thead><tbody><tr><td><b>راهنما</b><br><code>neutral</code></td><td class="expr-cell"><img src="../assets/characters/poses/fan-neutral.svg" alt="فان، راهنما" width="64" height="64"></td><td class="expr-cell"><img src="../assets/characters/poses/bean-neutral.svg" alt="واژه، راهنما" width="64" height="64"></td><td class="expr-cell"><img src="../assets/characters/poses/bloom-neutral.svg" alt="آوا، راهنما" width="64" height="64"></td><td class="expr-cell"><img src="../assets/characters/poses/peak-neutral.svg" alt="گپ، راهنما" width="64" height="64"></td><td>شروع تمرین، توضیح</td><td>کم</td><td>بیا این یکی را با هم ببینیم.</td></tr><tr><td><b>فکر</b><br><code>thinking</code></td><td class="expr-cell"><img src="../assets/characters/poses/fan-thinking.svg" alt="فان، فکر" width="64" height="64"></td><td class="expr-cell"><img src="../assets/characters/poses/bean-thinking.svg" alt="واژه، فکر" width="64" height="64"></td><td class="expr-cell"><img src="../assets/characters/poses/bloom-thinking.svg" alt="آوا، فکر" width="64" height="64"></td><td class="expr-cell"><img src="../assets/characters/poses/peak-thinking.svg" alt="گپ، فکر" width="64" height="64"></td><td>سؤال سخت، تمرین جدید</td><td>کم</td><td>اوم… این کلمه را قبلاً دیده‌ایم؟</td></tr><tr><td><b>تشویق</b><br><code>happy</code></td><td class="expr-cell"><img src="../assets/characters/poses/fan-happy.svg" alt="فان، تشویق" width="64" height="64"></td><td class="expr-cell"><img src="../assets/characters/poses/bean-happy.svg" alt="واژه، تشویق" width="64" height="64"></td><td class="expr-cell"><img src="../assets/characters/poses/bloom-happy.svg" alt="آوا، تشویق" width="64" height="64"></td><td class="expr-cell"><img src="../assets/characters/poses/peak-happy.svg" alt="گپ، تشویق" width="64" height="64"></td><td>جواب درست، هدف کوچک</td><td>متوسط</td><td>آفرین! همین‌طور ادامه بده.</td></tr><tr><td><b>دوباره</b><br><code>oops</code></td><td class="expr-cell"><img src="../assets/characters/poses/fan-oops.svg" alt="فان، دوباره" width="64" height="64"></td><td class="expr-cell"><img src="../assets/characters/poses/bean-oops.svg" alt="واژه، دوباره" width="64" height="64"></td><td class="expr-cell"><img src="../assets/characters/poses/bloom-oops.svg" alt="آوا، دوباره" width="64" height="64"></td><td class="expr-cell"><img src="../assets/characters/poses/peak-oops.svg" alt="گپ، دوباره" width="64" height="64"></td><td>جواب غلط، شکست چالش</td><td>کم</td><td>اشکال نداره، با هم درستش می‌کنیم.</td></tr><tr><td><b>جشن</b><br><code>celebrate</code></td><td class="expr-cell"><img src="../assets/characters/poses/fan-celebrate.svg" alt="فان، جشن" width="64" height="64"></td><td class="expr-cell"><img src="../assets/characters/poses/bean-celebrate.svg" alt="واژه، جشن" width="64" height="64"></td><td class="expr-cell"><img src="../assets/characters/poses/bloom-celebrate.svg" alt="آوا، جشن" width="64" height="64"></td><td class="expr-cell"><img src="../assets/characters/poses/peak-celebrate.svg" alt="گپ، جشن" width="64" height="64"></td><td>پایان درس، رکورد، زنجیره</td><td>زیاد</td><td>هفت روز پشت سر هم!</td></tr><tr><td><b>منتظر</b><br><code>sleepy</code></td><td class="expr-cell"><img src="../assets/characters/poses/fan-sleepy.svg" alt="فان، منتظر" width="64" height="64"></td><td class="expr-cell"><img src="../assets/characters/poses/bean-sleepy.svg" alt="واژه، منتظر" width="64" height="64"></td><td class="expr-cell"><img src="../assets/characters/poses/bloom-sleepy.svg" alt="آوا، منتظر" width="64" height="64"></td><td class="expr-cell"><img src="../assets/characters/poses/peak-sleepy.svg" alt="گپ، منتظر" width="64" height="64"></td><td>یادآوری، برگشت بعد از غیبت</td><td>کم</td><td>خوش برگشتی! یک درس کوتاه؟</td></tr></tbody></table></div>
+  <h2>نقش‌ها</h2>
+  <div class="table-wrap"><table class="ttable"><thead><tr><th>نقش</th><th>فضا</th><th>حالت‌ها</th><th>قاعده</th></tr></thead><tbody><tr><td>راهنما و همراه عادت</td><td>سطح خالی، حباب گفتگو، شیء زنجیره</td><td>راهنما، تشویق</td><td>نگاه شخصیت به سمت اقدام بعدی است</td></tr><tr><td>هم‌صحبت</td><td>حباب درس، تماس، کافه</td><td>گوش دادن، صحبت، واکنش</td><td>نوبت فعلی با برچسب و کنترل مشخص است، نه فقط با چهره</td></tr><tr><td>میزبان یا راوی</td><td>استودیو، میکروفون، داستان</td><td>دقیق، پرحرف</td><td>جزئیات صحنه از کنترل‌ها دور است</td></tr><tr><td>مربی</td><td>صفحه‌ی چالش</td><td>فکر، مطمئن، غافلگیر</td><td>نتیجه با متن و وضعیت گفته می‌شود؛ چهره فقط شخصیت می‌دهد</td></tr><tr><td>جشن‌گیر</td><td>پایان درس، جام، زنجیره</td><td>جشن</td><td>جشن از عدد پیشرفت جداست</td></tr><tr><td>یار بازگشت</td><td>توضیح خطا، دوباره، نتیجه‌ی آزمون</td><td>دوباره، منتظر</td><td>یک قدم عملی بعدی؛ کاربر مسئول حال شخصیت نیست</td></tr></tbody></table></div>
+  <h2>فضا و صحنه</h2>
+  <p>صحنه فقط وقتی اضافه می‌شود که فهم را بهتر کند: کجا هستیم و با چه کسی حرف می‌زنیم. پس‌زمینه‌ها رنگ‌های روشن توکن‌ها هستند، با یک کف ساده و حداکثر دو شیء از آیکون‌های خود فانگلیش.</p>
+  <div class="cols-3"><figure class="stack" style="margin:0"><div class="scene scene--guide"><span class="badge scene__label">راهنما · خانه</span><img class="scene__prop" src="../assets/icons/streak.svg" alt="" width="40" height="40" style="top:44px;inset-inline-end:24px"><img class="scene__char" src="../assets/characters/poses/fan-happy.svg" alt=""></div><figcaption class="text-body-sub text-secondary">فضای خالی و روشن؛ فقط شیء مربوط به پیام (اینجا زنجیره).</figcaption></figure><figure class="stack" style="margin:0"><div class="scene scene--talk"><span class="badge scene__label">گفتگو · کافه</span><img class="scene__prop" src="../assets/icons/coffee.svg" alt="" width="40" height="40" style="top:48px;inset-inline-end:28px"><img class="scene__prop" src="../assets/icons/talk.svg" alt="" width="36" height="36" style="top:40px;inset-inline-start:30px"><img class="scene__char" src="../assets/characters/poses/peak-neutral.svg" alt=""></div><figcaption class="text-body-sub text-secondary">هم‌صحبت روبه‌روی کاربر؛ حباب‌ها جای اصلی صفحه را دارند.</figcaption></figure><figure class="stack" style="margin:0"><div class="scene scene--studio"><span class="badge scene__label">شنیدن · استودیو</span><img class="scene__prop" src="../assets/icons/headphones.svg" alt="" width="40" height="40" style="top:46px;inset-inline-end:26px"><img class="scene__prop" src="../assets/icons/mic.svg" alt="" width="34" height="34" style="top:52px;inset-inline-start:32px"><img class="scene__char" src="../assets/characters/poses/bloom-happy.svg" alt=""></div><figcaption class="text-body-sub text-secondary">میزبان شنیداری؛ صحنه هدف تمرین را می‌گوید.</figcaption></figure><figure class="stack" style="margin:0"><div class="scene scene--win"><span class="badge scene__label">جشن · پایان درس</span><img class="scene__prop" src="../assets/icons/celebrate.svg" alt="" width="36" height="36" style="top:46px;inset-inline-end:30px"><img class="scene__prop" src="../assets/icons/xp.svg" alt="" width="32" height="32" style="top:58px;inset-inline-start:34px"><img class="scene__char" src="../assets/characters/poses/bean-celebrate.svg" alt=""></div><figcaption class="text-body-sub text-secondary">رنگ گرم و ذره‌های جشن؛ فقط برای لحظه‌های واقعی پیشرفت.</figcaption></figure><figure class="stack" style="margin:0"><div class="scene scene--retry"><span class="badge scene__label">دوباره · خطا</span><img class="scene__char" src="../assets/characters/poses/peak-oops.svg" alt=""></div><figcaption class="text-body-sub text-secondary">صحنه‌ی ساده و خنثی؛ تمرکز روی جواب درست و دکمه.</figcaption></figure><figure class="stack" style="margin:0"><div class="scene scene--guide"><span class="badge scene__label">برگشت · یادآوری</span><img class="scene__prop" src="../assets/icons/moon.svg" alt="" width="36" height="36" style="top:44px;inset-inline-end:28px"><img class="scene__char" src="../assets/characters/poses/fan-sleepy.svg" alt=""></div><figcaption class="text-body-sub text-secondary">آرام و بی‌سرزنش؛ پیشنهاد یک قدم کوچک.</figcaption></figure></div>
+  <h2>قواعد</h2>
+  <ol class="rules">
+    <li>شخصیت هیچ‌وقت روی کنترل‌ها، دستور یا جواب نمی‌افتد و ضربه را نمی‌گیرد.</li>
+    <li>هر چیزی که شخصیت می‌گوید، به‌صورت متن هم در دسترس است؛ تصویر شخصیت <code>alt=""</code> می‌گیرد مگر خودش محتوا باشد.</li>
+    <li>چهره‌ی ناراحت فقط با جمله‌ی حمایتی؛ هرگز «فان ناراحت شد چون تمرین نکردی».</li>
+    <li>هر مهارت شخصیت خودش را دارد: فان راهنما، واژه کلمه‌ی جدید، آوا شنیدن و تلفظ، گپ گفتگو و لحظه‌های «اوپس».</li>
+    <li>حرکت‌های شخصیت با «کاهش حرکت» به یک ژست ثابت تبدیل می‌شوند.</li>
+  </ol>
+
+  <div data-code="HTML">&lt;img src=&quot;assets/characters/poses/fan-celebrate.svg&quot; alt=&quot;&quot;&gt;
+&lt;div class=&quot;scene scene--studio&quot;&gt;&lt;img class=&quot;scene__char&quot; src=&quot;assets/characters/poses/bloom-happy.svg&quot; alt=&quot;&quot;&gt;&lt;/div&gt;</div>
+  <div data-code="React Native">&lt;Character name=&quot;bloom&quot; pose=&quot;happy&quot; animated /&gt;
+// pose: neutral · thinking · happy · oops · celebrate · sleepy</div>
+</section>
+
+<section class="doc-page" data-page="design-behavior" data-group="تجربه‌ی یادگیری" data-icon="⇄" data-title="رفتار طراحی">
+  <div class="doc-eyebrow">تجربه‌ی یادگیری</div>
+  <h1 class="text-h1">رفتار طراحی</h1>
+  <p class="doc-lead">قواعدی که بین صفحه‌ها اجرا می‌شوند: ترتیب تصمیم‌ها، کی برگه و کی صفحه‌ی کامل، چطور دشواری اعلام می‌شود و کاربر از هر گیر کردنی چطور ادامه می‌دهد.</p>
+  <h2>یک تصمیم در هر صفحه</h2>
+  <p>جواب دادن، جایزه گرفتن، هدف گذاشتن و پیشنهاد خرید چهار تصمیم جدا هستند و هر کدام صفحه‌ی خودش را دارد. ترتیب بعد از درس:</p>
+  <div class="flow"><div class="flow__step"><b>نتیجه‌ی درس</b><small>امتیاز، دقت، زمان</small></div><span class="flow__arrow">←</span><div class="flow__step is-optional"><b>زنجیره</b><small>فقط اگر تغییر کرد</small></div><span class="flow__arrow">←</span><div class="flow__step is-optional"><b>مأموریت</b><small>پیشرفت روی کارت</small></div><span class="flow__arrow">←</span><div class="flow__step is-optional"><b>پیشنهاد</b><small>یکی، با «حالا نه»</small></div><span class="flow__arrow">←</span><div class="flow__step"><b>مسیر</b><small>گره‌ی بعد فعال</small></div></div>
+  <p class="text-body-sub text-tertiary">مرحله‌های خط‌چین فقط وقتی نشان داده می‌شوند که چیزی برای گفتن داشته باشند.</p>
+  <h2>اول ارزش، بعد درخواست</h2>
+  <p>کاربر جدید اول یک درس را تمام می‌کند و بعد از او چیزی خواسته می‌شود. هر درخواست می‌گوید چرا مفید است و رد کردنش بی‌هزینه است.</p>
+  <div class="flow"><div class="flow__step"><b>اولین درس</b><small>بدون ثبت‌نام</small></div><span class="flow__arrow">←</span><div class="flow__step"><b>نتیجه</b><small>اولین موفقیت</small></div><span class="flow__arrow">←</span><div class="flow__step is-optional"><b>هدف روزانه</b><small>پیشنهاد کوچک</small></div><span class="flow__arrow">←</span><div class="flow__step is-optional"><b>ساخت حساب</b><small>برای نگه داشتن پیشرفت</small></div><span class="flow__arrow">←</span><div class="flow__step is-optional"><b>اعلان</b><small>با توضیح فایده</small></div></div>
+  <h2>سطح‌ها و لایه‌ها</h2>
+  <div class="table-wrap"><table class="ttable"><thead><tr><th>سطح</th><th>کی</th><th>زمینه‌ی قبلی</th><th>بستن</th></tr></thead><tbody><tr><td>برگه‌ی بازخورد</td><td>بعد از «بررسی»</td><td>سؤال دیده می‌شود</td><td>با دکمه‌ی «ادامه»</td></tr><tr><td>برگه‌ی پایین</td><td>توضیح جواب، اشتراک، راهنما، انتخاب دوره</td><td>پشت پرده‌ی تیره دیده می‌شود</td><td>ضربدر، کشیدن به پایین، زدن روی پرده</td></tr><tr><td>پنجره‌ی تأیید</td><td>کار مخرب یا خروج از درس</td><td>پشت پرده</td><td>دو دکمه‌ی صریح؛ دکمه‌ی امن اول</td></tr><tr><td>صفحه‌ی کامل</td><td>تغییر مرحله: پایان درس، جشن، تماس</td><td>جایگزین می‌شود</td><td>دکمه‌ی اصلی یا بستن در همان جای همیشگی</td></tr><tr><td>راهنمای کلمه</td><td>زدن روی کلمه‌ی نقطه‌چین</td><td>سؤال سر جایش</td><td>زدن بیرون یا روی کلمه‌ی دیگر</td></tr></tbody></table></div>
+  <h2>اعلام دشواری</h2>
+  <div class="cols-2">
+    <div class="stage stack"><span class="cue-tag cue-tag--hard"><img src="../assets/icons/challenge.svg" alt="" width="16" height="16"> تمرین سخت</span><b>این جمله را بدون راهنما ترجمه کن</b><p class="text-body-sub text-secondary" style="margin:0">برچسب انتظار را عوض می‌کند؛ قضاوتی درباره‌ی کاربر نمی‌کند.</p></div>
+    <div class="stage stack"><div class="question-prompt"><img class="question-prompt__char" src="../assets/characters/poses/bean-celebrate.svg" alt="واژه"><div class="speech-bubble"><span>آماده‌ی حالت سخت هستی؟ بزن بریم!</span></div></div><p class="text-body-sub text-secondary" style="margin:0">قبل از بخش سخت، شخصیت با یک جمله خبر می‌دهد و بعد سؤال شروع می‌شود.</p></div>
+  </div>
+  <h2>راه‌های ادامه</h2>
+  <div class="table-wrap"><table class="ttable"><thead><tr><th>گیر کردن</th><th>راه ادامه</th></tr></thead><tbody><tr><td>صدا را نفهمید</td><td>پخش دوباره، پخش آهسته</td></tr><tr><td>کلمه را نمی‌داند</td><td>زدن روی کلمه برای معنی (بدون جریمه در درس‌های عادی)</td></tr><tr><td>نمی‌تواند صحبت کند</td><td>«الان نمی‌توانم صحبت کنم» — تمرین‌های گفتاری ۱۵ دقیقه کنار می‌روند</td></tr><tr><td>جواب غلط داد</td><td>توضیح کوتاه، و همان سؤال آخر درس دوباره می‌آید</td></tr><tr><td>قلب‌ها تمام شد</td><td>تمرین مرور برای پر کردن قلب؛ خرید فقط یکی از گزینه‌ها</td></tr><tr><td>از درس بیرون می‌رود</td><td>پنجره‌ی تأیید با پیشرفت فعلی: «اگر الان بروی، پیشرفت این درس ذخیره نمی‌شود.»</td></tr></tbody></table></div>
+  <h2>جای ثابت کنترل‌ها</h2>
+  <ol class="rules">
+    <li>دکمه‌ی اصلی همیشه پایین صفحه و تمام‌عرض است؛ بستن همیشه بالا سمت راست.</li>
+    <li>هر صفحه فقط یک دکمه‌ی اصلی دارد؛ گزینه‌ی دوم متنی (<code>btn--ghost</code>) است.</li>
+    <li>چیدمان با تغییر حالت جابه‌جا نمی‌شود: برگه‌ی بازخورد روی دکمه می‌نشیند، نه زیر آن.</li>
+    <li>رنگ‌های درس و واحد فقط زمینه را می‌گویند؛ نارنجی برند فقط فعال و فوکوس، سبز و قرمز فقط درست و غلط.</li>
+  </ol>
+  <h2>فهرست دسترس‌پذیری</h2>
+  <ol class="rules">
+    <li>هر حالت بدون رنگ، صدا و حرکت هم فهمیده می‌شود (آیکون + متن).</li>
+    <li>هدف لمسی حداقل ۴۴ در ۴۴؛ در عرض ۳۲۰ پیکسل هم متن نمی‌شکند.</li>
+    <li>صدای بازخورد جدا از صدای درس خاموش می‌شود؛ صدای درس محتواست.</li>
+    <li>هر حرکتی که لازم است (کشیدن، نگه داشتن) جایگزین ضربه‌ای دارد.</li>
+    <li>هر صفحه با صفحه‌خوان در راست‌به‌چپ و چپ‌به‌راست امتحان می‌شود.</li>
+  </ol>
+
+</section>
+
 <section class="doc-page" data-page="pattern-question" data-group="الگوها" data-icon="؟" data-title="صفحه‌ی سؤال">
   <div class="doc-eyebrow">الگوها</div>
   <h1 class="text-h1">صفحه‌ی سؤال</h1>
@@ -1663,6 +1969,7 @@ cd mobile &amp;&amp; npx tsc --noEmit                    # بررسی تایپ �
   <h2>۹. پیشرفت تا امروز</h2>
   <p class="text-body-sub text-secondary">هر مرحله یک commit روی <code>main</code> است؛ تازه‌ترین بالا. از کیت‌های فیگما تصویرسازی، پرچم، تصاویر لیگ و آثار دولینگو وارد نشده؛ همه‌ی عناصر به سبک فانگلیش (نارنجی برند، پیدا، راست‌به‌چپ، گوشه‌ی ۱۲، لبه‌ی عمق) و با آیکون‌های خودمان ساخته شده‌اند.</p>
   <div class="table-wrap"><table class="ttable"><thead><tr><th>مرحله</th><th>چه اضافه شد</th></tr></thead><tbody>
+    <tr><td>تجربه‌ی یادگیری</td><td>بررسی مودبورد دولینگو (۲۵۸ صفحه): صفحه‌های لحن و نوشتار، انواع سؤال (۱۰ قالب)، چرخه‌ی پاسخ با نمونه‌ی زنده‌ی جفت‌ها، بازی‌وارسازی، حالت‌ها و فضای شخصیت، رفتار طراحی؛ توالی‌های حرکت؛ کامپوننت‌های نشانه، کلمه با معنی، جای خالی، جفت‌ها، شمارنده‌ی انتخاب، کاشی تصویر، نوبت گفتگو، زنجیره‌ی جواب، کاشی‌های نتیجه و نقطه‌ی عطف زنجیره</td></tr>
     <tr><td>کیت بخش ۲</td><td>سوییچ، چک‌باکس، ردیف فهرست، آکاردئون، متن چندخطی، منوی کشویی، آیکون و چشم در فیلد، پنجره‌ی تأیید، برگه‌ی پایین، تقویم زنجیره، گزینه‌ی صوتی، دکمه‌های رنگی و فقط‌آیکون؛ الگوهای تنظیمات و فرم‌های حساب؛ ۷ آیکون خطی تازه</td></tr>
     <tr><td>حرکت و وزن</td><td>فشار ۱۸۰ میلی‌ثانیه، پر شدن ۳۲۰ با ease-out، تپش گره‌ی فعال؛ تیترها و دکمه‌ها با وزن ۸۰۰</td></tr>
     <tr><td>رنگ درس‌ها</td><td>رنگ جدا برای هر نوع درس؛ پالت موضوع <code>color.lesson.*</code></td></tr>
@@ -2026,6 +2333,42 @@ if (play) {
 $$('[data-toggle-rec]').forEach((b) => b.addEventListener('click', () => { const on = b.classList.toggle('is-recording'); b.setAttribute('aria-busy', on); }));
 
 $('#m-fill-btn')?.addEventListener('click', () => { const f = $('#m-fill'); const v = (parseInt(f.style.getPropertyValue('--value')) + 20) % 120; f.style.setProperty('--value', v + '%'); });
+// ── Learning experience: pair matching demo ──
+(() => {
+  const root = $('#match-demo'); if (!root) return;
+  const status = $('#match-status');
+  const toFa = (n) => String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
+  let pick = null, done = 0;
+  const tiles = $$('.match-tile', root);
+  const update = () => { status.textContent = `${toFa(done)} از ${toFa(5)} جفت`; };
+  tiles.forEach((t) => t.addEventListener('click', () => {
+    if (t.classList.contains('is-done')) return;
+    if (!pick || pick.parentElement === t.parentElement) { if (pick) pick.classList.remove('is-selected'); pick = t; t.classList.add('is-selected'); return; }
+    const a = pick, b = t; pick = null;
+    a.classList.remove('is-selected');
+    if (a.dataset.pair === b.dataset.pair) {
+      [a, b].forEach((x) => { x.classList.add('is-matched'); setTimeout(() => { x.classList.remove('is-matched'); x.classList.add('is-done'); x.disabled = true; }, 450); });
+      done++; update(); sounds.play('correct');
+    } else {
+      [a, b].forEach((x) => { x.classList.add('is-mismatch'); setTimeout(() => x.classList.remove('is-mismatch'), 450); });
+      sounds.play('incorrect');
+    }
+  }));
+  $('#match-reset').addEventListener('click', () => { tiles.forEach((x) => { x.className = 'match-tile'; x.disabled = false; }); pick = null; done = 0; update(); });
+})();
+// ── Learning experience: combo label ──
+(() => {
+  const b = $('#combo-btn'); if (!b) return;
+  const toFa = (n) => String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
+  let n = 2, v = 40;
+  b.addEventListener('click', () => {
+    n = n >= 9 ? 2 : n + 1; v = n === 2 ? 40 : Math.min(100, v + 10);
+    $('#combo-n').textContent = `زنجیره‌ی ${toFa(n)} تایی`;
+    $('#combo-fill').style.setProperty('--value', v + '%');
+    const l = $('#combo-label'); l.classList.remove('is-bump'); void l.offsetWidth; l.classList.add('is-bump');
+  });
+})();
+
 </script>
 </body>
 </html>
