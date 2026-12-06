@@ -65,8 +65,20 @@ python3 design-system/scripts/build-preview.py   # rebuild the single-file page
 | Feedback / lesson footer | correct·warning·incorrect | `.feedback-sheet--correct/--warning/--incorrect`, `.lesson-footer.is-*` | `<LessonFooter state="correct·warning·incorrect" />` |
 | Lesson tooltip | arrow up·down·none; locked | `.tooltip .tooltip--down .tooltip--no-arrow .is-locked` | `<LessonTooltip arrow="up·down·none" locked />` |
 | Path node | locked·active (+ring)·complete·gold; 6 kinds, each with its own colour (`level-node.kind.*`); subject colour from `color.lesson.*` (all ≥3:1 with the white glyph); 4 unit themes. Precedence: subject > unit theme > kind | `.level-node .kind-* .lesson-* .theme-* .is-locked .is-gold .level-ring` | `<LevelNode state kind color theme progress />` |
+| Button (more) | tones blue·purple·pink (lesson palette) and neutral («انصراف»); icon-only square `btn--icon` (needs a label) | `.btn--blue .btn--purple .btn--pink .btn--neutral .btn--icon` | `<Button tone="blue" />`, `<Button iconOnly iconLeft="plus" label="افزودن" />` |
+| Input (more) | leading icon, password eye, neutral helper text, label | `.field__icon .field__toggle .field-msg--help .field-label` | `<Input icon="mail" revealable helper />` |
+| Textarea | all input states, from 120 high, counter | `.field--area .field__counter` | `<TextArea maxLength showCount error helper />` |
+| Select | input skin + chevron; default·filled·icon·label·error·disabled·open (menu) | `.select .field--select .select__menu` | `<Select options value onChange />` |
+| Switch | on (orange)·off·disabled; applies at once | `.switch` (+ `role="switch"`) | `<Switch value onValueChange />` |
+| Checkbox | empty·checked (orange + tick)·error·disabled | `.checkbox .checkbox__box` | `<Checkbox checked onChange label />` |
+| List row | lead icon; end chevron·tick·switch·value·delete; selected·danger·disabled; groups with a title | `.list .list__title .list-row .is-selected .is-danger` | `<ListGroup><ListRow /></ListGroup>` |
+| Accordion (FAQ) | closed·open (orange border) | `<details class="accordion">` | `<Accordion question answer />` |
+| Modal | default·destructive (red confirm)·with picture; cancel = secondary neutral | `.scrim .modal .modal__actions` | `<Modal visible title message tone />` |
+| Bottom sheet | handle, title, close/meta, one primary action; avatar picker, hearts refill, course switch | `.bottom-sheet .avatar-picker .hearts-row .course-switch` | `<BottomSheet visible title onClose />` |
+| Streak calendar | week starts Saturday, Persian digits; streak·today·future | `.calendar .calendar__day.is-streak/.is-today/.is-future` | `<StreakCalendar startWeekday days streakDays today />` |
+| Audio option | default·playing·selected·correct·incorrect·disabled; pairs with word cards | `.option-card.audio-option .is-playing` | `<AudioOption state playing />` |
 
-Every other component (option card, progress, stats, tab bar, word chips, quests, chests …) has its own sidebar page with a live demo, token table, HTML and RN code.
+Every other component (option card, progress, stats, tab bar, word chips, quests, chests …) and the patterns (settings screen, account forms) has its own sidebar page with a live demo, token table, HTML and RN code.
 
 ## 5. Assets (icons, illustrations, characters)
 
@@ -109,3 +121,19 @@ Every other component (option card, progress, stats, tab bar, word chips, quests
 - [ ] Design-system page updated: demo of every state, token table, HTML + RN code.
 - [ ] RN catalog shows every state; `npx tsc --noEmit` passes.
 - [ ] `build-preview.py` run; page checked at phone (420px) and desktop widths with no console errors.
+
+## 9. Progress log
+
+What the design system holds today, newest first. Each step is a commit on `main`.
+
+| Step | What was added |
+|---|---|
+| Section 2 kit | Switch, checkbox, list rows, FAQ accordion, textarea, select, field icon / password eye / helper, modal, bottom sheet (avatar, hearts, course switch), streak calendar, audio option, lesson-colour and neutral buttons, icon-only buttons; patterns «صفحه‌ی تنظیمات» and «فرم‌های حساب»; 7 new line icons (chevron, chevronDown, chevronUp, eye, eyeOff, mail, edit) |
+| Motion & weight | Press 180ms, unlock / progress fill 320ms ease-out, active node pulse (1.6s, 1 → 1.05, off with Reduce Motion); headings and button labels 800 |
+| Lesson colours | A colour per lesson kind; subject palette `color.lesson.*` (9 colours, all ≥3:1 with white) |
+| Inputs & buttons | 12px corners, orange focus border; this guide; screenshots moved to `docs/screenshots/` |
+| Feedback & sign-in | Brand-coloured active buttons, tooltip arrows (up / down / none), warning feedback, phone-prefix and OTP inputs, social sign-in, icons instead of emoji |
+| One page per component | Buttons: 3 sizes × 3 variants × 4 tones × 4 states; Duolingo-style inputs; every element its own sidebar page |
+| Foundations | Tokens (primitives → semantic → components), Peyda font, sounds, React Native library, characters (Bean, Bloom, Fan, Peak), icon set, mood board |
+
+Not imported from the Figma kits: third-party illustrations, flags, planet/league art and Duolingo artwork. Elements are rebuilt in Funglish style (orange brand, Peyda, RTL, 12px corners, depth edges) with original icons.

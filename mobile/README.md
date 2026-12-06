@@ -42,8 +42,8 @@ npm run tokens       # after editing design-system/tokens/*.json
 
 | Figma component | Code | Notes |
 |---|---|---|
-| Button | `Button` | `variant` primary · secondary · ghost; `tone` default · error · warning · success; `size` sm · md · lg; `loading`, `active`, `disabled`; `iconLeft` / `iconRight` (physical sides); `tint` |
-| Icons, Volume | `Icon`, `IconButton`, `SoundToggle` | original artwork, 65 icons: the Figma-kit shapes, illustrations that replace emoji (faces, family, food, transport, books, celebrate …), `alert`, and the Google / Apple marks for social sign-in |
+| Button | `Button` | `variant` primary · secondary · ghost; `tone` default · error · warning · success · blue · purple · pink · neutral; `size` sm · md · lg; `loading`, `active`, `disabled`; `iconLeft` / `iconRight` (physical sides); `iconOnly` (square, label is spoken); `tint` |
+| Icons, Volume | `Icon`, `IconButton`, `SoundToggle` | original artwork, 72 icons: the Figma-kit shapes, illustrations that replace emoji (faces, family, food, transport, books, celebrate …), `alert`, and the Google / Apple marks for social sign-in; line icons chevron · chevronDown · chevronUp · eye · eyeOff · mail · edit for forms and lists |
 | Header Counter | `StatChip` | streak, xp, heart, gem, inactive |
 | Context Bar (Map/Lesson/Prize/Popup/Headline) | `ContextBar` | one component, five arrangements |
 | Progress Bar (0–100%, with text) | `ProgressBar` | animated (320ms ease-out, `progressBar.fillDuration/fillEasing`), highlight stripe, RTL fill |
@@ -68,6 +68,17 @@ npm run tokens       # after editing design-system/tokens/*.json
 | Header (Padding true/false), HR | `ScreenHeader` (`inset`), `Divider` (`label`) | |
 | Input (Duolingo-style login field) | `Input` | default · focus · filled · `actionLabel` (e.g. «فراموش کردی؟») · `error` + message · `disabled`; `latin` for English; `prefix` (country / area code, e.g. "+98", split by a vertical line) |
 | OTP code | `OtpInput` | row of square cells, LTR; empty · focus · filled · `error` · `disabled`; SMS autofill and paste; `onComplete` |
+| Input extras | `Input` | `icon` (leading, e.g. 'mail') · `revealable` (password eye) · `helper` (neutral text) |
+| Textarea | `TextArea` | input states, min 120 high, `maxLength` + `showCount`, `error`, `helper`, `icon` |
+| Select | `Select` | input skin + chevron; `options`, `value`, `onChange`, `icon`, `label`, `error`, `disabled`; menu under the field |
+| Switch | `Switch` | on (brand orange) · off · `disabled`; thumb slides to the end side |
+| Checkbox | `Checkbox` | empty · checked (orange + white tick) · `error` · `disabled`; `label` |
+| List row | `ListRow`, `ListGroup` | `icon`/`leading`, `description`, `value`, `end` chevron · check · delete · none · any node (Switch); `selected`, `danger`, `disabled` |
+| FAQ | `Accordion` | closed · open (orange border), `defaultOpen` |
+| Confirm dialog | `Modal` | `title`, `message`, `media`, `confirmLabel`, `cancelLabel`, `tone` default · error |
+| Bottom sheet | `BottomSheet` | handle, `title`, close or `meta`, children; tap the scrim to close |
+| Streak calendar | `StreakCalendar` | week from Saturday, Persian digits; streak · today · future; `onPrev` / `onNext` |
+| Audio option | `AudioOption` | default · selected · correct · incorrect · `disabled`; `playing` moves the wave (off with Reduce Motion) |
 | Social sign-in | `Button variant="secondary" iconLeft="google" \| "apple" \| "phone"` | brand marks keep their own colours |
 | (web) Badge | `Badge` | |
 

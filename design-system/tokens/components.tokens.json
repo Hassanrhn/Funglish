@@ -187,6 +187,63 @@
       "$type": "duration",
       "$value": "{duration.press}",
       "$description": "Time for the face to drop onto its edge."
+    },
+    "blue": {
+      "solid": {
+        "$type": "color",
+        "$value": "{color.lesson.blue.base}"
+      },
+      "depth": {
+        "$type": "color",
+        "$value": "{color.lesson.blue.depth}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.lesson.blue.base}"
+      }
+    },
+    "purple": {
+      "solid": {
+        "$type": "color",
+        "$value": "{color.lesson.purple.base}"
+      },
+      "depth": {
+        "$type": "color",
+        "$value": "{color.lesson.purple.depth}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.lesson.purple.base}"
+      }
+    },
+    "pink": {
+      "solid": {
+        "$type": "color",
+        "$value": "{color.lesson.pink.base}"
+      },
+      "depth": {
+        "$type": "color",
+        "$value": "{color.lesson.pink.depth}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.lesson.pink.base}"
+      }
+    },
+    "neutral": {
+      "$description": "Neutral tone (dark text) for low-emphasis actions like «انصراف».",
+      "solid": {
+        "$type": "color",
+        "$value": "{color.bg.inverse}"
+      },
+      "depth": {
+        "$type": "color",
+        "$value": "{color.text.secondary}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.text.primary}"
+      }
     }
   },
   "option-card": {
@@ -987,6 +1044,396 @@
     "subtitle-text": {
       "$type": "color",
       "$value": "{color.text.secondary}"
+    }
+  },
+  "switch": {
+    "$description": "On/off toggle. Off = grey track, on = brand orange. The thumb slides toward the end side.",
+    "track-width": {
+      "$type": "dimension",
+      "$value": "52px"
+    },
+    "track-height": {
+      "$type": "dimension",
+      "$value": "32px"
+    },
+    "thumb-size": {
+      "$type": "dimension",
+      "$value": "24px"
+    },
+    "thumb-inset": {
+      "$type": "dimension",
+      "$value": "{space.4}"
+    },
+    "track-off": {
+      "$type": "color",
+      "$value": "{color.border.strong}"
+    },
+    "track-on": {
+      "$type": "color",
+      "$value": "{color.brand.primary}"
+    },
+    "thumb": {
+      "$type": "color",
+      "$value": "{color.bg.surface}"
+    },
+    "disabled-track": {
+      "$type": "color",
+      "$value": "{color.bg.disabled}"
+    },
+    "duration": {
+      "$type": "duration",
+      "$value": "{duration.fast}"
+    }
+  },
+  "checkbox": {
+    "$description": "Square checkbox (12px family: 6px corners at 24px). Checked = brand orange with a white tick.",
+    "size": {
+      "$type": "dimension",
+      "$value": "24px"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.sm}"
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.default}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.border.strong}"
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "{color.bg.surface}"
+    },
+    "checked-bg": {
+      "$type": "color",
+      "$value": "{color.brand.primary}"
+    },
+    "checked-depth": {
+      "$type": "color",
+      "$value": "{color.brand.primary-depth}"
+    },
+    "error-border": {
+      "$type": "color",
+      "$value": "{color.feedback.incorrect}"
+    },
+    "disabled-bg": {
+      "$type": "color",
+      "$value": "{color.bg.disabled}"
+    },
+    "label-typography": {
+      "$type": "typography",
+      "$value": "{typography.body-sub}"
+    }
+  },
+  "list-row": {
+    "$description": "Settings / navigation row: leading icon or flag, title (+ description), trailing chevron, tick, switch, value or delete.",
+    "min-height": {
+      "$type": "dimension",
+      "$value": "56px"
+    },
+    "padding-x": {
+      "$type": "dimension",
+      "$value": "{space.16}"
+    },
+    "padding-y": {
+      "$type": "dimension",
+      "$value": "{space.12}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.12}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.md}"
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.default}"
+    },
+    "depth": {
+      "$type": "dimension",
+      "$value": "{depth.sm}"
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "{color.bg.surface}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.border.default}"
+    },
+    "title": {
+      "$type": "color",
+      "$value": "{color.text.primary}"
+    },
+    "description": {
+      "$type": "color",
+      "$value": "{color.text.tertiary}"
+    },
+    "value": {
+      "$type": "color",
+      "$value": "{color.text.tertiary}"
+    },
+    "chevron": {
+      "$type": "color",
+      "$value": "{color.text.disabled}"
+    },
+    "check": {
+      "$type": "color",
+      "$value": "{color.text.brand}"
+    },
+    "danger": {
+      "$type": "color",
+      "$value": "{color.text.incorrect}"
+    },
+    "selected-bg": {
+      "$type": "color",
+      "$value": "{color.brand.primary-soft}"
+    },
+    "selected-border": {
+      "$type": "color",
+      "$value": "{color.border.brand}"
+    },
+    "selected-text": {
+      "$type": "color",
+      "$value": "{color.text.brand}"
+    },
+    "group-gap": {
+      "$type": "dimension",
+      "$value": "{space.8}"
+    },
+    "group-title": {
+      "$type": "color",
+      "$value": "{color.text.tertiary}"
+    },
+    "group-title-typography": {
+      "$type": "typography",
+      "$value": "{typography.label}"
+    },
+    "title-typography": {
+      "$type": "typography",
+      "$value": "{typography.body}"
+    },
+    "description-typography": {
+      "$type": "typography",
+      "$value": "{typography.caption-1}"
+    }
+  },
+  "accordion": {
+    "$description": "FAQ item: question row + chevron; open shows the answer below. Uses list-row surface.",
+    "answer": {
+      "$type": "color",
+      "$value": "{color.text.secondary}"
+    },
+    "answer-typography": {
+      "$type": "typography",
+      "$value": "{typography.body-sub}"
+    },
+    "duration": {
+      "$type": "duration",
+      "$value": "{duration.base}"
+    }
+  },
+  "textarea": {
+    "$description": "Multi-line input: same skin and states as input; grows from min-height; optional counter.",
+    "min-height": {
+      "$type": "dimension",
+      "$value": "120px"
+    },
+    "padding-y": {
+      "$type": "dimension",
+      "$value": "{space.12}"
+    },
+    "counter": {
+      "$type": "color",
+      "$value": "{color.text.disabled}"
+    },
+    "helper": {
+      "$type": "color",
+      "$value": "{color.text.tertiary}"
+    }
+  },
+  "select": {
+    "$description": "Dropdown field: input skin with a trailing chevron; open state = focus border + chevron up.",
+    "chevron": {
+      "$type": "color",
+      "$value": "{color.text.disabled}"
+    },
+    "menu-bg": {
+      "$type": "color",
+      "$value": "{color.bg.surface}"
+    },
+    "menu-border": {
+      "$type": "color",
+      "$value": "{color.border.default}"
+    },
+    "menu-radius": {
+      "$type": "dimension",
+      "$value": "{radius.md}"
+    },
+    "menu-depth": {
+      "$type": "dimension",
+      "$value": "{depth.md}"
+    }
+  },
+  "modal": {
+    "$description": "Centred dialog over a scrim: title, body, two buttons side by side (cancel = secondary neutral, confirm = primary or error).",
+    "max-width": {
+      "$type": "dimension",
+      "$value": "340px"
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.24}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.16}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.lg}"
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "{color.bg.surface}"
+    },
+    "scrim": {
+      "$type": "color",
+      "$value": "{color.bg.scrim}"
+    },
+    "title": {
+      "$type": "color",
+      "$value": "{color.text.primary}"
+    },
+    "body": {
+      "$type": "color",
+      "$value": "{color.text.secondary}"
+    },
+    "title-typography": {
+      "$type": "typography",
+      "$value": "{typography.h3}"
+    },
+    "body-typography": {
+      "$type": "typography",
+      "$value": "{typography.body-sub}"
+    }
+  },
+  "bottom-sheet": {
+    "$description": "Sheet rising from the bottom over a scrim: handle, title, close button, content, primary action.",
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.xl}"
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.20}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.16}"
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "{color.bg.surface}"
+    },
+    "scrim": {
+      "$type": "color",
+      "$value": "{color.bg.scrim}"
+    },
+    "handle": {
+      "$type": "color",
+      "$value": "{color.border.strong}"
+    },
+    "handle-width": {
+      "$type": "dimension",
+      "$value": "40px"
+    },
+    "handle-height": {
+      "$type": "dimension",
+      "$value": "{space.4}"
+    },
+    "title": {
+      "$type": "color",
+      "$value": "{color.text.primary}"
+    },
+    "title-typography": {
+      "$type": "typography",
+      "$value": "{typography.h3}"
+    }
+  },
+  "calendar": {
+    "$description": "Streak calendar: month header with arrows, weekday row, day cells; streak days are filled amber with a flame.",
+    "cell-size": {
+      "$type": "dimension",
+      "$value": "36px"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.4}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.full}"
+    },
+    "day-bg": {
+      "$type": "color",
+      "$value": "{color.bg.subtle}"
+    },
+    "day-text": {
+      "$type": "color",
+      "$value": "{color.text.secondary}"
+    },
+    "weekday": {
+      "$type": "color",
+      "$value": "{color.text.tertiary}"
+    },
+    "streak-bg": {
+      "$type": "color",
+      "$value": "{color.gamification.streak-subtle}"
+    },
+    "streak-border": {
+      "$type": "color",
+      "$value": "{color.gamification.streak}"
+    },
+    "today-border": {
+      "$type": "color",
+      "$value": "{color.border.brand}"
+    },
+    "muted-text": {
+      "$type": "color",
+      "$value": "{color.text.disabled}"
+    },
+    "title-typography": {
+      "$type": "typography",
+      "$value": "{typography.subheading}"
+    }
+  },
+  "audio-option": {
+    "$description": "Listening answer: speaker + waveform tile. States follow option-card: default, selected, correct, incorrect, disabled.",
+    "height": {
+      "$type": "dimension",
+      "$value": "52px"
+    },
+    "bar-width": {
+      "$type": "dimension",
+      "$value": "3px"
+    },
+    "bar-gap": {
+      "$type": "dimension",
+      "$value": "2px"
+    },
+    "wave": {
+      "$type": "color",
+      "$value": "{color.brand.primary}"
+    },
+    "wave-idle": {
+      "$type": "color",
+      "$value": "{color.border.strong}"
     }
   }
 }

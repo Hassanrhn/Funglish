@@ -7,6 +7,7 @@ import {
   IconButton, Input, OtpInput, LessonFooter, LessonTooltip, LevelNode, OptionCard, ProficiencyBars, ProgressBar, ProgressRing,
   QuestCard, QuestionPrompt, RecordButton, SectionHeader, SentenceBuilder, SoundToggle, StartBubble, StatCard, StatChip,
   ScreenHeader, StatGrid, TabBar, TabButton, Text, type LessonFooterState, type OptionState,
+  Accordion, AudioOption, BottomSheet, Checkbox, ListGroup, ListRow, Modal, Select, StreakCalendar, Switch, TextArea,
 } from '../components';
 import { Icon, iconNames } from '../icons/Icon';
 import { Character, characterNames } from '../characters/Character';
@@ -55,6 +56,14 @@ export function Catalog() {
   const [tab, setTab] = useState<(typeof TABS)[number]['key']>('home');
   const [goal, setGoal] = useState<string | null>(null);
   const [course, setCourse] = useState<'en-us' | 'en-gb'>('en-us');
+  const [push, setPush] = useState(true);
+  const [sfx, setSfx] = useState(false);
+  const [remember, setRemember] = useState(true);
+  const [msg, setMsg] = useState('');
+  const [dailyGoal, setDailyGoal] = useState<number | undefined>(10);
+  const [modal, setModal] = useState(false);
+  const [sheet, setSheet] = useState(false);
+  const [playing, setPlaying] = useState(false);
 
   const options = ['من هر صبح چای می‌نوشم.', 'من هر شب قهوه می‌نوشم.', 'او هر صبح چای می‌خورد.'];
   const optionState = (i: number): OptionState => (!checked ? (picked === i ? 'selected' : 'default') : i === 0 ? 'correct' : picked === i ? 'incorrect' : 'default');
@@ -96,6 +105,10 @@ export function Catalog() {
               <Row>{(['default', 'error', 'warning', 'success'] as const).map((t) => <Button key={t} label={TONE_FA[t]} variant={v} tone={t} size="sm" block={false} />)}</Row>
             </View>
           ))}
+          <Text variant="label" color={color.text.tertiary}>رنگ‌های موضوع و خنثی</Text>
+          <Row>{(['blue', 'purple', 'pink', 'neutral'] as const).map((t) => <Button key={t} label="ادامه" tone={t} size="sm" block={false} />)}</Row>
+          <Text variant="label" color={color.text.tertiary}>فقط آیکون</Text>
+          <Row><Button label="افزودن" iconLeft="plus" iconOnly size="sm" /><Button label="افزودن" iconLeft="plus" iconOnly /><Button label="پخش صدا" iconLeft="volume" iconOnly variant="secondary" size="lg" /></Row>
           <Row><IconButton icon="close" label="بستن" /><IconButton icon="back" label="بازگشت" /><IconButton icon="share" label="اشتراک" /><IconButton icon="report" label="گزارش" /><IconButton icon="settings" label="تنظیمات" /></Row>
           <Row><TabButton icon="talk" label="گفتگو" selected /><TabButton icon="talk" label="گفتگو" /><TabButton icon="mission" label="مأموریت" /><TabButton icon="chest" label="جایزه" /><TabButton icon="face" label="پروفایل" /></Row>
         </Section>
@@ -154,6 +167,51 @@ export function Catalog() {
               detailLatin={footer === 'incorrect'} />
           </View>
           {footer === 'idle' && <Button label="فعال کردن «بررسی»" variant="secondary" onPress={() => setFooter('ready')} />}
+        </Section>
+
+        <Section title="سوییچ و چک‌باکس">
+          <Row><Switch value={push} onValueChange={setPush} accessibilityLabel="اعلان‌ها" /><Switch value={false} disabled /><Switch value disabled /></Row>
+          <Checkbox checked={remember} onChange={setRemember} label="مرا به خاطر بسپار" />
+          <Checkbox checked={false} error label="قوانین را می‌پذیرم" />
+          <Checkbox checked disabled label="غیرفعال" />
+        </Section>
+
+        <Section title="ردیف فهرست و پرسش‌ها">
+          <ListGroup title="عمومی">
+            <ListRow title="پروفایل من" icon="profile" onPress={() => {}} />
+            <ListRow title="هدف روزانه" value="۱۰ دقیقه" onPress={() => {}} />
+            <ListRow title="تم روشن" end="check" selected />
+            <ListRow title="اعلان‌ها" description="خبرهای تازه‌ی برنامه" end={<Switch value={push} onValueChange={setPush} />} />
+            <ListRow title="جلوه‌های صوتی" description="صدای لمس و پاسخ" end={<Switch value={sfx} onValueChange={setSfx} />} />
+            <ListRow title="انگلیسی آمریکایی" icon="talk" end="delete" onDelete={() => {}} />
+            <ListRow title="خروج از حساب" danger onPress={() => {}} end="none" />
+          </ListGroup>
+          <Accordion question="فانگلیش چیست؟" answer="برنامه‌ی یادگیری انگلیسی برای فارسی‌زبان‌ها؛ با درس‌های کوتاه و تمرین گفتار و شنیدار." defaultOpen />
+          <Accordion question="بدون اینترنت هم کار می‌کند؟" answer="درس‌های دانلودشده بدون اینترنت هم باز می‌شوند." />
+        </Section>
+
+        <Section title="متن چندخطی، منوی کشویی، فیلد با آیکون">
+          <Input icon="mail" placeholder="ایمیل" latin keyboardType="email-address" />
+          <Input placeholder="رمز عبور" secureTextEntry revealable helper="دست‌کم ۸ نویسه، با عدد" />
+          <TextArea label="پیام" placeholder="برایمان بنویس…" value={msg} onChangeText={setMsg} maxLength={500} showCount />
+          <TextArea placeholder="برایمان بنویس…" error="دست‌کم ۲۰ نویسه بنویس" />
+          <Select placeholder="هدف روزانه را انتخاب کن" value={dailyGoal} onChange={setDailyGoal} icon="timer"
+            options={[5, 10, 15, 20].map((m) => ({ value: m, label: `${m} دقیقه در روز` }))} />
+        </Section>
+
+        <Section title="پنجره و برگه‌ی پایین" note="روی دکمه‌ها بزنید.">
+          <Row><Button label="پنجره‌ی تأیید" variant="secondary" block={false} onPress={() => setModal(true)} /><Button label="برگه‌ی پایین" variant="secondary" block={false} onPress={() => setSheet(true)} /></Row>
+          <Modal visible={modal} title="از درس خارج می‌شوی؟" message="پیشرفت این درس از دست می‌رود." cancelLabel="ادامه" confirmLabel="خروج" tone="error" onCancel={() => setModal(false)} onConfirm={() => setModal(false)} />
+          <BottomSheet visible={sheet} title="زنجیره" onClose={() => setSheet(false)}>
+            <StreakCalendar title="آذر ۱۴۰۵" startWeekday={3} days={30} streakDays={[4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]} today={16} />
+            <Button label="بستن" onPress={() => setSheet(false)} />
+          </BottomSheet>
+          <StreakCalendar title="آذر ۱۴۰۵" startWeekday={3} days={30} streakDays={[4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]} today={16} />
+        </Section>
+
+        <Section title="گزینه‌ی صوتی">
+          <AudioOption playing={playing} onPress={() => setPlaying((p) => !p)} />
+          <AudioOption state="selected" /><AudioOption state="correct" /><AudioOption state="incorrect" /><AudioOption disabled />
         </Section>
 
         <Section title="ضبط صدا">

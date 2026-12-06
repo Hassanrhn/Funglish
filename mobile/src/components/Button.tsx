@@ -8,7 +8,7 @@ import { Text } from './Text';
 const b = component.button;
 
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost';
-export type ButtonTone = 'default' | 'error' | 'warning' | 'success';
+export type ButtonTone = 'default' | 'error' | 'warning' | 'success' | 'blue' | 'purple' | 'pink' | 'neutral';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 export type ButtonProps = {
@@ -16,7 +16,8 @@ export type ButtonProps = {
   onPress?: () => void;
   /** primary = filled, secondary = white outlined, ghost = text only. */
   variant?: ButtonVariant;
-  /** default = brand orange, error = red, warning = orange-amber, success = green. */
+  /** default = brand orange, error = red, warning = orange-amber, success = green;
+   *  blue / purple / pink = lesson-subject colours, neutral = dark text (e.g. «انصراف»). */
   tone?: ButtonTone;
   size?: ButtonSize;
   /** Shows a spinner in place of the content (width is kept) and ignores presses. */
@@ -27,6 +28,8 @@ export type ButtonProps = {
   /** Icons on the visual left / right, whatever the text direction. */
   iconLeft?: IconName;
   iconRight?: IconName;
+  /** Icon-only square button (height × height); `label` stays as the spoken name. Uses iconLeft ?? iconRight. */
+  iconOnly?: boolean;
   /** Stretch to the container width (default). */
   block?: boolean;
   /** Overrides the face/edge/text colours, e.g. a white button on a coloured tooltip. */
@@ -37,7 +40,7 @@ export type ButtonProps = {
 
 export const Button = memo(function Button({
   label, onPress, variant = 'primary', tone = 'default', size = 'md', loading, active, disabled,
-  iconLeft, iconRight, block = true, tint, style, accessibilityHint,
+  iconLeft, iconRight, iconOnly, block = true, tint, style, accessibilityHint,
 }: ButtonProps) {
   const s = b[size];
   const t = b[tone];
@@ -68,13 +71,15 @@ export const Button = memo(function Button({
       borderColor={look.border}
       borderWidth={look.border ? b.borderWidth : 0}
       forcePressed={pressed}
-      style={[block && styles.block, style]}
-      faceStyle={[styles.face, { height: s.height - depth, paddingHorizontal: s.paddingX }]}
+      style={[block && !iconOnly && styles.block, iconOnly && { width: s.height }, style]}
+      faceStyle={[styles.face, { height: s.height - depth, paddingHorizontal: iconOnly ? 0 : s.paddingX }]}
     >
       <View style={[styles.row, { gap: s.gap }, loading && styles.hidden]}>
-        {iconLeft && <Icon name={iconLeft} size={s.iconSize} color={look.text} muted={off} />}
-        <Text style={s.typography} color={look.text} numberOfLines={1}>{label}</Text>
-        {iconRight && <Icon name={iconRight} size={s.iconSize} color={look.text} muted={off} />}
+        {iconOnly ? <Icon name={(iconLeft ?? iconRight)!} size={s.iconSize + 4} color={look.text} muted={off} /> : <>
+          {iconLeft && <Icon name={iconLeft} size={s.iconSize} color={look.text} muted={off} />}
+          <Text style={s.typography} color={look.text} numberOfLines={1}>{label}</Text>
+          {iconRight && <Icon name={iconRight} size={s.iconSize} color={look.text} muted={off} />}
+        </>}
       </View>
       {loading && <ActivityIndicator style={StyleSheet.absoluteFill} color={look.text} size={size === 'sm' ? 'small' : 'small'} />}
     </DepthPressable>

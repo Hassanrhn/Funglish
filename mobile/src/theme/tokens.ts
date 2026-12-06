@@ -592,7 +592,27 @@ export const tokens = {
       depth: "#B24C00",
       text: "#FFFFFF"
     },
-    pressDuration: 180
+    pressDuration: 180,
+    blue: {
+      solid: "#0887C3",
+      depth: "#05587F",
+      text: "#0887C3"
+    },
+    purple: {
+      solid: "#AF32FF",
+      depth: "#8900E1",
+      text: "#AF32FF"
+    },
+    pink: {
+      solid: "#E0409A",
+      depth: "#A3166B",
+      text: "#E0409A"
+    },
+    neutral: {
+      solid: "#1F1F1F",
+      depth: "#737373",
+      text: "#1F1F1F"
+    }
   },
   optionCard: {
     radius: 16,
@@ -876,6 +896,152 @@ export const tokens = {
     gap: 4,
     text: "#1F1F1F",
     subtitleText: "#737373"
+  },
+  switch: {
+    trackWidth: 52,
+    trackHeight: 32,
+    thumbSize: 24,
+    thumbInset: 4,
+    trackOff: "#D7D7D7",
+    trackOn: "#FF6D00",
+    thumb: "#FFFFFF",
+    disabledTrack: "#EBEBEB",
+    duration: 150
+  },
+  checkbox: {
+    size: 24,
+    radius: 8,
+    borderWidth: 2,
+    border: "#D7D7D7",
+    bg: "#FFFFFF",
+    checkedBg: "#FF6D00",
+    checkedDepth: "#B24C00",
+    errorBorder: "#FF4B4B",
+    disabledBg: "#EBEBEB",
+    labelTypography: {
+      fontFamily: "Peyda-Regular",
+      fontSize: 14,
+      lineHeight: 22
+    }
+  },
+  listRow: {
+    minHeight: 56,
+    paddingX: 16,
+    paddingY: 12,
+    gap: 12,
+    radius: 12,
+    borderWidth: 2,
+    depth: 2,
+    bg: "#FFFFFF",
+    border: "#EBEBEB",
+    title: "#1F1F1F",
+    description: "#9B9B9B",
+    value: "#9B9B9B",
+    chevron: "#AFAFAF",
+    check: "#FF6D00",
+    danger: "#D80000",
+    selectedBg: "#FFE7D4",
+    selectedBorder: "#FF6D00",
+    selectedText: "#FF6D00",
+    groupGap: 8,
+    groupTitle: "#9B9B9B",
+    groupTitleTypography: {
+      fontFamily: "Peyda-Bold",
+      fontSize: 14,
+      lineHeight: 20
+    },
+    titleTypography: {
+      fontFamily: "Peyda-Regular",
+      fontSize: 16,
+      lineHeight: 26
+    },
+    descriptionTypography: {
+      fontFamily: "Peyda-Regular",
+      fontSize: 12,
+      lineHeight: 19
+    }
+  },
+  accordion: {
+    answer: "#737373",
+    answerTypography: {
+      fontFamily: "Peyda-Regular",
+      fontSize: 14,
+      lineHeight: 22
+    },
+    duration: 250
+  },
+  textarea: {
+    minHeight: 120,
+    paddingY: 12,
+    counter: "#AFAFAF",
+    helper: "#9B9B9B"
+  },
+  select: {
+    chevron: "#AFAFAF",
+    menuBg: "#FFFFFF",
+    menuBorder: "#EBEBEB",
+    menuRadius: 12,
+    menuDepth: 4
+  },
+  modal: {
+    maxWidth: 340,
+    padding: 24,
+    gap: 16,
+    radius: 16,
+    bg: "#FFFFFF",
+    scrim: "#4B4B4B80",
+    title: "#1F1F1F",
+    body: "#737373",
+    titleTypography: {
+      fontFamily: "Peyda-Bold",
+      fontSize: 20,
+      lineHeight: 29
+    },
+    bodyTypography: {
+      fontFamily: "Peyda-Regular",
+      fontSize: 14,
+      lineHeight: 22
+    }
+  },
+  bottomSheet: {
+    radius: 24,
+    padding: 20,
+    gap: 16,
+    bg: "#FFFFFF",
+    scrim: "#4B4B4B80",
+    handle: "#D7D7D7",
+    handleWidth: 40,
+    handleHeight: 4,
+    title: "#1F1F1F",
+    titleTypography: {
+      fontFamily: "Peyda-Bold",
+      fontSize: 20,
+      lineHeight: 29
+    }
+  },
+  calendar: {
+    cellSize: 36,
+    gap: 4,
+    radius: 999,
+    dayBg: "#F7F7F7",
+    dayText: "#737373",
+    weekday: "#9B9B9B",
+    streakBg: "#FFEED5",
+    streakBorder: "#FF9600",
+    todayBorder: "#FF6D00",
+    mutedText: "#AFAFAF",
+    titleTypography: {
+      fontFamily: "Peyda-SemiBold",
+      fontSize: 18,
+      lineHeight: 29
+    }
+  },
+  audioOption: {
+    height: 52,
+    barWidth: 3,
+    barGap: 2,
+    wave: "#FF6D00",
+    waveIdle: "#D7D7D7"
   }
 } as const;
 

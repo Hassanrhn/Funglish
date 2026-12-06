@@ -39,6 +39,16 @@ export const component = {
   recordButton: tokens.recordButton,
   choiceTile: tokens.choiceTile,
   screenHeader: tokens.screenHeader,
+  switch: tokens.switch,
+  checkbox: tokens.checkbox,
+  listRow: tokens.listRow,
+  accordion: tokens.accordion,
+  textarea: tokens.textarea,
+  select: tokens.select,
+  modal: tokens.modal,
+  bottomSheet: tokens.bottomSheet,
+  calendar: tokens.calendar,
+  audioOption: tokens.audioOption,
 };
 
 export type TypographyVariant = keyof typeof tokens.typography;

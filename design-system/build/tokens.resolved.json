@@ -559,6 +559,18 @@
   "button.active.depth": "#B24C00",
   "button.active.text": "#FFFFFF",
   "button.press-duration": "180ms",
+  "button.blue.solid": "#0887C3",
+  "button.blue.depth": "#05587F",
+  "button.blue.text": "#0887C3",
+  "button.purple.solid": "#AF32FF",
+  "button.purple.depth": "#8900E1",
+  "button.purple.text": "#AF32FF",
+  "button.pink.solid": "#E0409A",
+  "button.pink.depth": "#A3166B",
+  "button.pink.text": "#E0409A",
+  "button.neutral.solid": "#1F1F1F",
+  "button.neutral.depth": "#737373",
+  "button.neutral.text": "#1F1F1F",
   "option-card.radius": "16px",
   "option-card.padding": "16px",
   "option-card.gap": "12px",
@@ -825,5 +837,185 @@
   "screen-header.inset": "16px",
   "screen-header.gap": "4px",
   "screen-header.text": "#1F1F1F",
-  "screen-header.subtitle-text": "#737373"
+  "screen-header.subtitle-text": "#737373",
+  "switch.track-width": "52px",
+  "switch.track-height": "32px",
+  "switch.thumb-size": "24px",
+  "switch.thumb-inset": "4px",
+  "switch.track-off": "#D7D7D7",
+  "switch.track-on": "#FF6D00",
+  "switch.thumb": "#FFFFFF",
+  "switch.disabled-track": "#EBEBEB",
+  "switch.duration": "150ms",
+  "checkbox.size": "24px",
+  "checkbox.radius": "8px",
+  "checkbox.border-width": "2px",
+  "checkbox.border": "#D7D7D7",
+  "checkbox.bg": "#FFFFFF",
+  "checkbox.checked-bg": "#FF6D00",
+  "checkbox.checked-depth": "#B24C00",
+  "checkbox.error-border": "#FF4B4B",
+  "checkbox.disabled-bg": "#EBEBEB",
+  "checkbox.label-typography": {
+    "fontFamily": [
+      "Peyda",
+      "Tahoma",
+      "system-ui",
+      "sans-serif"
+    ],
+    "fontSize": "14px",
+    "fontWeight": 400,
+    "lineHeight": 1.6
+  },
+  "list-row.min-height": "56px",
+  "list-row.padding-x": "16px",
+  "list-row.padding-y": "12px",
+  "list-row.gap": "12px",
+  "list-row.radius": "12px",
+  "list-row.border-width": "2px",
+  "list-row.depth": "2px",
+  "list-row.bg": "#FFFFFF",
+  "list-row.border": "#EBEBEB",
+  "list-row.title": "#1F1F1F",
+  "list-row.description": "#9B9B9B",
+  "list-row.value": "#9B9B9B",
+  "list-row.chevron": "#AFAFAF",
+  "list-row.check": "#FF6D00",
+  "list-row.danger": "#D80000",
+  "list-row.selected-bg": "#FFE7D4",
+  "list-row.selected-border": "#FF6D00",
+  "list-row.selected-text": "#FF6D00",
+  "list-row.group-gap": "8px",
+  "list-row.group-title": "#9B9B9B",
+  "list-row.group-title-typography": {
+    "fontFamily": [
+      "Peyda",
+      "Tahoma",
+      "system-ui",
+      "sans-serif"
+    ],
+    "fontSize": "14px",
+    "fontWeight": 700,
+    "lineHeight": 1.45
+  },
+  "list-row.title-typography": {
+    "fontFamily": [
+      "Peyda",
+      "Tahoma",
+      "system-ui",
+      "sans-serif"
+    ],
+    "fontSize": "16px",
+    "fontWeight": 400,
+    "lineHeight": 1.6
+  },
+  "list-row.description-typography": {
+    "fontFamily": [
+      "Peyda",
+      "Tahoma",
+      "system-ui",
+      "sans-serif"
+    ],
+    "fontSize": "12px",
+    "fontWeight": 400,
+    "lineHeight": 1.6
+  },
+  "accordion.answer": "#737373",
+  "accordion.answer-typography": {
+    "fontFamily": [
+      "Peyda",
+      "Tahoma",
+      "system-ui",
+      "sans-serif"
+    ],
+    "fontSize": "14px",
+    "fontWeight": 400,
+    "lineHeight": 1.6
+  },
+  "accordion.duration": "250ms",
+  "textarea.min-height": "120px",
+  "textarea.padding-y": "12px",
+  "textarea.counter": "#AFAFAF",
+  "textarea.helper": "#9B9B9B",
+  "select.chevron": "#AFAFAF",
+  "select.menu-bg": "#FFFFFF",
+  "select.menu-border": "#EBEBEB",
+  "select.menu-radius": "12px",
+  "select.menu-depth": "4px",
+  "modal.max-width": "340px",
+  "modal.padding": "24px",
+  "modal.gap": "16px",
+  "modal.radius": "16px",
+  "modal.bg": "#FFFFFF",
+  "modal.scrim": "#4B4B4B80",
+  "modal.title": "#1F1F1F",
+  "modal.body": "#737373",
+  "modal.title-typography": {
+    "fontFamily": [
+      "Peyda",
+      "Tahoma",
+      "system-ui",
+      "sans-serif"
+    ],
+    "fontSize": "20px",
+    "fontWeight": 700,
+    "lineHeight": 1.45
+  },
+  "modal.body-typography": {
+    "fontFamily": [
+      "Peyda",
+      "Tahoma",
+      "system-ui",
+      "sans-serif"
+    ],
+    "fontSize": "14px",
+    "fontWeight": 400,
+    "lineHeight": 1.6
+  },
+  "bottom-sheet.radius": "24px",
+  "bottom-sheet.padding": "20px",
+  "bottom-sheet.gap": "16px",
+  "bottom-sheet.bg": "#FFFFFF",
+  "bottom-sheet.scrim": "#4B4B4B80",
+  "bottom-sheet.handle": "#D7D7D7",
+  "bottom-sheet.handle-width": "40px",
+  "bottom-sheet.handle-height": "4px",
+  "bottom-sheet.title": "#1F1F1F",
+  "bottom-sheet.title-typography": {
+    "fontFamily": [
+      "Peyda",
+      "Tahoma",
+      "system-ui",
+      "sans-serif"
+    ],
+    "fontSize": "20px",
+    "fontWeight": 700,
+    "lineHeight": 1.45
+  },
+  "calendar.cell-size": "36px",
+  "calendar.gap": "4px",
+  "calendar.radius": "999px",
+  "calendar.day-bg": "#F7F7F7",
+  "calendar.day-text": "#737373",
+  "calendar.weekday": "#9B9B9B",
+  "calendar.streak-bg": "#FFEED5",
+  "calendar.streak-border": "#FF9600",
+  "calendar.today-border": "#FF6D00",
+  "calendar.muted-text": "#AFAFAF",
+  "calendar.title-typography": {
+    "fontFamily": [
+      "Peyda",
+      "Tahoma",
+      "system-ui",
+      "sans-serif"
+    ],
+    "fontSize": "18px",
+    "fontWeight": 600,
+    "lineHeight": 1.6
+  },
+  "audio-option.height": "52px",
+  "audio-option.bar-width": "3px",
+  "audio-option.bar-gap": "2px",
+  "audio-option.wave": "#FF6D00",
+  "audio-option.wave-idle": "#D7D7D7"
 }
