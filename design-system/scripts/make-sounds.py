@@ -32,9 +32,20 @@ bell = ((1, 1.0), (2, 0.5), (3, 0.18), (5.4, 0.06))
 soft = ((1, 1.0), (2, 0.15), (3, 0.08))
 hz = lambda n: 440 * 2 ** ((n - 69) / 12)   # MIDI note -> Hz
 
-# Correct: quick bright rising major sixth (G5 -> E6), bell timbre
-render('correct', 0.7, [(0.00, note(hz(79), 0.45, bell, decay=9)),
-                        (0.09, note(hz(88), 0.6, bell, decay=7))])
+# Correct: Funglish's own "pop-chime": a short upward water-drop glide, then a soft
+# marimba-like major-third dyad (A5 + C#6). Woody timbre and a pitch glide, so it
+# does not resemble any other app's two-note bell.
+def glide(f0, f1, dur, decay=22.0):
+    t = np.arange(int(SR * dur)) / SR
+    f = f0 * (f1 / f0) ** (t / dur)
+    phase = 2 * np.pi * np.cumsum(f) / SR
+    return np.sin(phase) * np.minimum(t / 0.002, 1) * np.exp(-decay * t)
+
+marimba = ((1, 1.0), (4, 0.28), (9.2, 0.06))
+render('correct', 0.62, [(0.00, glide(hz(69), hz(81), 0.09) * 0.55),
+                         (0.07, note(hz(81), 0.5, marimba, attack=0.002, decay=11)),
+                         (0.07, note(hz(85), 0.5, marimba, attack=0.002, decay=11) * 0.8),
+                         (0.16, note(hz(93), 0.35, marimba, attack=0.002, decay=14) * 0.35)])
 
 # Incorrect: soft, low, falling minor second-ish pair — clearly "no" without being harsh
 render('incorrect', 0.55, [(0.00, note(hz(55), 0.3, soft, attack=0.01, decay=10)),

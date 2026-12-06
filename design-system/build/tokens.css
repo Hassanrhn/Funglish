@@ -559,8 +559,8 @@
   --level-node-gold-bg: var(--color-reward-gold);
   --level-node-gold-depth: var(--color-reward-gold-depth);
   --level-node-icon: var(--color-text-on-brand);
-  --level-node-kind-lesson-bg: var(--color-lesson-orange-base);
-  --level-node-kind-lesson-depth: var(--color-lesson-orange-depth);
+  --level-node-kind-lesson-bg: var(--color-brand-primary);
+  --level-node-kind-lesson-depth: var(--color-brand-primary-depth);
   --level-node-kind-listening-bg: var(--color-lesson-blue-base);
   --level-node-kind-listening-depth: var(--color-lesson-blue-depth);
   --level-node-kind-speaking-bg: var(--color-lesson-purple-base);

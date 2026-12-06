@@ -759,8 +759,8 @@ export const tokens = {
     icon: "#FFFFFF",
     kind: {
       lesson: {
-        bg: "#D95D00",
-        depth: "#8C3C00"
+        bg: "#FF6D00",
+        depth: "#B24C00"
       },
       listening: {
         bg: "#0887C3",

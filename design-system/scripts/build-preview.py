@@ -22,6 +22,17 @@ html, n = re.subn(r'(<link rel="stylesheet" href="[^"]+">\s*)+', lambda m: f'<st
 assert n == 1, 'stylesheet links not found'
 html = html.replace('<script src="build/tokens.js"></script>', f'<script>\n{(D / "build/tokens.js").read_text()}</script>')
 
+# Sidebar: pre-render the navigation so it shows even where scripts don't run (the page script reuses it)
+import html as _h
+_pages = re.findall(r'<section class="doc-page" id="([^"]+)" data-page="[^"]+" data-group="([^"]+)"(?: data-icon="([^"]*)")?(?: data-icon-img="([^"]*)")?(?: data-icon="([^"]*)")? data-title="([^"]+)"', html)
+_groups = {}
+for pid, grp, icon, img, icon2, title in _pages:
+    mark = f'<img src="../assets/icons/{img}.svg" alt="" width="18" height="18">' if img else (icon or icon2)
+    _groups.setdefault(grp, []).append(f'<a class="doc-link" href="#{pid}" data-page="{pid}"><span class="doc-link__icon" aria-hidden="true">{mark}</span><span>{title}</span></a>')
+_nav = ''.join(f'<div class="doc-group"><div class="doc-group__label">{g}</div>{"".join(links)}</div>' for g, links in _groups.items())
+assert len(_pages) == html.count('<section class="doc-page"'), (len(_pages), html.count('<section class="doc-page"'))
+html = html.replace('<nav id="nav"></nav>', f'<nav id="nav">{_nav}</nav>', 1)
+
 # Images: character art, poses and icons (SVG) and the Figma comparison captures (WebP) as data URIs
 MIME = {'.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png'}
 def inline(m):

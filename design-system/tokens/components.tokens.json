@@ -674,11 +674,11 @@
       "lesson": {
         "bg": {
           "$type": "color",
-          "$value": "{color.lesson.orange.base}"
+          "$value": "{color.brand.primary}"
         },
         "depth": {
           "$type": "color",
-          "$value": "{color.lesson.orange.depth}"
+          "$value": "{color.brand.primary-depth}"
         }
       },
       "listening": {

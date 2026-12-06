@@ -15,7 +15,9 @@ const NAMES = ['correct', 'incorrect', 'streak-5', 'lesson-complete'];
 
 export function createSoundPlayer(baseUrl = new URL('../../assets/sounds/', import.meta.url)) {
   const cache = new Map();
-  let muted = localStorage.getItem('funglish:muted') === '1';
+  // Storage can be blocked (sandboxed viewers, private mode); sound settings then last for the session only
+  const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* not persisted */ } } };
+  let muted = store.get('funglish:muted') === '1';
 
   const get = (name) => {
     if (!NAMES.includes(name)) throw new Error(`Unknown sound "${name}"`);
@@ -36,7 +38,7 @@ export function createSoundPlayer(baseUrl = new URL('../../assets/sounds/', impo
       audio.currentTime = 0;
       return audio.play().catch(() => {}); // browsers block audio until the first tap; ignore
     },
-    setMuted(value) { muted = value; localStorage.setItem('funglish:muted', value ? '1' : '0'); },
+    setMuted(value) { muted = value; store.set('funglish:muted', value ? '1' : '0'); },
     get muted() { return muted; },
   };
 }
