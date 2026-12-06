@@ -35,7 +35,8 @@
           "supportsRTL": true,
           "forcesRTL": true
         }
-      ]
+      ],
+      "expo-asset"
     ],
     "scheme": "funglish"
   }
