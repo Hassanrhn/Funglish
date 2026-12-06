@@ -25,7 +25,11 @@ design-system/
 ├── scripts/
 │   ├── build-tokens.mjs         tokens/*.json → build/  (node, no dependencies)
 │   ├── build-preview.py         index.html → design-system-preview.html (one file, everything inlined)
+│   ├── character-poses.mjs      draws every character in 4 views and 6 expressions from shared parts
+│   ├── build-poses.mjs          writes those poses to assets/characters/poses/
+│   ├── export-icons.cjs         mobile icon set → assets/icons/*.svg (needs the catalog web export)
 │   └── make-sounds.py           regenerates assets/sounds/
+├── img/compare/                 Figma vs React Native captures for the "مقایسه با فیگما" page
 ├── index.html                   the design system on one page (sidebar, categories, playground)
 └── design-system-preview.html   GENERATED single-file copy: opens with a double-click
 ```

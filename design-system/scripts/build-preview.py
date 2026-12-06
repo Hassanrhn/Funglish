@@ -22,9 +22,12 @@ html, n = re.subn(r'(<link rel="stylesheet" href="[^"]+">\s*)+', lambda m: f'<st
 assert n == 1, 'stylesheet links not found'
 html = html.replace('<script src="build/tokens.js"></script>', f'<script>\n{(D / "build/tokens.js").read_text()}</script>')
 
-# Character art: inline the SVGs as data URIs
-html = re.sub(r'src="\.\./assets/characters/([\w-]+)\.svg"',
-              lambda m: f'src="data:image/svg+xml;base64,{b64(ROOT / "assets/characters" / f"{m.group(1)}.svg")}"', html)
+# Images: character art, poses and icons (SVG) and the Figma comparison captures (WebP) as data URIs
+MIME = {'.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png'}
+def inline(m):
+    path = (ROOT / m.group(2)) if m.group(1) else (D / m.group(2))
+    return f'src="data:{MIME[path.suffix]};base64,{b64(path)}"'
+html = re.sub(r'src="(\.\./)?((?:assets|img)/[\w/.-]+\.(?:svg|webp|png))"', inline, html)
 
 # Scripts: inline the two modules into the page's module script
 persian = (D / 'js/persian.js').read_text().replace('export ', '')
@@ -36,7 +39,7 @@ sounds = 'const SOUND_DATA = ' + repr(sound_data).replace("'", '"') + ';\n' + so
 html, n = re.subn(r"^import \{[^}]+\} from './js/sounds\.js';\nimport \{[^}]+\} from './js/persian\.js';\n",
                   lambda m: persian + '\n' + sounds + '\n', html, count=1, flags=re.M)
 assert n == 1, 'module imports not found'
-assert '../assets/' not in html, 'unresolved asset path'
+assert '../assets/' not in html and 'src="img/' not in html, 'unresolved asset path'
 assert not re.search(r'^import ', html, re.M) and 'import.meta' not in html and 'SOUND_DATA[name]' in html
 
 out = D / 'design-system-preview.html'

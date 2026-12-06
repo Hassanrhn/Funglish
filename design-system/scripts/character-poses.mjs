@@ -1,6 +1,7 @@
 // Draws every character in every pose from shared parts, so the sheets stay "on model".
 // Bodies come from assets/characters/*.svg (Figma exports); the host "F" is drawn here.
-// Run through build-review.mjs, which also writes each pose to assets/characters/poses/.
+// Run build-poses.mjs to write each pose to assets/characters/poses/.
+export const CHARACTERS = ['fan', 'bean', 'bloom', 'peak'];
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 

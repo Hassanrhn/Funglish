@@ -65,6 +65,6 @@ Each character has a sheet like the references in Figma: a **turnaround** (front
 | Sleepy | streak reminder, notifications | closed eyes, small "o" mouth, tilt, "z z z" |
 | Thinking | hints, loading | eyes up, one brow, hand to chin, "?" bubble |
 
-All poses are drawn from shared parts in `design-system/scripts/character-poses.mjs` (bodies from `assets/characters/*.svg`, Fan drawn in code), so every character stays on model. `node design-system/scripts/build-review.mjs <shots-dir>` writes the 40 SVGs to `assets/characters/poses/<id>-<pose>.svg` and the review page `design-system/review/review.html`.
+All poses are drawn from shared parts in `design-system/scripts/character-poses.mjs` (bodies from `assets/characters/*.svg`, Fan drawn in code), so every character stays on model. `node design-system/scripts/build-poses.mjs` writes the 40 SVGs to `assets/characters/poses/<id>-<pose>.svg`. They're shown on the design system's **شخصیت‌ها**, **فان، میزبان** and **برگه‌ی شخصیت‌ها** pages.
 
 These are first drafts for review. Once approved, the poses go to Figma for polish and then into the app through `mobile/scripts/characters.mjs`.

@@ -10,7 +10,7 @@ English learning for Persian speakers, through short, game-like lessons. Availab
 | `mobile/` | React Native (Expo) design system: theme, components, icons, characters, sounds. See [mobile/README.md](mobile/README.md). |
 | `docs/` | [Character study](docs/characters.md) and [mood board notes](docs/mood-board.md) |
 | `assets/characters/` | Character artwork (SVG, exported from Figma); `poses/` has every character's turnaround and expressions |
-| `design-system/review/review.html` | Review page: character names and sheets, Fan redesign, icons and components next to Figma |
+| `assets/icons/` | The app's icon set as SVG (exported from `mobile/src/icons/Icon.tsx`) |
 | `assets/fonts/peyda/` | Peyda font family (WOFF2 for web, TTF for iOS/Android) |
 | `assets/sounds/` | Answer-feedback and celebration sounds |
 | `Previous Designs/` | Screenshots of the previous app, for reference only (being redesigned) |
