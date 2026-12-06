@@ -15,25 +15,30 @@ export type TabBarProps<K extends string> = {
   bottomInset?: number;
 };
 
-/** Bottom navigation: icon-only tabs; the active one sits in a tinted, outlined square. */
+export type TabButtonProps = { icon: IconName; label: string; selected?: boolean; onPress?: () => void };
+
+/** One navigation button (Figma "Menu"): icon in a square that turns tinted and outlined when selected. */
+export const TabButton = memo(function TabButton({ icon, label, selected = false, onPress }: TabButtonProps) {
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="tab"
+      accessibilityLabel={label}
+      accessibilityState={{ selected }}
+      style={({ pressed }) => [styles.item, selected && styles.active, pressed && styles.pressed]}
+    >
+      <Icon name={icon} size={30} />
+    </Pressable>
+  );
+});
+
+/** Bottom navigation: a row of TabButtons. */
 function TabBarImpl<K extends string>({ items, active, onChange, bottomInset = 0 }: TabBarProps<K>) {
   return (
     <View style={[styles.bar, { paddingBottom: bottomInset }]} accessibilityRole="tablist">
-      {items.map((item) => {
-        const selected = item.key === active;
-        return (
-          <Pressable
-            key={item.key}
-            onPress={() => onChange(item.key)}
-            accessibilityRole="tab"
-            accessibilityLabel={item.label}
-            accessibilityState={{ selected }}
-            style={({ pressed }) => [styles.item, selected && styles.active, pressed && styles.pressed]}
-          >
-            <Icon name={item.icon} size={30} />
-          </Pressable>
-        );
-      })}
+      {items.map((item) => (
+        <TabButton key={item.key} icon={item.icon} label={item.label} selected={item.key === active} onPress={() => onChange(item.key)} />
+      ))}
     </View>
   );
 }

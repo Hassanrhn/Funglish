@@ -235,6 +235,7 @@ export const tokens = {
       incorrectDepth: "#D80000",
       incorrectSubtle: "#FFD2D2",
       info: "#1CB0F6",
+      infoDepth: "#0887C3",
       infoSubtle: "#D2EFFD",
       warning: "#FFDB43",
       error: "#FB3748",
@@ -483,7 +484,12 @@ export const tokens = {
       depthColor: "#D7D7D7",
       text: "#AFAFAF"
     },
-    heightSm: 40
+    heightSm: 40,
+    accent: {
+      bg: "#1CB0F6",
+      depthColor: "#0887C3",
+      text: "#FFFFFF"
+    }
   },
   optionCard: {
     radius: 16,
@@ -667,6 +673,42 @@ export const tokens = {
   recordButton: {
     height: 72,
     wave: "#FF6D00"
+  },
+  choiceTile: {
+    minHeight: 152,
+    mediaSize: 72,
+    padding: 16,
+    gap: 12,
+    radius: 16,
+    depth: 2,
+    borderWidth: 2,
+    bg: "#FFFFFF",
+    border: "#EBEBEB",
+    text: "#1F1F1F",
+    selectedBg: "#FFE7D4",
+    selectedBorder: "#FF6D00",
+    selectedText: "#FF6D00",
+    typography: {
+      fontFamily: "Peyda-Bold",
+      fontSize: 14,
+      lineHeight: 20
+    }
+  },
+  screenHeader: {
+    typography: {
+      fontFamily: "Peyda-Bold",
+      fontSize: 22,
+      lineHeight: 32
+    },
+    subtitleTypography: {
+      fontFamily: "Peyda-Regular",
+      fontSize: 14,
+      lineHeight: 22
+    },
+    inset: 16,
+    gap: 4,
+    text: "#1F1F1F",
+    subtitleText: "#737373"
   }
 } as const;
 

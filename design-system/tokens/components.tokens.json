@@ -112,6 +112,20 @@
     "height-sm": {
       "$type": "dimension",
       "$value": "40px"
+    },
+    "accent": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.feedback.info}"
+      },
+      "depth-color": {
+        "$type": "color",
+        "$value": "{color.feedback.info-depth}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.text.on-brand}"
+      }
     }
   },
   "option-card": {
@@ -674,6 +688,92 @@
     "wave": {
       "$type": "color",
       "$value": "{color.brand.primary}"
+    }
+  },
+  "choice-tile": {
+    "$description": "Picture tile for onboarding and survey questions (why are you learning, interests). Grid of 2 columns on phones.",
+    "min-height": {
+      "$type": "dimension",
+      "$value": "152px"
+    },
+    "media-size": {
+      "$type": "dimension",
+      "$value": "72px"
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.16}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.12}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.lg}"
+    },
+    "depth": {
+      "$type": "dimension",
+      "$value": "{depth.sm}"
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.default}"
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "{color.bg.surface}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.border.default}"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{color.text.primary}"
+    },
+    "selected-bg": {
+      "$type": "color",
+      "$value": "{color.brand.primary-soft}"
+    },
+    "selected-border": {
+      "$type": "color",
+      "$value": "{color.border.brand}"
+    },
+    "selected-text": {
+      "$type": "color",
+      "$value": "{color.text.brand}"
+    },
+    "typography": {
+      "$type": "typography",
+      "$value": "{typography.label}"
+    }
+  },
+  "screen-header": {
+    "$description": "Page/question heading. Inset adds the 16px screen margin.",
+    "typography": {
+      "$type": "typography",
+      "$value": "{typography.h2}"
+    },
+    "subtitle-typography": {
+      "$type": "typography",
+      "$value": "{typography.body-sub}"
+    },
+    "inset": {
+      "$type": "dimension",
+      "$value": "{space.16}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.4}"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{color.text.primary}"
+    },
+    "subtitle-text": {
+      "$type": "color",
+      "$value": "{color.text.secondary}"
     }
   }
 }

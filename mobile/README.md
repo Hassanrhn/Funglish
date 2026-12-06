@@ -42,13 +42,13 @@ npm run tokens       # after editing design-system/tokens/*.json
 
 | Figma component | Code | Notes |
 |---|---|---|
-| Button (Primary/Secondary × Active × Icon) | `Button` | + correct, incorrect, ghost, `size="sm"`, `tint` |
-| Icons, Volume | `Icon`, `IconButton`, `SoundToggle` | original artwork, 33 icons |
+| Button (Primary/Secondary × Active × Icon) | `Button` | + accent (filled blue, Figma "Button-Secondary"), correct, incorrect, ghost ("Secondary-Text"), `size="sm"`, `tint` |
+| Icons, Volume | `Icon`, `IconButton`, `SoundToggle` | original artwork, 38 icons (incl. talk, mission, chest, face, calendar) |
 | Header Counter | `StatChip` | streak, xp, heart, gem, inactive |
 | Context Bar (Map/Lesson/Prize/Popup/Headline) | `ContextBar` | one component, five arrangements |
 | Progress Bar (0–100%, with text) | `ProgressBar` | animated, highlight stripe, RTL fill |
 | Progress Ring | `ProgressRing` | also wraps the active path node |
-| Bottom Nav, Bottom Nav Button | `TabBar` | icon tabs with an active square |
+| Bottom Nav, Bottom Nav Button, Menu | `TabBar`, `TabButton` | icon tabs with an active square |
 | Bottom Nav (Action, Unavailable, Success …) | `LessonFooter` | idle, ready, correct, incorrect, detail text |
 | Word, Word Selection, Answer | `WordChip`, `SentenceBuilder` | placeholders keep the bank stable |
 | Question Word, Question, Tooltip line | `QuestionWord`, `QuestionPrompt`, `SpeechBubble` | dotted underline, new word highlighted |
@@ -64,7 +64,8 @@ npm run tokens       # after editing design-system/tokens/*.json
 | Component 1 (stat tiles) | `StatCard`, `StatGrid` | |
 | Friend Streaks | `FriendStreaks`, `Avatar` | |
 | Flag, Flag Selection, Selected Language | `CourseFlag`, `CourseTile`, `CourseRow` | English US / UK + "add course" |
-| Divider, Header | `Divider`, `Text` variants | |
+| "Why are you learning?" picture tiles | `ChoiceTile`, `ChoiceGrid` | single / multiple select, 2 columns, short last row keeps widths |
+| Header (Padding true/false), HR | `ScreenHeader` (`inset`), `Divider` (`label`) | |
 | (web) Input, Badge | `Input`, `Badge` | |
 
 Left out on purpose: **Phone** (it's a device frame, not UI). Duolingo's owl, "Duo Pro" and its characters are replaced by Funglish's own icons (`pro`) and characters.

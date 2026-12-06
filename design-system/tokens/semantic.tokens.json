@@ -140,6 +140,10 @@
       "info": {
         "$value": "{color.blue.500}"
       },
+      "info-depth": {
+        "$value": "{color.blue.700}",
+        "$description": "Edge under filled accent (blue) buttons."
+      },
       "info-subtle": {
         "$value": "{color.blue.100}"
       },

@@ -252,6 +252,7 @@
   "color.feedback.incorrect-depth": "#D80000",
   "color.feedback.incorrect-subtle": "#FFD2D2",
   "color.feedback.info": "#1CB0F6",
+  "color.feedback.info-depth": "#0887C3",
   "color.feedback.info-subtle": "#D2EFFD",
   "color.feedback.warning": "#FFDB43",
   "color.feedback.error": "#FB3748",
@@ -468,6 +469,9 @@
   "button.disabled.depth-color": "#D7D7D7",
   "button.disabled.text": "#AFAFAF",
   "button.height-sm": "40px",
+  "button.accent.bg": "#1CB0F6",
+  "button.accent.depth-color": "#0887C3",
+  "button.accent.text": "#FFFFFF",
   "option-card.radius": "16px",
   "option-card.padding": "16px",
   "option-card.gap": "12px",
@@ -616,5 +620,55 @@
   "avatar.border": "#FFFFFF",
   "avatar.empty-border": "#D7D7D7",
   "record-button.height": "72px",
-  "record-button.wave": "#FF6D00"
+  "record-button.wave": "#FF6D00",
+  "choice-tile.min-height": "152px",
+  "choice-tile.media-size": "72px",
+  "choice-tile.padding": "16px",
+  "choice-tile.gap": "12px",
+  "choice-tile.radius": "16px",
+  "choice-tile.depth": "2px",
+  "choice-tile.border-width": "2px",
+  "choice-tile.bg": "#FFFFFF",
+  "choice-tile.border": "#EBEBEB",
+  "choice-tile.text": "#1F1F1F",
+  "choice-tile.selected-bg": "#FFE7D4",
+  "choice-tile.selected-border": "#FF6D00",
+  "choice-tile.selected-text": "#FF6D00",
+  "choice-tile.typography": {
+    "fontFamily": [
+      "Peyda",
+      "Tahoma",
+      "system-ui",
+      "sans-serif"
+    ],
+    "fontSize": "14px",
+    "fontWeight": 700,
+    "lineHeight": 1.45
+  },
+  "screen-header.typography": {
+    "fontFamily": [
+      "Peyda",
+      "Tahoma",
+      "system-ui",
+      "sans-serif"
+    ],
+    "fontSize": "22px",
+    "fontWeight": 700,
+    "lineHeight": 1.45
+  },
+  "screen-header.subtitle-typography": {
+    "fontFamily": [
+      "Peyda",
+      "Tahoma",
+      "system-ui",
+      "sans-serif"
+    ],
+    "fontSize": "14px",
+    "fontWeight": 400,
+    "lineHeight": 1.6
+  },
+  "screen-header.inset": "16px",
+  "screen-header.gap": "4px",
+  "screen-header.text": "#1F1F1F",
+  "screen-header.subtitle-text": "#737373"
 }

@@ -37,6 +37,8 @@ export const component = {
   courseTile: tokens.courseTile,
   avatar: tokens.avatar,
   recordButton: tokens.recordButton,
+  choiceTile: tokens.choiceTile,
+  screenHeader: tokens.screenHeader,
 };
 
 export type TypographyVariant = keyof typeof tokens.typography;

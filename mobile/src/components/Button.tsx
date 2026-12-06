@@ -9,6 +9,7 @@ const b = component.button;
 const variants = {
   primary: { bg: b.primary.bg, edge: b.primary.depthColor, text: b.primary.text, border: undefined },
   secondary: { bg: b.secondary.bg, edge: b.secondary.depthColor, text: b.secondary.text, border: b.secondary.border },
+  accent: { bg: b.accent.bg, edge: b.accent.depthColor, text: b.accent.text, border: undefined },
   correct: { bg: b.correct.bg, edge: b.correct.depthColor, text: b.correct.text, border: undefined },
   incorrect: { bg: b.incorrect.bg, edge: b.incorrect.depthColor, text: b.incorrect.text, border: undefined },
   disabled: { bg: b.disabled.bg, edge: b.disabled.depthColor, text: b.disabled.text, border: undefined },

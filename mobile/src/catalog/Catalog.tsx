@@ -3,10 +3,10 @@
 import { useState, type ReactNode } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import {
-  Avatar, Badge, Button, ChallengeCard, Chest, ContextBar, CourseRow, CourseTile, DayTracker, Divider, FriendStreaks,
+  Avatar, Badge, Button, ChallengeCard, ChoiceGrid, ChoiceTile, Chest, ContextBar, CourseRow, CourseTile, DayTracker, Divider, FriendStreaks,
   IconButton, Input, LessonFooter, LessonTooltip, LevelNode, OptionCard, ProficiencyBars, ProgressBar, ProgressRing,
   QuestCard, QuestionPrompt, RecordButton, SectionHeader, SentenceBuilder, SoundToggle, StartBubble, StatCard, StatChip,
-  StatGrid, TabBar, Text, type LessonFooterState, type OptionState,
+  ScreenHeader, StatGrid, TabBar, TabButton, Text, type LessonFooterState, type OptionState,
 } from '../components';
 import { Icon, iconNames } from '../icons/Icon';
 import { Character, characterNames } from '../characters/Character';
@@ -33,6 +33,11 @@ const TABS = [
   { key: 'league', icon: 'league', label: 'لیگ' }, { key: 'quests', icon: 'target', label: 'مأموریت‌ها' },
   { key: 'pro', icon: 'pro', label: 'فانگلیش پرو' }, { key: 'more', icon: 'more', label: 'بیشتر' },
 ] as const;
+const GOALS = [
+  { key: 'work', icon: 'practice', label: 'کار و شغل' }, { key: 'study', icon: 'calendar', label: 'تحصیل و مهاجرت' },
+  { key: 'travel', icon: 'talk', label: 'سفر' }, { key: 'fun', icon: 'volume', label: 'فیلم و موسیقی' },
+  { key: 'brain', icon: 'target', label: 'تمرین ذهن' },
+] as const;
 const WEEK = [
   { label: 'ش', state: 'done' }, { label: 'ی', state: 'done' }, { label: 'د', state: 'frozen' }, { label: 'س', state: 'done' },
   { label: 'چ', state: 'empty' }, { label: 'پ', state: 'empty' }, { label: 'ج', state: 'empty' },
@@ -46,6 +51,7 @@ export function Catalog() {
   const [built, setBuilt] = useState<string[]>(['a', 'b']);
   const [recording, setRecording] = useState(false);
   const [tab, setTab] = useState<(typeof TABS)[number]['key']>('home');
+  const [goal, setGoal] = useState<string | null>(null);
   const [course, setCourse] = useState<'en-us' | 'en-gb'>('en-us');
 
   const options = ['من هر صبح چای می‌نوشم.', 'من هر شب قهوه می‌نوشم.', 'او هر صبح چای می‌خورد.'];
@@ -76,11 +82,13 @@ export function Catalog() {
 
         <Section title="دکمه">
           <Button label="شروع کن" />
+          <Button label="ادامه" variant="accent" />
           <Button label="بعداً" variant="secondary" />
           <Button label="دعوت از دوستان" icon="invite" />
           <Button label="بررسی" disabled />
           <Row><Button label="درسته" variant="correct" block={false} /><Button label="غلطه" variant="incorrect" block={false} /><Button label="رد کردن" variant="ghost" block={false} /></Row>
           <Row><IconButton icon="close" label="بستن" /><IconButton icon="back" label="بازگشت" /><IconButton icon="share" label="اشتراک" /><IconButton icon="report" label="گزارش" /><IconButton icon="settings" label="تنظیمات" /></Row>
+          <Row><TabButton icon="talk" label="گفتگو" selected /><TabButton icon="talk" label="گفتگو" /><TabButton icon="mission" label="مأموریت" /><TabButton icon="chest" label="جایزه" /><TabButton icon="face" label="پروفایل" /></Row>
         </Section>
 
         <Section title="نوار بالا" note="ContextBar در پنج حالت فایل طراحی.">
@@ -120,6 +128,14 @@ export function Catalog() {
             <Button label="بررسی" block={false} disabled={picked == null || checked} onPress={() => { setChecked(true); answer(picked === 0); }} />
             <Button label="از اول" variant="secondary" block={false} onPress={() => { setChecked(false); setPicked(null); }} />
           </Row>
+        </Section>
+
+        <Section title="کاشی انتخاب" note="برای پرسش‌های آشنایی و نظرسنجی؛ دو ستون، ردیف آخر کش نمی‌آید.">
+          <ScreenHeader title="چرا انگلیسی یاد می‌گیری؟" subtitle="یکی را انتخاب کن" inset={false} />
+          <ChoiceGrid>
+            {GOALS.map((g) => <ChoiceTile key={g.key} label={g.label} media={<Icon name={g.icon} size={56} />} selected={goal === g.key} onPress={() => setGoal(g.key)} />)}
+          </ChoiceGrid>
+          <Divider label="از کجا با ما آشنا شدی؟" />
         </Section>
 
         <Section title="پایین صفحه‌ی سؤال" note="روی دکمه بزنید تا حالت‌ها عوض شوند.">
