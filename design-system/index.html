@@ -168,11 +168,9 @@ input[type="range"] { width: 100%; accent-color: var(--color-brand-primary); }
 .toast { position: fixed; bottom: var(--space-24); inset-inline: 0; margin-inline: auto; width: max-content; max-width: 90vw; background: var(--color-bg-inverse); color: var(--color-text-on-brand); padding: var(--space-8) var(--space-16); border-radius: var(--radius-full); font-size: var(--font-size-14); z-index: 200; opacity: 0; transform: translateY(8px); transition: opacity var(--duration-fast) var(--easing-standard), transform var(--duration-fast) var(--easing-standard); pointer-events: none; }
 .toast.is-on { opacity: 1; transform: none; }
 
+/* The sidebar stays visible on tablets and narrow windows (e.g. a preview panel); it becomes a drawer only on phones. */
 @media (max-width: 900px) {
-  .doc-layout { grid-template-columns: minmax(0, 1fr); }
-  .doc-sidebar { position: fixed; top: var(--doc-topbar); bottom: 0; height: auto; inset-inline-start: 0; width: min(300px, 85vw); z-index: 40; transform: translateX(100%); visibility: hidden; transition: transform var(--duration-base) var(--easing-standard), visibility var(--duration-base); }
-  body.nav-open .doc-sidebar { transform: none; visibility: visible; box-shadow: 0 0 0 100vmax var(--color-bg-overlay); }
-  .doc-menu { display: inline-flex; }
+  :root { --doc-sidebar: 208px; }
   .doc-title, .doc-sep, .doc-version { display: none; }
   .doc-main { padding: var(--space-24) var(--space-16) var(--space-48); }
   .cols-3, .pg-controls { grid-template-columns: minmax(0, 1fr); }
@@ -181,6 +179,12 @@ input[type="range"] { width: 100%; accent-color: var(--color-brand-primary); }
   .weight-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .type-spec { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
   .pg-preview { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .doc-layout { grid-template-columns: minmax(0, 1fr); }
+  .doc-sidebar { position: fixed; top: var(--doc-topbar); bottom: 0; height: auto; inset-inline-start: 0; width: min(300px, 85vw); z-index: 40; transform: translateX(100%); visibility: hidden; transition: transform var(--duration-base) var(--easing-standard), visibility var(--duration-base); }
+  body.nav-open .doc-sidebar { transform: none; visibility: visible; box-shadow: 0 0 0 100vmax var(--color-bg-overlay); }
+  .doc-menu { display: inline-flex; }
 }
 @media (max-width: 600px) {
   .cols-2, .do-dont { grid-template-columns: minmax(0, 1fr); }
@@ -525,7 +529,7 @@ feedback.complete();          // lesson-complete</div>
   <div class="table-wrap"><table class="ttable" data-tokens="feedback-sheet."></table></div>
 </section>
 
-<section class="doc-page" data-page="stats" data-group="کامپوننت‌ها" data-icon="◆" data-title="آمار و نشان">
+<section class="doc-page" data-page="stats" data-group="کامپوننت‌ها" data-icon="🔥" data-title="آمار و نشان">
   <div class="doc-eyebrow">کامپوننت‌ها</div>
   <h1 class="text-h1">آمار و نشان</h1>
   <p class="doc-lead">نوار بالای صفحه‌ی خانه: زنجیره‌ی روزها، امتیاز، الماس و جان. وقتی مقدار صفر است، خاکستری می‌شود.</p>
