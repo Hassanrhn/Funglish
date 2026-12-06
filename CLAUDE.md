@@ -23,3 +23,12 @@ Funglish is a Persian (RTL) English-learning app.
 - **Content:** no emoji in the UI. Every input has a placeholder.
 - **Artwork:** never import Duolingo or other third-party artwork (characters, flags, illustrations, sounds). Rebuild patterns with Funglish tokens, icons (`mobile/src/icons/Icon.tsx`) and characters (Fan, Vazheh, Ava, Gap).
 - **Files:** keep files organized in folders.
+
+## Delivery workflow (every change)
+
+After any design-system change:
+1. Update `design-system/index.html`.
+2. Rebuild `design-system/design-system-preview.html` with `python3 design-system/scripts/build-preview.py`.
+3. Check the preview in a browser. It should load with no errors at 420px and 1280px.
+4. Commit and push to `main`.
+5. Send the user the rebuilt `design-system-preview.html` for review.
